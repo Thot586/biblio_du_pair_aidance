@@ -17,6 +17,7 @@ const PATHS = [
   '/aide',
   '/a-propos',
   '/sources',
+  '/ressources',
   ...course.flatMap((section) => [
     `/${section.slug}`,
     `/${section.slug}/quiz`,

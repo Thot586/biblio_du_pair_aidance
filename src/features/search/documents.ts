@@ -1,6 +1,7 @@
 import { CONTACT_PLACES } from '@/content/contacts';
 import { course } from '@/content/course';
 import { glossary } from '@/content/glossary';
+import { RESOURCES } from '@/content/resources';
 import { SHORTCUTS } from '@/content/shortcuts';
 import type { Block, Lesson, Section } from '@/content/types';
 import { TOOLS } from '@/features/tools/catalog';
@@ -35,7 +36,7 @@ function blockText(block: Block): string {
     case 'links':
       return block.links.map((link) => `${link.label} ${link.description ?? ''}`).join(' ');
     case 'table':
-      return [block.caption, ...block.headers, ...block.rows.flat()].join(' ');
+      return [block.caption, ...block.headers, ...block.rows.flatMap((row) => row.cells)].join(' ');
     case 'compare':
       return [block.before.text, block.after.text, block.why ?? ''].join(' ');
     case 'display':
@@ -151,6 +152,18 @@ const PAGE_DOCUMENTS: readonly SearchDocument[] = [
     excerpt: 'Les mots de la recherche, expliqués simplement.',
     keywords: 'mots définition vocabulaire lexique',
     body: '',
+  },
+  {
+    id: 'page:ressources',
+    kind: 'page',
+    to: '/ressources',
+    title: 'Ressources conseillées',
+    excerpt:
+      'Les sites et les guides que nous vous conseillons, rangés selon ce que vous voulez faire.',
+    keywords: 'ressources sites liens adresses guides tutoriels bases',
+    body: RESOURCES.map((resource) =>
+      [resource.label, stripInline(resource.description ?? '')].join(' '),
+    ).join(' '),
   },
   {
     id: 'page:sources',

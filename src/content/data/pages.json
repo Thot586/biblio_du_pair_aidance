@@ -1,0 +1,63 @@
+{
+  "home": {
+    "lead": "Vous n’avez jamais fait de recherche documentaire ? Ne vous inquiétez pas, nous allons avancer ensemble.",
+    "shortcutsTitle": "Un point précis vous bloque ?",
+    "courseTitle": "Le parcours, section par section",
+    "courseIntro": "Suivez les sections dans l’ordre si vous débutez, ou allez directement à celle qui vous aide aujourd’hui. Chaque tuile se colore au fil de votre lecture.",
+    "shortcuts": [
+      {
+        "label": "Je n’ai pas encore de question de recherche",
+        "to": "/outils/atelier-question"
+      },
+      {
+        "label": "Je ne sais pas où chercher",
+        "to": "/outils/quel-outil"
+      },
+      {
+        "label": "J’ai trouvé une référence, je veux la mettre en APA",
+        "to": "/outils/generateur-apa"
+      },
+      {
+        "label": "Une IA m’a donné une référence : existe-t-elle ?",
+        "to": "/outils/verifier-une-reference"
+      },
+      {
+        "label": "Je ne sais pas quels mots taper",
+        "to": "/outils/mes-mots-de-recherche"
+      },
+      {
+        "label": "Je dois déclarer mon usage de l’IA",
+        "to": "/outils/declaration-ia"
+      }
+    ]
+  },
+  "help": {
+    "intro": "Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie. Leur demander de l’aide est normal, et c’est même une bonne façon d’avancer.",
+    "university": {
+      "title": "À l’Université Lyon 1",
+      "text": "Le portail des bibliothèques propose des ressources à distance, des tutoriels et des ateliers Zotero.",
+      "links": [
+        {
+          "label": "Portail des bibliothèques de Lyon 1",
+          "url": "https://portaildoc.univ-lyon1.fr/"
+        },
+        {
+          "label": "Ateliers Zotero",
+          "url": "https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero"
+        }
+      ]
+    }
+  },
+  "about": {
+    "credits": "Ce support s’appuie sur les ressources du DU et des bibliothèques partenaires, créditées sur la page [Sources](/sources)."
+  },
+  "sources": {
+    "intro": "Ce support a été réécrit pour le rendre plus simple et plus progressif. Voici les documents sur lesquels il s’appuie."
+  },
+  "glossary": {
+    "intro": "Les mots de la recherche, expliqués simplement."
+  },
+  "resources": {
+    "intro": "Les sites et les guides que nous vous conseillons, rangés selon ce que vous voulez faire. Les pages du parcours expliquent comment vous en servir."
+  }
+}

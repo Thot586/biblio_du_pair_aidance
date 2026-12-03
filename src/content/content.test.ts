@@ -1,208 +1,176 @@
+/**
+ * La structure du contenu : ce qui casserait une page ou un lien. Ces tests bloquent la
+ * publication. Le style (longueur des phrases, typographie, mots du glossaire) est relu par
+ * `editorial.test.ts`, qui signale sans bloquer.
+ */
 import { TOOLS } from '@/features/tools/catalog';
 import { sceneLoaders } from '@/scenes/registry';
-import { stripInline } from '@/shared/ui/inlineText/parseInline';
+import {
+  allBlocks,
+  allLessons,
+  everyText,
+  lessonTexts,
+  pageTexts,
+  quizTexts,
+  resourceTexts,
+} from '@/test/content';
 import { course } from './course';
 import { glossary } from './glossary';
+import { RESOURCE_CATEGORIES, RESOURCES } from './resources';
 import { SHORTCUTS } from './shortcuts';
-import type { Block, Lesson } from './types';
+import config from '../../.pages.yml?raw';
+import type { Block } from './types';
 
-/** Tous les textes d'un bloc, y compris ceux repliés dans un « voir plus ». */
-function blockTexts(block: Block): string[] {
-  switch (block.kind) {
-    case 'paragraph':
-      return [block.text];
-    case 'heading':
-      return [block.text];
-    case 'list':
-      return block.items;
-    case 'callout':
-      return [block.title, ...(typeof block.text === 'string' ? [block.text] : block.text)];
-    case 'more':
-      return [block.title, ...block.blocks.flatMap(blockTexts)];
-    case 'table':
-      return [block.caption, ...block.headers, ...block.rows.flat()];
-    case 'compare':
-      return [block.before.text, block.after.text, block.why ?? ''];
-    case 'links':
-      return block.links.flatMap((link) => [link.label, link.description ?? '']);
-    case 'display':
-      return [block.label];
-    case 'reference':
-    case 'scene':
-    case 'tool':
-      return [];
-  }
-}
-
-function lessonTexts(lesson: Lesson): string[] {
-  return [lesson.summary, ...lesson.blocks.flatMap(blockTexts), ...lesson.takeaways];
-}
-
-/** Les textes où un terme peut être survolé : les titres, eux, restent du texte simple. */
-function markableTexts(block: Block): string[] {
-  switch (block.kind) {
-    case 'paragraph':
-      return [block.text];
-    case 'list':
-      return block.items;
-    case 'callout':
-      return typeof block.text === 'string' ? [block.text] : block.text;
-    case 'more':
-      return block.blocks.flatMap(markableTexts);
-    case 'table':
-      return block.rows.flat();
-    case 'compare':
-      return [block.before.text, block.after.text, block.why ?? ''];
-    default:
-      return [];
-  }
-}
-
-function lessonMarkableTexts(lesson: Lesson): string[] {
-  return [lesson.summary, ...lesson.blocks.flatMap(markableTexts), ...lesson.takeaways];
-}
-
-const allLessons = course.flatMap((section) =>
-  section.lessons.map((lesson) => ({ section, lesson, path: `/${section.slug}/${lesson.slug}` })),
-);
-
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/** Sigles : la casse compte. Mots courants : elle ne compte pas. */
-function formPattern(form: string): RegExp {
-  const flags = form === form.toUpperCase() || /[A-Z]/.test(form.slice(1)) ? 'u' : 'iu';
-  return new RegExp(`(?<![\\p{L}-])${escapeRegExp(form)}(?![\\p{L}-])`, flags);
-}
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 describe('le glossaire', () => {
-  const ids = new Set(glossary.map((entry) => entry.id));
-
-  it('a une explication courte et un détail pour chaque terme', () => {
+  it('a un identifiant unique et une définition pour chaque terme', () => {
+    const ids = glossary.map((entry) => entry.id);
+    expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
     for (const entry of glossary) {
-      expect(entry.definition.length, entry.id).toBeGreaterThan(10);
-      expect(entry.detail.length, entry.id).toBeGreaterThan(10);
-      expect(entry.forms.length, entry.id).toBeGreaterThan(0);
+      expect(entry.id, entry.term).toMatch(SLUG);
+      expect(entry.term.trim(), entry.id).not.toBe('');
+      expect(entry.definition.trim(), entry.id).not.toBe('');
     }
   });
 
   it('couvre tous les termes marqués dans le contenu', () => {
-    const unknown = allLessons.flatMap(({ lesson, path }) =>
-      lessonTexts(lesson)
-        .flatMap((text) => [...text.matchAll(/\[\[([^\]|]+)/g)].map((match) => match[1] ?? ''))
+    const ids = new Set(glossary.map((entry) => entry.id));
+    const unknown = everyText.flatMap(({ where, text }) =>
+      [...text.matchAll(/\[\[([^\]|]+)/g)]
+        .map((match) => match[1] ?? '')
         .filter((id) => !ids.has(id))
-        .map((id) => `${path} : ${id}`),
+        .map((id) => `${where} : ${id}`),
     );
     expect(unknown).toEqual([]);
-  });
-
-  it('ne laisse aucune marque de mise en forme à l’écran', () => {
-    const texts = [
-      ...allLessons.flatMap(({ lesson, path }) =>
-        lessonTexts(lesson).map((text) => ({ where: path, text })),
-      ),
-      ...glossary.flatMap((entry) => [
-        { where: `glossaire : ${entry.id}`, text: entry.definition },
-        { where: `glossaire : ${entry.id}`, text: entry.detail },
-      ]),
-    ];
-    const shown = texts.filter(({ text }) => /\[\[|\]\]|\*\*|\]\(/.test(stripInline(text)));
-    expect(shown.map(({ where, text }) => `${where} : ${text.slice(0, 70)}`)).toEqual([]);
-  });
-
-  it('rend chaque mot technique survolable au moins une fois par leçon', () => {
-    const missing = allLessons.flatMap(({ lesson, path }) => {
-      const raw = lessonMarkableTexts(lesson).join('\n');
-      const plain = lessonMarkableTexts(lesson).map(stripInline).join('\n');
-      return glossary
-        .filter((entry) => entry.forms.some((form) => formPattern(form).test(plain)))
-        .filter((entry) => !raw.includes(`[[${entry.id}`))
-        .map((entry) => `${path} : ${entry.id}`);
-    });
-    expect(missing).toEqual([]);
   });
 });
 
 describe('les leçons', () => {
-  it('ont des adresses uniques', () => {
-    const paths = allLessons.map(({ path }) => path);
-    expect(new Set(paths).size).toBe(paths.length);
-  });
-
-  it('ont un titre en forme de question, une réponse courte et des points à retenir', () => {
-    for (const { lesson, path } of allLessons) {
-      expect(lesson.question.trim().endsWith('?'), path).toBe(true);
-      expect(stripInline(lesson.summary).length, path).toBeLessThanOrEqual(340);
-      expect(lesson.takeaways.length, path).toBeGreaterThanOrEqual(2);
-      expect(lesson.takeaways.length, path).toBeLessThanOrEqual(4);
+  it('ont des adresses bien formées et uniques', () => {
+    for (const { section, lesson, path } of allLessons) {
+      expect(section.slug, path).toMatch(SLUG);
+      expect(lesson.slug, path).toMatch(SLUG);
     }
+    const paths = allLessons.map(({ path }) => path);
+    expect(paths.filter((path, index) => paths.indexOf(path) !== index)).toEqual([]);
   });
 
-  it('gardent des phrases faciles à lire', () => {
-    const tooLong = allLessons.flatMap(({ lesson, path }) =>
-      lessonTexts(lesson)
-        .map(stripInline)
-        .flatMap((text) => text.split(/(?<=[.!?…])\s+/))
-        .filter((sentence) => sentence.split(/\s+/).length > 42)
-        .map((sentence) => `${path} : ${sentence}`),
-    );
-    expect(tooLong).toEqual([]);
-  });
-
-  it('respectent la typographie', () => {
-    const faults = allLessons.flatMap(({ lesson, path }) =>
-      lessonTexts(lesson)
-        .filter((text) => /[a-zà-ÿ]'[a-zà-ÿ]/i.test(text) || text.includes('·'))
-        .map((text) => `${path} : ${text.slice(0, 70)}`),
-    );
-    expect(faults).toEqual([]);
+  it('ont tout ce que leur page affiche', () => {
+    for (const section of course) {
+      expect(section.question.trim(), section.slug).not.toBe('');
+      expect(section.shortTitle.trim(), section.slug).not.toBe('');
+      expect(section.lessons.length, section.slug).toBeGreaterThan(0);
+    }
+    for (const { lesson, path } of allLessons) {
+      expect(lesson.question.trim(), path).not.toBe('');
+      expect(lesson.summary.trim(), path).not.toBe('');
+      expect(lesson.minutes, path).toBeGreaterThan(0);
+    }
   });
 
   it('n’emploient que des liens internes valides', () => {
     const lessonPaths = new Set(allLessons.map(({ path }) => path));
     const sectionPaths = new Set(course.map((section) => `/${section.slug}`));
     const toolPaths = new Set(TOOLS.map((tool) => `/outils/${tool.slug}`));
-    const pages = new Set(['/aide', '/glossaire', '/sources', '/a-propos', '/outils']);
+    const pages = ['/aide', '/glossaire', '/sources', '/ressources', '/a-propos', '/outils'];
     const known = new Set([...lessonPaths, ...sectionPaths, ...toolPaths, ...pages]);
 
-    const broken = [
+    const texts = [
       ...allLessons.flatMap(({ lesson, path }) =>
-        lessonTexts(lesson)
-          .flatMap((text) => [...text.matchAll(/\]\((\/[^)]+)\)/g)].map((match) => match[1] ?? ''))
-          .filter((link) => !known.has(link))
-          .map((link) => `${path} : ${link}`),
+        lessonTexts(lesson).map((text) => ({ where: path, text })),
       ),
-      ...SHORTCUTS.filter((shortcut) => !known.has(shortcut.to)).map((shortcut) => shortcut.to),
+      ...quizTexts,
+      ...resourceTexts,
+      ...pageTexts,
+    ];
+    const broken = [
+      ...texts.flatMap(({ where, text }) =>
+        [...text.matchAll(/\]\((\/[^)]+)\)/g)]
+          .map((match) => match[1] ?? '')
+          .filter((link) => !known.has(link))
+          .map((link) => `${where} : ${link}`),
+      ),
+      ...SHORTCUTS.filter((shortcut) => !known.has(shortcut.to)).map(
+        (shortcut) => `raccourci : ${shortcut.to}`,
+      ),
     ];
     expect(broken).toEqual([]);
   });
 
-  it('utilisent des animations qui existent', () => {
+  it('utilisent des animations et des outils qui existent', () => {
+    const toolIds = new Set(TOOLS.map((tool) => tool.id));
     const missing = allLessons.flatMap(({ lesson, path }) =>
-      lesson.blocks
-        .filter((block) => block.kind === 'scene')
-        .filter((block) => !sceneLoaders[block.scene])
-        .map((block) => `${path} : ${block.scene}`),
+      allBlocks(lesson.blocks).flatMap((block: Block) => {
+        if (block.kind === 'scene' && !sceneLoaders[block.scene])
+          return [`${path} : ${block.scene}`];
+        if (block.kind === 'tool' && !toolIds.has(block.tool)) return [`${path} : ${block.tool}`];
+        return [];
+      }),
     );
     expect(missing).toEqual([]);
   });
 });
 
 describe('les quiz', () => {
-  it('sont cohérents', () => {
+  it('ont des questions auxquelles on peut répondre', () => {
     for (const section of course) {
-      expect(section.quiz.length, section.slug).toBeGreaterThanOrEqual(4);
-      expect(new Set(section.quiz.map((question) => question.id)).size).toBe(section.quiz.length);
+      expect(section.quiz.length, section.slug).toBeGreaterThan(0);
+      const ids = section.quiz.map((question) => question.id);
+      expect(new Set(ids).size, section.slug).toBe(ids.length);
       for (const question of section.quiz) {
-        const correct = question.choices.filter((choice) => choice.correct).length;
         const label = `${section.slug}/${question.id}`;
+        const correct = question.choices.filter((choice) => choice.correct).length;
+        expect(question.choices.length, label).toBeGreaterThanOrEqual(2);
         if (question.multiple) expect(correct, label).toBeGreaterThanOrEqual(1);
         else expect(correct, label).toBe(1);
-        for (const choice of question.choices) {
-          expect(choice.feedback.length, label).toBeGreaterThan(5);
-        }
       }
     }
+  });
+});
+
+describe('les ressources conseillées', () => {
+  it('ont un nom en texte simple, une adresse complète et une rubrique connue', () => {
+    const categories = new Set(RESOURCE_CATEGORIES.map((category) => category.id));
+    const faults = RESOURCES.flatMap((resource) => [
+      ...(resource.label.trim() && !/\[\[|\*\*|\]\(/.test(resource.label)
+        ? []
+        : [`nom : ${resource.label}`]),
+      ...(/^https?:\/\/\S+$/.test(resource.url) ? [] : [`adresse : ${resource.url}`]),
+      ...(categories.has(resource.category) ? [] : [`rubrique : ${resource.category}`]),
+    ]);
+    expect(faults).toEqual([]);
+  });
+
+  it('ont des noms et des adresses tous différents', () => {
+    const labels = RESOURCES.map((resource) => resource.label);
+    const urls = RESOURCES.map((resource) => resource.url);
+    expect(labels.filter((label, index) => labels.indexOf(label) !== index)).toEqual([]);
+    expect(urls.filter((url, index) => urls.indexOf(url) !== index)).toEqual([]);
+  });
+});
+
+describe('l’éditeur de contenu', () => {
+  const values = new Set([...config.matchAll(/value: ([\w-]+)/g)].map((match) => match[1]));
+
+  it('propose les animations, les outils et les rubriques du code', () => {
+    const expected = [
+      ...Object.keys(sceneLoaders),
+      ...TOOLS.map((tool) => tool.id),
+      ...RESOURCE_CATEGORIES.map((category) => category.id),
+    ];
+    expect(expected.filter((value) => !values.has(value))).toEqual([]);
+  });
+
+  it('sait modifier chaque sorte de bloc, dans une page comme dans un « En savoir plus »', () => {
+    const kinds = new Set(
+      allLessons.flatMap(({ lesson }) => allBlocks(lesson.blocks).map((block) => block.kind)),
+    );
+    const missing = [...kinds].filter((kind) =>
+      kind === 'more'
+        ? !config.includes('- name: more')
+        : config.split(`component: bloc-${kind}\n`).length - 1 < 2,
+    );
+    expect(missing).toEqual([]);
   });
 });

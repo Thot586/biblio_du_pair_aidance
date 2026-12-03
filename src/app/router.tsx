@@ -7,6 +7,7 @@ import { HomePage } from '@/pages/HomePage';
 import { LessonPage } from '@/pages/LessonPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { QuizPage } from '@/pages/QuizPage';
+import { ResourcesPage } from '@/pages/ResourcesPage';
 import { SearchPage } from '@/pages/SearchPage';
 import { SectionPage } from '@/pages/SectionPage';
 import { SourcesPage } from '@/pages/SourcesPage';
@@ -36,6 +37,7 @@ export const routes: RouteObject[] = [
       { path: 'recherche', element: <SearchPage /> },
       { path: 'aide', element: <HelpPage /> },
       { path: 'sources', element: <SourcesPage /> },
+      { path: 'ressources', element: <ResourcesPage /> },
       { path: 'a-propos', element: <AboutPage /> },
       ...(import.meta.env.DEV ? [DEV_PREVIEW_ROUTE] : []),
       { path: ':sectionSlug', element: <SectionPage /> },

@@ -15,20 +15,25 @@ Conception : Dr FENOHASINA T.J. Félicien et Mme LONG Aude.
 - Des quiz sans note et des termes techniques expliqués au survol et au clic.
 - Sept outils : atelier de question, mots de recherche, choix de l'outil, mise en forme d'une
   référence APA, vérification d'une référence, préparation d'une demande à une IA, déclaration d'usage de l'IA.
+- Une page de ressources conseillées, rangées par rubrique.
 
 Aucun compte, aucune mesure d'audience : la progression reste dans le navigateur.
 
 ## Modifier le contenu
 
-Le contenu est dans `src/content/`, séparé du code. Pour corriger une phrase, modifiez le fichier de
-la section dans `src/content/sections/`. Les règles de rédaction sont dans `docs/PLAN.md`, le
-parcours et la navigation dans `docs/PARCOURS.md`, les scénarios des animations dans
-`docs/SCENES.md`.
+Tous les textes sont des données, dans `src/content/data/`, séparées du code. On les modifie dans
+l'éditeur en ligne Pages CMS ([app.pagescms.org](https://app.pagescms.org)), configuré par
+`.pages.yml` : une personne invitée par courriel n'a pas besoin de compte GitHub. Le mode d'emploi
+est dans `docs/GUIDE-EDITION.md`. Les règles de rédaction sont dans `docs/PLAN.md`, le parcours et la
+navigation dans `docs/PARCOURS.md`, les scénarios des animations dans `docs/SCENES.md`.
+
+Pour ouvrir l'éditeur la première fois : se connecter avec GitHub sur app.pagescms.org, installer
+son application GitHub sur ce seul dépôt, ouvrir le dépôt, puis inviter les personnes par courriel.
 
 Dans les textes :
 
 - `**gras**` et `*italique*` ;
-- `[[doi]]` ou `[[doi|le DOI]]` rend un mot survolable, à partir de `src/content/glossary.ts` ;
+- `[[doi]]` ou `[[doi|le DOI]]` rend un mot survolable, à partir de `src/content/data/glossaire.json` ;
 - `[texte](https://adresse)` crée un lien.
 
 ## Développement
@@ -38,15 +43,19 @@ Il faut Node.js 22 ou plus récent.
 ```bash
 npm install
 npm run dev          # site local
-npm run check        # types, lint, tests
-npm run check:liens  # liens externes
+npm run check             # types, lint, tous les tests
+npm run check:publication # ce qui bloque la publication : types, lint, tests sauf la relecture
+npm run test:relecture    # la relecture du style du contenu, seule
+npm run check:liens       # liens externes
 ```
 
 ## Publication
 
-Le site est publié sur GitHub Pages à chaque envoi sur `main`. Le workflow
-`.github/workflows/pages.yml` lance `npm run check` puis `npm run build`, et ne publie que si le
-contrôle passe. Dans les réglages du dépôt, Pages doit avoir pour source « GitHub Actions ». Pour
+Le site est publié sur GitHub Pages à chaque envoi sur `main`, y compris depuis l'éditeur. Le
+workflow `.github/workflows/pages.yml` lance `npm run check:publication` puis `npm run build`, et ne
+publie que si ce contrôle passe. En parallèle, la relecture du style ne bloque rien : ses remarques
+vont dans un ticket, qui se ferme seul quand tout est corrigé. Un échec de publication ouvre aussi
+un ticket, assigné au propriétaire du dépôt. Dans les réglages du dépôt, Pages doit avoir pour source « GitHub Actions ». Pour
 republier sans modification : onglet Actions, « Publier le site », « Run workflow ».
 
 ## Technique

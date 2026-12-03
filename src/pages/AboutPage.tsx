@@ -1,9 +1,9 @@
-import { Link } from 'react-router';
-import { AUTHOR_CONTACT } from '@/content/contacts';
-import { AUTHORS, LAST_CHECKED, SITE_FULL_TITLE } from '@/content/site';
+import { PAGE_TEXTS } from '@/content/pages';
+import { AUTHOR_CONTACT, AUTHORS, LAST_CHECKED, SITE_FULL_TITLE } from '@/content/site';
 import { DisplaySettingsLink } from '@/features/preferences/DisplaySettingsLink';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
+import { InlineText } from '@/shared/ui/InlineText';
 import styles from './SimplePage.module.css';
 
 export function AboutPage() {
@@ -17,8 +17,7 @@ export function AboutPage() {
       <h2>Qui a fait ce support ?</h2>
       <p>Conception : {AUTHORS.join(' et ')}.</p>
       <p>
-        Ce support s’appuie sur les ressources du DU et des bibliothèques partenaires, créditées sur
-        la page <Link to="/sources">Sources</Link>. Pour signaler une erreur :{' '}
+        <InlineText text={PAGE_TEXTS.about.credits} /> Pour signaler une erreur :{' '}
         <a href={`mailto:${AUTHOR_CONTACT.email}`}>{AUTHOR_CONTACT.email}</a>.
       </p>
 

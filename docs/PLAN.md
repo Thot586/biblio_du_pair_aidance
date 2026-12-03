@@ -69,5 +69,7 @@ addictologie. Sa question : « Comment une personne pair-aidante trouve-t-elle s
 
 ## Vérifications
 
-`npm run check` lance les types, le lint et les tests. Les tests de contenu contrôlent les
-identifiants, les termes du glossaire et la lisibilité.
+`npm run check` lance les types, le lint et tous les tests. `content.test.ts` contrôle la structure
+du contenu (identifiants, liens, termes du glossaire) et bloque la publication. `editorial.test.ts`
+relit la lisibilité et la typographie, et signale sans bloquer : un texte corrigé dans l'éditeur
+paraît tout de suite.

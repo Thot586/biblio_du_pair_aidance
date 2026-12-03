@@ -1,0 +1,202 @@
+[
+  {
+    "label": "CNRTL",
+    "url": "https://www.cnrtl.fr/",
+    "category": "mots",
+    "description": "les définitions et les synonymes des mots de votre sujet"
+  },
+  {
+    "label": "HeTOP",
+    "url": "https://www.hetop.eu/hetop/",
+    "category": "mots",
+    "description": "pour trouver le terme exact en plusieurs langues"
+  },
+  {
+    "label": "MeSH bilingue",
+    "url": "https://mesh.inserm.fr/FrenchMesh/",
+    "category": "mots",
+    "description": "le [[mesh|MeSH]] en français, proposé par l’Inserm"
+  },
+  {
+    "label": "SantéPsy",
+    "url": "https://santepsy.ascodocpsy.org/",
+    "category": "articles",
+    "description": "la base française en psychiatrie et en santé mentale"
+  },
+  {
+    "label": "Cairn, par Lyon 1",
+    "url": "https://docelec.univ-lyon1.fr/login?url=https://shs.cairn.info/",
+    "category": "articles",
+    "description": "les revues françaises de sciences humaines"
+  },
+  {
+    "label": "LiSSa",
+    "url": "https://www.lissa.fr/dc/#env=lissa",
+    "category": "articles",
+    "description": "la littérature de santé en français"
+  },
+  {
+    "label": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "category": "articles",
+    "description": "la grande base internationale en santé"
+  },
+  {
+    "label": "Semantic Scholar",
+    "url": "https://www.semanticscholar.org/",
+    "category": "articles",
+    "description": "pour repérer vite les articles les plus cités"
+  },
+  {
+    "label": "Google Scholar",
+    "url": "https://scholar.google.com/?hl=fr",
+    "category": "articles",
+    "description": "il ratisse large, en français comme en anglais"
+  },
+  {
+    "label": "Bibliothèque du CRR",
+    "url": "https://centre-ressource-rehabilitation.org/nos-actions/la-bibliotheque/article/la-bibliotheque",
+    "category": "documents",
+    "description": "spécialisée en pair-aidance et en réhabilitation, elle prête ses ouvrages gratuitement"
+  },
+  {
+    "label": "Portail des bibliothèques de Lyon 1",
+    "url": "https://portaildoc.univ-lyon1.fr/",
+    "category": "documents",
+    "description": "le catalogue et les livres numériques de Lyon 1"
+  },
+  {
+    "label": "Sudoc",
+    "url": "https://www.sudoc.abes.fr/cbs/",
+    "category": "documents",
+    "description": "le catalogue des bibliothèques universitaires, qui indique où trouver un livre, une thèse ou un mémoire"
+  },
+  {
+    "label": "DUMAS",
+    "url": "https://dumas.ccsd.cnrs.fr/",
+    "category": "documents",
+    "description": "des mémoires et des thèses d’exercice en [[open-access|accès libre]]"
+  },
+  {
+    "label": "theses.fr",
+    "url": "https://theses.fr/",
+    "category": "documents",
+    "description": "les thèses soutenues en France depuis 1985"
+  },
+  {
+    "label": "HAL",
+    "url": "https://hal.science/",
+    "category": "documents",
+    "description": "une archive ouverte de travaux scientifiques"
+  },
+  {
+    "label": "BASE",
+    "url": "https://www.base-search.net/",
+    "category": "documents",
+    "description": "un [[moteur-de-recherche|moteur de recherche]] d’archives ouvertes du monde entier"
+  },
+  {
+    "label": "Légifrance",
+    "url": "https://www.legifrance.gouv.fr/",
+    "category": "documents",
+    "description": "le site officiel du droit français, la seule version qui fait foi"
+  },
+  {
+    "label": "Unpaywall",
+    "url": "https://unpaywall.org/",
+    "category": "trier",
+    "description": "un service qui repère les versions légales et gratuites d’un article"
+  },
+  {
+    "label": "Allo la doc ?",
+    "url": "https://www.ascodocpsy.org/allo-la-doc/",
+    "category": "trier",
+    "description": "des guides courts du réseau Ascodocpsy, pour repérer une information fiable"
+  },
+  {
+    "label": "Le guide APA de la BU Lyon 1",
+    "url": "https://portaildoc.univ-lyon1.fr/les-collections/explorer-par-themes/guide-bibliographique-de-la-norme-apa-7th-zotero",
+    "category": "citer",
+    "description": "les règles [[apa|APA]] suivies sur ce site, avec une foire aux questions pour les cas particuliers"
+  },
+  {
+    "label": "Zotero",
+    "url": "https://www.zotero.org/",
+    "category": "citer",
+    "description": "un logiciel et une extension pour le navigateur, si vous avez beaucoup de lectures"
+  },
+  {
+    "label": "ZoteroBib",
+    "url": "https://zbib.org/",
+    "category": "citer",
+    "description": "pour une liste rapide, sans compte ni installation"
+  },
+  {
+    "label": "Les tutoriels Zotero de la BU Lyon 1",
+    "url": "https://portaildoc.univ-lyon1.fr/se-former/gerer-sa-bibliographie",
+    "category": "citer"
+  },
+  {
+    "label": "Les ateliers Zotero de la BU Lyon 1",
+    "url": "https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero",
+    "category": "citer",
+    "description": "une heure en atelier vous fera gagner beaucoup de temps"
+  },
+  {
+    "label": "L’outil bibliographique Diapason",
+    "url": "https://mondiapason.ca/fr/outil-bibliographique",
+    "category": "citer",
+    "description": "pratique, mais ses règles québécoises diffèrent parfois de celles de Lyon 1"
+  },
+  {
+    "label": "Comment fonctionnent les modèles de langage",
+    "url": "https://developmentalsystems.org/chatgpt_5_minutes/fr/",
+    "category": "ia",
+    "description": "une série de vidéos du centre Inria de l’université de Bordeaux"
+  },
+  {
+    "label": "Comprendre l’IA pour la démystifier",
+    "url": "https://framamia.org/fr/",
+    "category": "ia",
+    "description": "le site de l’association Framasoft"
+  },
+  {
+    "label": "S’opposer à l’entraînement des IA sur ses données, par la CNIL",
+    "url": "https://www.cnil.fr/fr/ia-comment-sopposer-la-reutilisation-de-ses-donnees-personnelles-entrainement-agent-conversationnel",
+    "category": "ia",
+    "description": "la marche à suivre pour les principaux outils"
+  },
+  {
+    "label": "Anonymisation et pseudonymisation, par la CNIL",
+    "url": "https://www.cnil.fr/fr/lanonymisation-de-donnees-personnelles",
+    "category": "ia"
+  },
+  {
+    "label": "IA générative et vie privée, l’affiche de la CNIL",
+    "url": "https://www.cnil.fr/sites/default/files/2026-05/affiche_ia_generative_et_vie_privee_fr.pdf",
+    "category": "ia",
+    "description": "en PDF"
+  },
+  {
+    "label": "Le module IA du Tuto des BU de Lyon 1",
+    "url": "https://foad.univ-lyon1.fr/mod/book/view.php?id=3026&chapterid=477&lang=en",
+    "category": "ia"
+  },
+  {
+    "label": "IA et recherche documentaire, formation de l’URFIST",
+    "url": "https://callisto-formation.fr/course/view.php?id=952",
+    "category": "ia"
+  },
+  {
+    "label": "Les tutoriels du Centre ressource de réhabilitation",
+    "url": "https://centre-ressource-rehabilitation.org/tutoriels-recherches-documentaires-et-bibliographie",
+    "category": "apprendre",
+    "description": "recherches documentaires et [[bibliographie|bibliographie]]"
+  },
+  {
+    "label": "DocToBib",
+    "url": "https://www.youtube.com/@DocToBib",
+    "category": "apprendre",
+    "description": "des tutoriels vidéo sur la recherche en santé"
+  }
+]

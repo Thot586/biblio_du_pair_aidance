@@ -27,6 +27,17 @@ export function ToolboxPage() {
           </LinkRowList>
         </section>
       ))}
+      <section className={styles.group}>
+        <h2>Trouver d’autres sites et guides</h2>
+        <LinkRowList>
+          <li>
+            <LinkRow to="/ressources" title="Ressources conseillées">
+              Les sites et les guides que nous vous conseillons, rangés selon ce que vous voulez
+              faire.
+            </LinkRow>
+          </li>
+        </LinkRowList>
+      </section>
     </article>
   );
 }

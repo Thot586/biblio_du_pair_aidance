@@ -102,8 +102,11 @@ tapent ailleurs reste cherchable, grâce à `aliases` dans `features/tools/catal
 - Un nouvel outil doit être rangé dans un groupe de `TOOL_GROUPS`, selon ce que la personne veut
   faire.
 - Une nouvelle page de niveau 2 ou plus reçoit un `Breadcrumb`.
-- Une nouvelle situation fréquente va dans `content/shortcuts.ts`. Six suffisent : au-delà, on ne les
+- Une nouvelle situation fréquente va dans `content/data/pages.json` (accueil). Six suffisent : au-delà, on ne les
   lit plus.
+- Un site ou un guide extérieur conseillé va dans la page « Ressources conseillées »
+  (`content/data/ressources.json`), jamais dans le menu. Cette page s'ouvre depuis la boîte à
+  outils, le pied de page et la recherche.
 - Tout ce qui se cale par rapport au haut de l'écran (liste latérale, ancres, bulles, fenêtres)
   part de `--header-pinned`, défini dans `styles/tokens.css`. Ne jamais écrire une hauteur d'en-tête
   en dur.

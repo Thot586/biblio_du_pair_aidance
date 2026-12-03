@@ -1,0 +1,8 @@
+.group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.group h2 {
+  font-size: var(--text-h3);
+}

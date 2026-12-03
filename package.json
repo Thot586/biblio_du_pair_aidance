@@ -14,7 +14,10 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:publication": "vitest run --exclude src/content/editorial.test.ts",
+    "test:relecture": "vitest run src/content/editorial.test.ts",
     "check": "npm run typecheck && npm run lint && npm run test",
+    "check:publication": "npm run typecheck && npm run lint && npm run test:publication",
     "check:liens": "node scripts/check-links.mjs"
   },
   "dependencies": {

@@ -1,6 +1,8 @@
+import { PAGE_TEXTS } from '@/content/pages';
 import { CREDITS } from '@/content/sources';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
+import { InlineText } from '@/shared/ui/InlineText';
 import styles from './SimplePage.module.css';
 
 export function SourcesPage() {
@@ -10,8 +12,7 @@ export function SourcesPage() {
     <article className={styles.page}>
       <h1>Sources</h1>
       <p>
-        Ce support a été réécrit pour le rendre plus simple et plus progressif. Voici les documents
-        sur lesquels il s’appuie.
+        <InlineText text={PAGE_TEXTS.sources.intro} />
       </p>
       <ul className={styles.list}>
         {CREDITS.map((credit) => (

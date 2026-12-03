@@ -102,8 +102,8 @@ function BlockView({ block }: { block: Block }) {
           </thead>
           <tbody>
             {block.rows.map((row) => (
-              <tr key={row.join('|')}>
-                {row.map((cell, index) =>
+              <tr key={row.cells.join('|')}>
+                {row.cells.map((cell, index) =>
                   index === 0 ? (
                     <th key={index} scope="row">
                       <InlineText text={cell} />

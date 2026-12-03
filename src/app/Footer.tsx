@@ -35,6 +35,7 @@ export function Footer() {
           <p className={styles.title}>{SITE_FULL_TITLE}</p>
           <p>Conception : {AUTHORS.join(' et ')}.</p>
           <p className={styles.links}>
+            <Link to="/ressources">Ressources conseillées</Link>
             <Link to="/sources">Sources</Link>
             <Link to="/aide">Qui peut m’aider ?</Link>
             <Link to="/a-propos">À propos et confidentialité</Link>

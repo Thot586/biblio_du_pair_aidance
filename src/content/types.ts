@@ -1,6 +1,7 @@
 /**
- * Modèle du contenu pédagogique. Le contenu est de la donnée pure : pour corriger un
- * texte, on édite les fichiers de `src/content/sections`, sans toucher aux composants.
+ * Modèle du contenu pédagogique. Le contenu est de la donnée pure, rangée dans
+ * `src/content/data/*.json` : on le corrige dans l'éditeur Pages CMS (voir `.pages.yml`),
+ * sans toucher aux composants. `content.test.ts` en vérifie la structure avant chaque publication.
  *
  * Mini-syntaxe des textes (`InlineText`) :
  *   **gras**   *italique*   [[doi]] ou [[doi|le DOI]] pour un terme du glossaire
@@ -70,7 +71,8 @@ export interface CalloutBlock {
   kind: 'callout';
   tone: CalloutTone;
   title: string;
-  text: InlineText | InlineText[];
+  /** Un paragraphe par élément. */
+  text: InlineText[];
 }
 
 /** Détail facultatif, replié par défaut. */
@@ -103,11 +105,16 @@ export interface DisplayBlock {
   label: string;
 }
 
+/** Une ligne est un objet, et non un tableau de tableaux, pour que l'éditeur sache la modifier. */
+export interface TableRow {
+  cells: InlineText[];
+}
+
 export interface TableBlock {
   kind: 'table';
   caption: string;
   headers: string[];
-  rows: InlineText[][];
+  rows: TableRow[];
 }
 
 /** Deux formulations côte à côte : ce qu'on évite, ce qu'on préfère. */
@@ -194,6 +201,19 @@ export interface GlossaryEntry {
   /** Les formes du mot dans les textes, pour vérifier qu'il est bien expliqué. */
   forms: readonly string[];
 }
+
+/** Une ressource conseillée par l'équipe, affichée sur la page « Ressources conseillées ». */
+export interface Resource {
+  /** Texte simple : c'est le nom du lien. */
+  label: string;
+  url: string;
+  category: ResourceCategory;
+  /** Une courte précision, affichée après le nom. */
+  description?: InlineText;
+}
+
+export type ResourceCategory =
+  'pair-aidance' | 'mots' | 'articles' | 'documents' | 'trier' | 'citer' | 'ia' | 'apprendre';
 
 export type LessonKey = `${string}/${string}`;
 

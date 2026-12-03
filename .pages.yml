@@ -1,0 +1,689 @@
+# Éditeur de contenu Pages CMS (https://pagescms.org). Il écrit dans src/content/data.
+# Chaque enregistrement est un commit sur main, qui relance la publication du site.
+# Les listes de choix (animations, outils, rubriques) suivent le code : content.test.ts
+# vérifie qu'il n'en manque aucune. Pas de section media : aucun document ne va dans ce
+# dépôt public, on donne un lien vers lui.
+
+settings:
+  content:
+    merge: true
+
+components:
+  texte:
+    type: text
+    required: true
+    description: 'Gras : **mots**. Italique : *mots*. Mot du glossaire : [[identifiant]] ou [[identifiant|texte affiché]]. Lien : [texte](https://adresse) ou [texte](/page-du-site).'
+
+  adresse-web:
+    type: string
+    required: true
+    pattern:
+      regex: '^https?://\S+$'
+      message: Une adresse complète, qui commence par https://
+
+  bloc-paragraph:
+    type: object
+    fields:
+      - name: text
+        label: Texte
+        component: texte
+
+  bloc-heading:
+    type: object
+    fields:
+      - name: text
+        label: Intertitre
+        type: string
+        required: true
+
+  bloc-list:
+    type: object
+    fields:
+      - name: ordered
+        label: Liste numérotée
+        type: boolean
+      - name: items
+        label: Éléments
+        component: texte
+        list: true
+
+  bloc-callout:
+    type: object
+    fields:
+      - name: tone
+        label: Sorte d’encadré
+        type: select
+        required: true
+        options:
+          values:
+            - value: tip
+              label: Conseil
+            - value: warning
+              label: Attention
+            - value: example
+              label: Exemple
+            - value: rule
+              label: Règle
+      - name: title
+        label: Titre de l’encadré
+        type: string
+        required: true
+      - name: text
+        label: Paragraphes
+        component: texte
+        list: true
+
+  bloc-scene:
+    type: object
+    fields:
+      - name: scene
+        label: Animation
+        type: select
+        required: true
+        options:
+          values:
+            - value: six-etapes
+              label: Les six étapes d’une recherche
+            - value: reference-piste
+              label: À quoi sert une référence ?
+            - value: entonnoir
+              label: Du sujet à la question
+            - value: qqoqcp
+              label: Six questions pour préciser son sujet
+            - value: carte-mentale
+              label: Dessiner ses idées
+            - value: et-ou-sauf
+              label: ET, OU, SAUF
+            - value: guillemets-asterisque
+              label: Guillemets et astérisque
+            - value: traduire-mesh
+              label: Trouver le mot anglais
+            - value: scholar
+              label: Trois réglages sur Google Scholar
+            - value: pubmed
+              label: Une première recherche sur PubMed
+            - value: semantic-scholar
+              label: Explorer avec Semantic Scholar
+            - value: cairn-lyon1
+              label: Ouvrir Cairn avec Lyon 1
+            - value: bruit-silence
+              label: Le bruit et le silence
+            - value: fiabilite
+              label: Quatre questions à poser à un document
+            - value: imrad
+              label: Le plan d’un article
+            - value: citer-texte-liste
+              label: Du texte à la liste
+            - value: anatomie-reference
+              label: Les morceaux d’une référence
+            - value: zotero
+              label: Zotero en cinq gestes
+            - value: mot-suivant
+              label: Comment une IA écrit
+            - value: cycle-ia
+              label: L’IA à chaque étape, et vous au centre
+            - value: hallucination
+              label: La fausse référence
+            - value: anonymiser
+              label: Anonymiser avant d’écrire
+            - value: actif
+              label: La méthode ACTIF
+
+  bloc-tool:
+    type: object
+    fields:
+      - name: tool
+        label: Outil
+        type: select
+        required: true
+        options:
+          values:
+            - value: atelier-question
+              label: Atelier de question de recherche
+            - value: constructeur-equation
+              label: Mes mots de recherche
+            - value: choisir-outil
+              label: Quel outil choisir ?
+            - value: mise-en-forme-apa
+              label: Mettre ma référence en APA
+            - value: verifier-reference
+              label: Cette référence existe-t-elle ?
+            - value: preparer-prompt
+              label: Préparer ma demande à une IA
+            - value: declaration-ia
+              label: Ma déclaration d’usage de l’IA
+
+  bloc-links:
+    type: object
+    fields:
+      - name: title
+        label: Titre (facultatif)
+        type: string
+      - name: links
+        label: Liens
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Nom du lien
+            type: string
+            required: true
+          - name: url
+            label: Adresse
+            component: adresse-web
+          - name: description
+            label: Précision (facultative)
+            type: string
+            description: Quelques mots, sans majuscule au début ni point final.
+
+  bloc-display:
+    type: object
+    fields:
+      - name: label
+        label: Texte du bouton qui ouvre « Affichage »
+        type: string
+        required: true
+
+  bloc-table:
+    type: object
+    fields:
+      - name: caption
+        label: Titre du tableau
+        type: string
+        required: true
+      - name: headers
+        label: En-têtes des colonnes
+        type: string
+        list: true
+      - name: rows
+        label: Lignes
+        type: object
+        list: true
+        fields:
+          - name: cells
+            label: Cases, de gauche à droite
+            component: texte
+            list: true
+
+  bloc-compare:
+    type: object
+    fields:
+      - name: before
+        label: Ce qu’on évite
+        type: object
+        fields:
+          - name: label
+            label: Étiquette
+            type: string
+            required: true
+          - name: text
+            label: Formulation
+            component: texte
+      - name: after
+        label: Ce qu’on préfère
+        type: object
+        fields:
+          - name: label
+            label: Étiquette
+            type: string
+            required: true
+          - name: text
+            label: Formulation
+            component: texte
+      - name: why
+        label: Pourquoi (facultatif)
+        type: text
+
+  bloc-reference:
+    type: object
+    fields:
+      - name: label
+        label: Sorte de document (facultatif)
+        type: string
+      - name: reference
+        label: Référence complète
+        component: texte
+      - name: inText
+        label: Citation dans le texte (facultative)
+        type: text
+
+  contenu-replie:
+    type: block
+    list: true
+    blockKey: kind
+    blocks:
+      - name: paragraph
+        label: Paragraphe
+        component: bloc-paragraph
+      - name: heading
+        label: Intertitre
+        component: bloc-heading
+      - name: list
+        label: Liste
+        component: bloc-list
+      - name: callout
+        label: Encadré
+        component: bloc-callout
+      - name: scene
+        label: Animation
+        component: bloc-scene
+      - name: tool
+        label: Outil du site
+        component: bloc-tool
+      - name: links
+        label: Liens vers d’autres sites
+        component: bloc-links
+      - name: display
+        label: Bouton « Affichage »
+        component: bloc-display
+      - name: table
+        label: Tableau
+        component: bloc-table
+      - name: compare
+        label: Comparaison
+        component: bloc-compare
+      - name: reference
+        label: Exemple de référence
+        component: bloc-reference
+
+content:
+  - name: parcours
+    label: Parcours
+    type: collection
+    path: src/content/data/sections
+    format: json
+    operations: false
+    view:
+      fields: [question]
+      primary: question
+    fields:
+      - name: id
+        type: string
+        hidden: true
+      - name: slug
+        label: Adresse de la section
+        type: string
+        readonly: true
+      - name: question
+        label: Titre de la section, en forme de question
+        type: string
+        required: true
+      - name: shortTitle
+        label: Titre court, pour le fil d’Ariane (un ou deux mots)
+        type: string
+        required: true
+      - name: promise
+        label: Ce que la personne saura faire à la fin
+        component: texte
+      - name: lessons
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.question}'
+        fields:
+          - name: slug
+            label: Adresse de la page
+            type: string
+            readonly: true
+            description: Fixée une fois pour toutes, pour que les liens partagés marchent toujours.
+          - name: question
+            label: Titre de la page, en forme de question
+            type: string
+            required: true
+          - name: summary
+            label: L’essentiel, en quelques lignes
+            component: texte
+          - name: minutes
+            label: Temps de lecture, en minutes
+            type: number
+            required: true
+          - name: blocks
+            label: Contenu de la page
+            type: block
+            list: true
+            blockKey: kind
+            blocks:
+              - name: paragraph
+                label: Paragraphe
+                component: bloc-paragraph
+              - name: heading
+                label: Intertitre
+                component: bloc-heading
+              - name: list
+                label: Liste
+                component: bloc-list
+              - name: callout
+                label: Encadré
+                component: bloc-callout
+              - name: more
+                label: « En savoir plus », replié
+                fields:
+                  - name: title
+                    label: Titre affiché
+                    type: string
+                    required: true
+                  - name: blocks
+                    label: Contenu replié
+                    component: contenu-replie
+              - name: scene
+                label: Animation
+                component: bloc-scene
+              - name: tool
+                label: Outil du site
+                component: bloc-tool
+              - name: links
+                label: Liens vers d’autres sites
+                component: bloc-links
+              - name: display
+                label: Bouton « Affichage »
+                component: bloc-display
+              - name: table
+                label: Tableau
+                component: bloc-table
+              - name: compare
+                label: Comparaison
+                component: bloc-compare
+              - name: reference
+                label: Exemple de référence
+                component: bloc-reference
+          - name: takeaways
+            label: À retenir (de 2 à 4 points)
+            component: texte
+            list:
+              min: 2
+              max: 4
+      - name: quiz
+        label: Quiz de la section
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.prompt}'
+        fields:
+          - name: id
+            label: Identifiant (automatique)
+            type: uuid
+          - name: prompt
+            label: Question
+            component: texte
+          - name: multiple
+            label: Plusieurs bonnes réponses possibles
+            type: boolean
+          - name: choices
+            label: Réponses proposées
+            type: object
+            list:
+              min: 2
+            fields:
+              - name: text
+                label: Réponse
+                component: texte
+              - name: correct
+                label: C’est une bonne réponse
+                type: boolean
+              - name: feedback
+                label: Explication affichée après le choix
+                component: texte
+
+  - name: glossaire
+    label: Glossaire
+    type: file
+    path: src/content/data/glossaire.json
+    list: true
+    fields:
+      - name: id
+        label: Identifiant, pour écrire [[identifiant]] dans un texte
+        type: string
+        required: true
+        description: Ne le changez pas pour un mot existant, les textes qui le citent ne le trouveraient plus.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Minuscules sans accent, chiffres et tirets, par exemple texte-integral.
+      - name: term
+        label: Le mot, tel qu’il s’affiche
+        type: string
+        required: true
+      - name: definition
+        label: Explication courte, affichée au survol
+        component: texte
+      - name: detail
+        label: Détail, affiché au clic
+        component: texte
+      - name: forms
+        label: Formes du mot dans les textes (pluriel, verbe…)
+        type: string
+        list: true
+
+  - name: ressources
+    label: Ressources conseillées
+    type: file
+    path: src/content/data/ressources.json
+    list: true
+    fields:
+      - name: label
+        label: Nom du site ou du guide
+        type: string
+        required: true
+      - name: url
+        label: Adresse
+        component: adresse-web
+      - name: category
+        label: Rubrique
+        type: select
+        required: true
+        options:
+          values:
+            - value: pair-aidance
+              label: Comprendre la pair-aidance
+            - value: mots
+              label: Trouver mes mots
+            - value: articles
+              label: Chercher des articles
+            - value: documents
+              label: Trouver un mémoire, un livre ou un texte de loi
+            - value: trier
+              label: Lire et trier mes documents
+            - value: citer
+              label: Citer mes sources
+            - value: ia
+              label: Utiliser une IA avec prudence
+            - value: apprendre
+              label: Apprendre à chercher
+      - name: description
+        label: Précision (facultative)
+        type: string
+        description: Quelques mots, sans majuscule au début ni point final, par exemple « la base française en psychiatrie ».
+
+  - name: pages
+    label: Textes des pages
+    type: file
+    path: src/content/data/pages.json
+    fields:
+      - name: home
+        label: Accueil
+        type: object
+        fields:
+          - name: lead
+            label: Phrase d’accueil
+            component: texte
+          - name: shortcutsTitle
+            label: Titre des situations
+            type: string
+            required: true
+          - name: shortcuts
+            label: Les six situations
+            type: object
+            list:
+              min: 6
+              max: 6
+            fields:
+              - name: label
+                label: Situation, comme on se la dit à soi-même
+                type: string
+                required: true
+              - name: to
+                label: Page ouverte
+                type: string
+                readonly: true
+          - name: courseTitle
+            label: Titre du parcours
+            type: string
+            required: true
+          - name: courseIntro
+            label: Présentation du parcours
+            component: texte
+      - name: help
+        label: Qui peut m’aider ?
+        type: object
+        fields:
+          - name: intro
+            label: Introduction
+            component: texte
+          - name: university
+            label: Encadré de l’Université Lyon 1
+            type: object
+            fields:
+              - name: title
+                label: Titre
+                type: string
+                required: true
+              - name: text
+                label: Texte
+                component: texte
+              - name: links
+                label: Liens
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: Nom du lien
+                    type: string
+                    required: true
+                  - name: url
+                    label: Adresse
+                    component: adresse-web
+      - name: about
+        label: À propos
+        type: object
+        fields:
+          - name: credits
+            label: Phrase sur les ressources du support
+            component: texte
+      - name: sources
+        label: Sources
+        type: object
+        fields:
+          - name: intro
+            label: Introduction
+            component: texte
+      - name: glossary
+        label: Glossaire
+        type: object
+        fields:
+          - name: intro
+            label: Introduction
+            component: texte
+      - name: resources
+        label: Ressources conseillées
+        type: object
+        fields:
+          - name: intro
+            label: Introduction
+            component: texte
+
+  - name: contacts
+    label: Contacts des documentalistes
+    type: file
+    path: src/content/data/contacts.json
+    list: true
+    fields:
+      - name: name
+        label: Lieu
+        type: string
+        required: true
+      - name: topics
+        label: Spécialités
+        type: text
+      - name: details
+        label: Précisions (adresse, horaires)
+        type: text
+      - name: people
+        label: Personnes à contacter
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nom
+            type: string
+            required: true
+          - name: email
+            label: Adresse électronique
+            type: string
+            required: true
+            pattern:
+              regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+              message: Une adresse électronique complète.
+
+  - name: sources
+    label: Sources du support
+    type: file
+    path: src/content/data/sources.json
+    list: true
+    fields:
+      - name: title
+        label: Titre du document
+        type: string
+        required: true
+      - name: url
+        label: Adresse (facultative)
+        type: string
+        pattern:
+          regex: '^(https?://\S+)?$'
+          message: Une adresse complète, qui commence par https://
+      - name: note
+        label: Précision (facultative)
+        type: string
+
+  - name: site
+    label: Titre, auteurs et contact du site
+    type: file
+    path: src/content/data/site.json
+    fields:
+      - name: title
+        label: Titre affiché à l’accueil
+        type: string
+        required: true
+      - name: subtitle
+        label: Sous-titre
+        type: string
+        required: true
+      - name: fullTitle
+        label: Intitulé complet (pied de page)
+        type: string
+        required: true
+      - name: shortTitle
+        label: Titre court (onglet du navigateur)
+        type: string
+        required: true
+      - name: authors
+        label: Auteurs
+        type: string
+        list: true
+      - name: lastChecked
+        label: Date de la dernière vérification des liens, en toutes lettres
+        type: string
+        required: true
+      - name: contact
+        label: Contact pour signaler une erreur
+        type: object
+        fields:
+          - name: name
+            label: Nom
+            type: string
+            required: true
+          - name: email
+            label: Adresse électronique
+            type: string
+            required: true

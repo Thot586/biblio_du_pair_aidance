@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { glossary } from '@/content/glossary';
+import { PAGE_TEXTS } from '@/content/pages';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { normalizeForSearch } from '@/shared/lib/text';
 import { InlineText } from '@/shared/ui/InlineText';
@@ -20,7 +21,9 @@ export function GlossaryPage() {
   return (
     <article className={styles.page}>
       <h1>Glossaire</h1>
-      <p>Les mots de la recherche, expliqués simplement.</p>
+      <p>
+        <InlineText text={PAGE_TEXTS.glossary.intro} />
+      </p>
       <label className={styles.search}>
         Filtrer cette liste
         <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />

@@ -1,22 +1,26 @@
-import { citerSection } from './sections/citer';
-import { commencerSection } from './sections/commencer';
-import { iaSection } from './sections/ia';
-import { motsSection } from './sections/mots';
-import { ouChercherSection } from './sections/ouChercher';
-import { questionSection } from './sections/question';
-import { trierSection } from './sections/trier';
+import citer from './data/sections/6-citer.json';
+import commencer from './data/sections/1-commencer.json';
+import ia from './data/sections/7-ia.json';
+import mots from './data/sections/3-mots.json';
+import ouChercher from './data/sections/4-ou-chercher.json';
+import question from './data/sections/2-question.json';
+import trier from './data/sections/5-trier.json';
+import { normalize } from './load';
 import type { Lesson, Section } from './types';
 
-/** L'ordre conseillé. Chaque section se lit aussi seule. */
+/**
+ * L'ordre conseillé. Chaque section se lit aussi seule. Les fichiers sont numérotés pour que
+ * l'éditeur les range dans cet ordre.
+ */
 export const course: readonly Section[] = [
-  commencerSection,
-  questionSection,
-  motsSection,
-  ouChercherSection,
-  trierSection,
-  citerSection,
-  iaSection,
-];
+  commencer,
+  question,
+  mots,
+  ouChercher,
+  trier,
+  citer,
+  ia,
+].map((data) => normalize(data) as Section);
 
 export function findSection(slug: string | undefined): Section | undefined {
   return course.find((section) => section.slug === slug);

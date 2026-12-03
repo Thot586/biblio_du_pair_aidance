@@ -1,4 +1,4 @@
-// Vérifie que les liens externes du contenu répondent encore.
+// Vérifie que les liens externes du code et du contenu (`src/content/data`) répondent encore.
 // Beaucoup de sites refusent les robots : seul un 404 ou un 410 prouve qu'un lien est mort.
 // Les DOI sont vérifiés auprès de Crossref, car les éditeurs bloquent ce type de contrôle.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -16,7 +16,7 @@ function files(directory) {
   return readdirSync(directory).flatMap((name) => {
     const path = join(directory, name);
     if (statSync(path).isDirectory()) return files(path);
-    return /\.(ts|tsx)$/.test(name) && !name.includes('.test.') ? [path] : [];
+    return /\.(ts|tsx|json)$/.test(name) && !name.includes('.test.') ? [path] : [];
   });
 }
 
@@ -46,7 +46,9 @@ async function check(url) {
 
 const results = await Promise.all(links.map(async (url) => ({ url, status: await check(url) })));
 const dead = results.filter(({ status }) => status === 404 || status === 410);
-const uncertain = results.filter(({ status }) => status !== 200 && !dead.some((d) => d.status === status));
+const uncertain = results.filter(
+  ({ status }) => status !== 200 && !dead.some((d) => d.status === status),
+);
 
 console.log(
   `${results.length} liens vérifiés : ${dead.length} morts, ${uncertain.length} à vérifier dans un navigateur.`,

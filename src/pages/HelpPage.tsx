@@ -1,17 +1,19 @@
 import { CONTACT_PLACES } from '@/content/contacts';
+import { PAGE_TEXTS } from '@/content/pages';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
+import { InlineText } from '@/shared/ui/InlineText';
 import styles from './SimplePage.module.css';
 
 export function HelpPage() {
+  const { help } = PAGE_TEXTS;
   usePageTitle('Qui peut m’aider ?');
 
   return (
     <article className={styles.page}>
       <h1>Qui peut m’aider ?</h1>
       <p>
-        Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie.
-        Leur demander de l’aide est normal, et c’est même une bonne façon d’avancer.
+        <InlineText text={help.intro} />
       </p>
       {CONTACT_PLACES.map((place) => (
         <section key={place.name}>
@@ -28,22 +30,16 @@ export function HelpPage() {
         </section>
       ))}
       <section>
-        <h2>À l’Université Lyon 1</h2>
+        <h2>{help.university.title}</h2>
         <p>
-          Le portail des bibliothèques propose des ressources à distance, des tutoriels et des
-          ateliers Zotero.
+          <InlineText text={help.university.text} />
         </p>
         <ul className={styles.list}>
-          <li>
-            <ExternalLink href="https://portaildoc.univ-lyon1.fr/">
-              Portail des bibliothèques de Lyon 1
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink href="https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero">
-              Ateliers Zotero
-            </ExternalLink>
-          </li>
+          {help.university.links.map((link) => (
+            <li key={link.url}>
+              <ExternalLink href={link.url}>{link.label}</ExternalLink>
+            </li>
+          ))}
         </ul>
       </section>
     </article>
