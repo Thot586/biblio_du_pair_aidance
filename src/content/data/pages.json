@@ -1,6 +1,6 @@
 {
   "home": {
-    "lead": "Vous n’avez jamais fait de recherche documentaire ? Ne vous inquiétez pas, nous allons avancer ensemble.",
+    "lead": "Pour la recherche documentaire du mémoire : trouver sa question, chercher, trier, citer en APA, et utiliser l’IA avec prudence.",
     "shortcutsTitle": "Un point précis vous bloque ?",
     "courseTitle": "Le parcours, section par section",
     "courseIntro": "Suivez les sections dans l’ordre si vous débutez, ou allez directement à celle qui vous aide aujourd’hui. Chaque tuile se colore au fil de votre lecture.",
@@ -32,7 +32,7 @@
     ]
   },
   "help": {
-    "intro": "Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie. Leur demander de l’aide est normal, et c’est même une bonne façon d’avancer.",
+    "intro": "Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie. Écrivez-leur dès qu’une étape vous bloque.",
     "university": {
       "title": "À l’Université Lyon 1",
       "text": "Le portail des bibliothèques propose des ressources à distance, des tutoriels et des ateliers Zotero.",
@@ -52,7 +52,7 @@
     "credits": "Ce support s’appuie sur les ressources du DU et des bibliothèques partenaires, créditées sur la page [Sources](/sources)."
   },
   "sources": {
-    "intro": "Ce support a été réécrit pour le rendre plus simple et plus progressif. Voici les documents sur lesquels il s’appuie."
+    "intro": "Ce support a été réécrit à partir des documents suivants."
   },
   "glossary": {
     "intro": "Les mots de la recherche, expliqués simplement."

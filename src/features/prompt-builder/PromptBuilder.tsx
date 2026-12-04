@@ -55,8 +55,8 @@ export function PromptBuilder() {
           1. Remplissez ce qui vous est utile
         </h2>
         <p>
-          Il s’agit de préparer votre <Term id="prompt" label="demande" /> à l’IA. Vous n’avez pas
-          besoin de tout remplir. Ce que vous écrivez ici n’est pas envoyé.
+          Préparez ici votre <Term id="prompt" label="demande" /> à l’IA. Vous n’avez pas besoin de
+          tout remplir. Ce que vous écrivez ici n’est pas envoyé.
         </p>
         {FIELDS.map((field) => (
           <Field

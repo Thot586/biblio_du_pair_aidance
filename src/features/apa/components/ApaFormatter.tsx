@@ -293,8 +293,8 @@ export function ApaFormatter() {
               </Button>
             </div>
             <p className={panel.note}>
-              Relisez toujours le résultat : un outil ne remplace pas vos yeux. Vérifiez notamment
-              les majuscules du titre et l’orthographe des noms.
+              Relisez toujours le résultat, en particulier les majuscules du titre et l’orthographe
+              des noms.
             </p>
           </div>
         )}
