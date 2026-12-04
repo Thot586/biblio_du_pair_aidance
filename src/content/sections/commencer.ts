@@ -6,27 +6,27 @@ export const commencerSection: Section = {
   question: 'Par où commencer ?',
   shortTitle: 'Commencer',
   promise:
-    'Si vous n’avez jamais fait de recherche documentaire, vous êtes au bon endroit. Prenons le temps de voir à quoi cela sert, quels mots on utilise, et comment se déroule une recherche du début à la fin.',
+    'Une recherche documentaire sert à appuyer votre mémoire sur ce que d’autres ont écrit. Elle suit six étapes, avec trois mots à connaître : source, référence et bibliographie.',
   lessons: [
     {
       slug: 'pourquoi-chercher',
       question: 'Pourquoi chercher ce que d’autres ont écrit ?',
       minutes: 4,
       summary:
-        'Votre mémoire repose sur deux piliers : votre expérience, et ce que d’autres ont déjà écrit sur le sujet. Les lectures vous aident à prendre du recul sur ce que vous avez vécu et à appuyer ce que vous avancez.',
+        'Votre mémoire s’appuie sur votre expérience, et sur ce que d’autres ont déjà écrit sur le sujet. Les lectures vous aident à prendre du recul sur ce que vous avez vécu et à appuyer ce que vous avancez.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Vous vous demandez peut-être à quoi servent tous ces articles, alors que vous connaissez le sujet de l’intérieur. C’est une question tout à fait légitime. Votre [[savoir-experientiel|savoir expérientiel]] est précieux, et le DU vous demande justement de le mobiliser.',
+          text: 'Vous vous demandez peut-être à quoi servent tous ces articles, alors que vous connaissez le sujet de l’intérieur. Le DU vous demande justement de mobiliser votre [[savoir-experientiel|savoir expérientiel]].',
         },
         {
           kind: 'paragraph',
-          text: 'Seulement, un mémoire s’adresse à des personnes qui n’ont pas vécu ce que vous avez vécu. Pour les convaincre, vous allez montrer que votre réflexion rejoint, complète ou discute ce que d’autres ont observé. C’est tout l’intérêt de la recherche documentaire.',
+          text: 'Seulement, un mémoire s’adresse à des personnes qui n’ont pas vécu ce que vous avez vécu. Pour les convaincre, vous montrez que votre réflexion rejoint, complète ou discute ce que d’autres ont observé.',
         },
         {
           kind: 'callout',
           tone: 'example',
-          title: 'Prenons l’exemple de Sam',
+          title: 'L’exemple de Sam',
           text: 'Sam a remarqué que son arrivée dans l’équipe a été difficile. En lisant, Sam découvre que d’autres personnes pair-aidantes décrivent la même chose. Son impression devient alors un argument : « Mon expérience rejoint ce que décrivent d’autres travaux ».',
         },
         {
@@ -44,7 +44,7 @@ export const commencerSection: Section = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Non, et c’est même impossible. On vous demande de lire quelques textes bien choisis, puis de montrer ce qu’ils vous apprennent. Il vaut mieux dix documents bien compris que trente survolés.',
+              text: 'Non, et c’est même impossible. On vous demande de lire quelques textes bien choisis, puis de montrer ce qu’ils vous apprennent.',
             },
           ],
         },
@@ -52,7 +52,7 @@ export const commencerSection: Section = {
       takeaways: [
         'Votre expérience reste au cœur du mémoire : les lectures viennent la nourrir et l’appuyer.',
         'Le DU attend entre 5 et 25 références, jusqu’à 30 au maximum, de types variés.',
-        'Mieux vaut peu de documents bien lus que beaucoup de documents survolés.',
+        'Lisez quelques textes bien choisis, et montrez ce qu’ils vous apprennent.',
       ],
     },
     {
@@ -64,7 +64,7 @@ export const commencerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Ces trois mots reviennent sans arrêt, et ils se ressemblent. Une fois que vous les aurez bien en tête, tout le reste sera plus simple. Le plus parlant est de voir à quoi sert une référence.',
+          text: 'Ces trois mots reviennent sans arrêt, et ils se ressemblent.',
         },
         { kind: 'scene', scene: 'reference-piste' },
         {
@@ -95,7 +95,7 @@ export const commencerSection: Section = {
       takeaways: [
         'La source est le document, la référence est sa carte d’identité.',
         'Dans le texte, on écrit (Nom, année). La référence complète va dans la bibliographie.',
-        'Une référence sert à une chose : permettre à votre lecteur de retrouver le document.',
+        'Une référence permet à votre lecteur de retrouver le document.',
       ],
     },
     {
@@ -107,19 +107,19 @@ export const commencerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Pour ne pas vous perdre, regardons d’abord le chemin dans son ensemble. Cette animation présente les six étapes. Chacune correspond à une section de ce site, vous pourrez donc y revenir à votre rythme.',
+          text: 'Chaque étape correspond à une section de ce site : vous pouvez les suivre dans l’ordre, ou revenir à l’une d’elles quand vous en avez besoin.',
         },
         { kind: 'scene', scene: 'six-etapes' },
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Vous reviendrez en arrière, et c’est normal',
-          text: 'Une lecture peut vous faire changer de mots, ou même reformuler votre question. Cela ne veut pas dire que vous faites fausse route : votre réflexion avance, tout simplement.',
+          title: 'Les retours en arrière',
+          text: 'Une lecture peut vous faire changer de mots, ou même reformuler votre question. Vous reprenez alors l’étape concernée, puis vous continuez.',
         },
       ],
       takeaways: [
         'Six étapes : question, mots, outils, documents, évaluation, citation.',
-        'Les allers-retours entre les étapes font partie du travail.',
+        'On revient souvent à une étape précédente.',
       ],
     },
     {
@@ -127,11 +127,11 @@ export const commencerSection: Section = {
       question: 'Comment m’organiser pour ne pas me perdre ?',
       minutes: 4,
       summary:
-        'Le meilleur réflexe est de tenir un journal de bord dès votre première recherche. Vous y notez ce que vous avez cherché, où, et ce que vous avez trouvé. Vous vous épargnerez bien des heures de travail.',
+        'Tenez un journal de bord dès votre première recherche. Vous y notez ce que vous avez cherché, où, et ce que vous avez trouvé, pour ne pas refaire deux fois la même recherche.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Au début, on pense qu’on se souviendra de tout. Puis, trois semaines plus tard, impossible de retrouver cet article si intéressant. Cela arrive à tout le monde ! Un simple tableau suffit à l’éviter.',
+          text: 'Trois semaines après une recherche, il devient difficile de retrouver un article lu en passant. Un simple tableau suffit à garder la trace de vos recherches.',
         },
         {
           kind: 'table',
@@ -155,13 +155,13 @@ export const commencerSection: Section = {
         },
         {
           kind: 'paragraph',
-          text: 'Vous pouvez le tenir dans un cahier, dans un tableur ou dans un document Word. L’important est de noter vos recherches au fur et à mesure, et de garder la [[reference|référence]] de ce que vous lisez dès que vous le lisez.',
+          text: 'Vous pouvez le tenir dans un cahier, dans un tableur ou dans un document Word. Notez vos recherches au fur et à mesure, et gardez la [[reference|référence]] de chaque document dès que vous le lisez.',
         },
         {
           kind: 'callout',
           tone: 'tip',
           title: 'N’attendez pas de bloquer pour demander de l’aide',
-          text: 'Les documentalistes sont là pour cela, et leur demander conseil fait partie du travail. Vous trouverez leurs coordonnées sur la page [Qui peut m’aider ?](/aide).',
+          text: 'Conseiller les personnes en formation fait partie du travail des documentalistes. Vous trouverez leurs coordonnées sur la page [Qui peut m’aider ?](/aide).',
         },
         {
           kind: 'more',
@@ -169,7 +169,7 @@ export const commencerSection: Section = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Cela dépend de votre sujet et de votre rythme. Pensez surtout à commencer tôt, par petites séances. Une heure régulière vaut mieux qu’une journée entière juste avant de rendre votre mémoire.',
+              text: 'Cela dépend de votre sujet et de votre rythme. Commencez tôt, par petites séances régulières, sans attendre les dernières semaines avant de rendre votre mémoire.',
             },
           ],
         },
@@ -206,12 +206,12 @@ export const commencerSection: Section = {
         {
           text: 'Entre 5 et 25, avec une tolérance jusqu’à 30.',
           correct: true,
-          feedback: 'Oui. Gardez en tête qu’il vaut mieux peu de documents bien lus.',
+          feedback: 'Oui, et le jury regarde aussi leur variété.',
         },
         {
           text: 'Au moins 50.',
           correct: false,
-          feedback: 'Ce serait beaucoup trop ! Le DU attend entre 5 et 25 références.',
+          feedback: 'C’est trop : le DU attend entre 5 et 25 références, et 30 au plus.',
         },
       ],
     },

@@ -84,7 +84,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'Comité de lecture',
     definition: 'Des spécialistes qui relisent un article avant sa publication.',
     detail:
-      'Ils peuvent demander des corrections ou refuser l’article. C’est un gage de sérieux, sans être une garantie absolue.',
+      'Ils peuvent demander des corrections ou refuser l’article. Un article relu peut toutefois contenir des erreurs.',
     forms: ['comité de lecture', 'comités de lecture'],
   },
   {
@@ -124,7 +124,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'Équation de recherche',
     definition: 'Vos mots de recherche, combinés avec ET, OU, SAUF, prêts à être lancés.',
     detail:
-      'Ce n’est pas des mathématiques : c’est une phrase de recherche construite. Gardez-la dans votre journal de bord pour pouvoir la relancer.',
+      'Malgré son nom, elle ne demande aucun calcul. Gardez-la dans votre journal de bord pour pouvoir la relancer.',
     forms: ['équation de recherche', 'équations de recherche'],
   },
   {
@@ -188,7 +188,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'Moteur de recherche',
     definition: 'Un outil qui parcourt le web ou de grands ensembles de documents.',
     detail:
-      'Google et Google Scholar sont des moteurs de recherche. Ils ratissent large, sans tri par des spécialistes : à vous de juger la qualité de ce que vous trouvez.',
+      'Google et Google Scholar sont des moteurs de recherche. Ils ratissent large, sans tri par des spécialistes : vous jugez vous-même la qualité de ce que vous trouvez.',
     forms: ['moteur de recherche', 'moteurs de recherche'],
   },
   {
@@ -228,7 +228,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'Problématique',
     definition: 'La question centrale qui oriente tout le mémoire.',
     detail:
-      'Votre réponse devient l’idée que vous défendez. Les consignes du DU demandent de la développer avec des arguments et des exemples, plutôt que d’enchaîner des idées en surface.',
+      'Votre réponse devient l’idée que vous défendez. Les consignes du DU demandent de la développer avec des arguments et des exemples.',
     forms: ['problématique'],
   },
   {
@@ -236,7 +236,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'Prompt',
     definition: 'La demande que vous écrivez à une IA.',
     detail:
-      'Plus elle est claire, plus la réponse est utile. La méthode ACTIF aide à la construire. N’y mettez jamais de données sensibles.',
+      'Une demande claire donne une réponse plus utile. La méthode ACTIF aide à la construire. N’y mettez jamais de données sensibles.',
     forms: ['prompt', 'prompts'],
   },
   {
@@ -268,7 +268,7 @@ const ENTRIES: readonly GlossaryEntry[] = [
     term: 'Savoir expérientiel',
     definition: 'Ce qu’une personne a appris en vivant une situation, par exemple la maladie.',
     detail:
-      'C’est le cœur de la pair-aidance. Il complète les savoirs issus de la recherche et de la formation, et votre mémoire vous invite à le relier à vos lectures.',
+      'La pair-aidance s’appuie sur ce savoir. Il complète les savoirs issus de la recherche et de la formation, et votre mémoire vous invite à le relier à vos lectures.',
     forms: ['savoir expérientiel', 'savoirs expérientiels'],
   },
   {

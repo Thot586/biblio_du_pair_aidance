@@ -143,7 +143,7 @@ export function QuestionBuilder() {
           </div>
         )}
         <p className={panel.note}>
-          Votre question reste sur cet appareil. Elle évoluera avec vos lectures : c’est normal.
+          Votre question reste sur cet appareil. Vous pourrez la reformuler après vos lectures.
         </p>
       </section>
     </div>

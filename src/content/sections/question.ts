@@ -6,7 +6,7 @@ export const questionSection: Section = {
   question: 'Comment trouver ma question de recherche ?',
   shortTitle: 'Ma question',
   promise:
-    'C’est souvent l’étape la plus difficile, et aussi la plus utile. Dans cette section, nous allons partir d’un thème qui vous tient à cœur pour arriver à une question claire, à laquelle votre mémoire pourra répondre.',
+    'Votre mémoire répond à une question précise. Elle se construit à partir d’un thème qui vous tient à cœur, en précisant qui est concerné, où, et ce que vous voulez comprendre.',
   lessons: [
     {
       slug: 'sujet-ou-question',
@@ -17,11 +17,11 @@ export const questionSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Beaucoup de personnes commencent avec un sujet et se lancent directement dans les lectures. Elles se sentent alors vite submergées, parce que tout semble intéressant. Votre mémoire fait 25 à 30 pages : vous ne pourrez pas tout dire sur la pair-aidance, et personne ne vous le demande. Il s’agit de choisir un angle.',
+          text: 'Beaucoup de personnes commencent avec un sujet et se lancent directement dans les lectures. Elles se sentent alors vite submergées, parce que tout semble intéressant. Votre mémoire fait 25 à 30 pages : vous ne pourrez pas tout dire sur la pair-aidance, et personne ne vous le demande. Vous choisirez donc un angle.',
         },
         {
           kind: 'paragraph',
-          text: 'Pour voir comment on passe de l’un à l’autre, suivons Sam. Sam est une personne imaginaire de la promotion, qui travaille en addictologie. Nous retrouverons cet exemple tout au long du parcours.',
+          text: 'Sam, une personne imaginaire de la promotion, travaille en addictologie. Voici son sujet, puis sa question. On retrouve Sam dans les autres sections du site.',
         },
         { kind: 'scene', scene: 'entonnoir' },
         {
@@ -31,7 +31,7 @@ export const questionSection: Section = {
             label: 'Sa question de recherche',
             text: 'Comment une personne pair-aidante trouve-t-elle sa place dans une équipe d’addictologie ?',
           },
-          why: 'Vous voyez la différence ? Avec la question, Sam sait de qui on parle, où cela se passe et ce qu’il faut comprendre. Sam sait donc aussi ce qu’il faut lire, et ce qu’on peut laisser de côté.',
+          why: 'Avec la question, Sam sait de qui on parle, où cela se passe et ce qu’il faut comprendre. Sam sait donc aussi ce qu’il faut lire, et ce qu’on peut laisser de côté.',
         },
         {
           kind: 'callout',
@@ -49,7 +49,7 @@ export const questionSection: Section = {
             },
             {
               kind: 'paragraph',
-              text: 'Pour l’instant, pensez simplement « ma question ». Elle prendra sa forme définitive au fil de vos lectures.',
+              text: 'Pour l’instant, pensez simplement « ma question ». Vous lui donnerez sa forme définitive après vos lectures.',
             },
           ],
         },
@@ -57,7 +57,7 @@ export const questionSection: Section = {
       takeaways: [
         'Le sujet, c’est le thème. La question, c’est ce que vous voulez comprendre sur ce thème.',
         'Une bonne question vous évite de tout lire : elle vous dit quoi garder et quoi laisser.',
-        'Votre question va sans doute évoluer pendant vos lectures, et c’est très bien ainsi.',
+        'Votre question changera sans doute pendant vos lectures.',
       ],
     },
     {
@@ -65,11 +65,11 @@ export const questionSection: Section = {
       question: 'Comment préciser mon sujet ?',
       minutes: 5,
       summary:
-        'Le plus simple est de poser six petites questions à votre sujet : Quoi ? Qui ? Où ? Quand ? Comment ? Pourquoi ? En y répondant, vous verrez apparaître un angle plus précis.',
+        'Posez six questions à votre sujet : Quoi ? Qui ? Où ? Quand ? Comment ? Pourquoi ? Les réponses font apparaître un angle plus précis.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Si vous avez l’impression que votre sujet est encore flou, c’est normal à ce stade. Plutôt que de chercher la bonne formule du premier coup, commencez par y voir plus clair. Voici comment Sam s’y est pris.',
+          text: 'À ce stade, un sujet est souvent encore flou. Voici les réponses de Sam aux six questions.',
         },
         { kind: 'scene', scene: 'qqoqcp' },
         {
@@ -97,11 +97,11 @@ export const questionSection: Section = {
           kind: 'callout',
           tone: 'tip',
           title: 'Et si je n’ai pas toutes les réponses ?',
-          text: 'Ce n’est pas grave du tout. Une réponse qui vous manque est souvent une bonne piste de lecture : notez-la, et passez à la suite.',
+          text: 'Une réponse qui vous manque est souvent une piste de lecture : notez la question, et passez à la suivante.',
         },
         {
           kind: 'paragraph',
-          text: 'À vous maintenant. L’atelier ci-dessous vous pose ces six questions, puis vous aide à en tirer une première question de recherche. Vous pourrez y revenir autant de fois que vous voulez.',
+          text: 'L’atelier ci-dessous vous pose ces six questions, puis vous aide à en tirer une première question de recherche. Vous pouvez y revenir autant de fois que vous voulez.',
         },
         { kind: 'tool', tool: 'atelier-question' },
         {
@@ -117,7 +117,7 @@ export const questionSection: Section = {
       ],
       takeaways: [
         'Six questions simples suffisent à préciser un sujet : Quoi, Qui, Où, Quand, Comment, Pourquoi.',
-        'Une réponse qui vous manque n’est pas un problème : c’est une piste de lecture.',
+        'Une réponse qui vous manque devient une piste de lecture.',
         'L’atelier du site vous aide à passer de vos réponses à une première question.',
       ],
     },
@@ -130,7 +130,7 @@ export const questionSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Vous avez une première version de votre question ? Très bien. Regardons maintenant si elle tient la route. Voici cinq points que vous pouvez vérifier vous-même.',
+          text: 'Une fois la première version écrite, vérifiez vous-même ces cinq points.',
         },
         {
           kind: 'list',
@@ -145,7 +145,7 @@ export const questionSection: Section = {
         },
         {
           kind: 'paragraph',
-          text: 'Pour vous entraîner, regardons trois questions qui posent problème, et la façon de les retravailler.',
+          text: 'Voici trois questions qui posent problème, chacune suivie d’une version retravaillée.',
         },
         {
           kind: 'compare',
@@ -178,13 +178,13 @@ export const questionSection: Section = {
             label: 'Neutre',
             text: 'Comment les soignants perçoivent-ils l’arrivée d’une personne pair-aidante dans leur équipe ?',
           },
-          why: 'La première affirme que les soignants rejettent les pair-aidants. C’est peut-être ce que vous avez vécu, mais c’est justement ce qu’il faut aller vérifier.',
+          why: 'La première affirme que les soignants rejettent les pair-aidants. C’est peut-être ce que vous avez vécu, mais c’est ce que votre travail doit vérifier.',
         },
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Un bon réflexe : demander un avis',
-          text: 'Faites lire votre question à une personne de votre promotion, ou à un proche. Si elle la comprend sans que vous ayez besoin de l’expliquer, c’est très bon signe.',
+          title: 'Faire relire sa question',
+          text: 'Faites lire votre question à une personne de votre promotion, ou à un proche. Si elle la comprend sans explication, votre question est assez claire.',
         },
         { kind: 'tool', tool: 'atelier-question' },
       ],
@@ -199,16 +199,16 @@ export const questionSection: Section = {
       question: 'Comment explorer mon sujet avec une carte mentale ?',
       minutes: 5,
       summary:
-        'Une [[carte-mentale|carte mentale]] est un dessin de vos idées : votre sujet au centre, et tout ce qui s’y rattache sur des branches. C’est aussi une excellente façon de trouver vos futurs [[mot-cle|mots-clés]].',
+        'Une [[carte-mentale|carte mentale]] est un dessin de vos idées : votre sujet au centre, et tout ce qui s’y rattache sur des branches. Les mots notés sur les branches deviennent ensuite vos [[mot-cle|mots-clés]].',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Certaines personnes réfléchissent mieux avec un dessin qu’avec une liste. Si c’est votre cas, ou si la page blanche vous bloque, essayez la carte mentale. Les promotions du DU la pratiquent en atelier, et elle débloque souvent les choses.',
+          text: 'Certaines personnes réfléchissent mieux avec un dessin qu’avec une liste. Si c’est votre cas, ou si la page blanche vous bloque, essayez la carte mentale. Les promotions du DU la pratiquent en atelier.',
         },
         { kind: 'scene', scene: 'carte-mentale' },
         {
           kind: 'paragraph',
-          text: 'Voici comment vous y prendre, en dix minutes environ.',
+          text: 'Comptez dix minutes environ.',
         },
         {
           kind: 'list',
@@ -224,7 +224,7 @@ export const questionSection: Section = {
           kind: 'callout',
           tone: 'example',
           title: 'Ce que la carte a apporté à Sam',
-          text: 'En dessinant sa carte, Sam a noté « accueil », « secret partagé » et « place dans les réunions ». Sam n’y avait pas pensé au départ. Ces trois mots sont devenus de vraies pistes de lecture.',
+          text: 'En dessinant sa carte, Sam a noté « accueil », « secret partagé » et « place dans les réunions ». Sam n’y avait pas pensé au départ. Ces trois mots sont devenus des pistes de lecture.',
         },
         {
           kind: 'callout',
@@ -247,8 +247,7 @@ export const questionSection: Section = {
         {
           text: 'La stigmatisation en santé mentale.',
           correct: false,
-          feedback:
-            'Ici, nous avons un sujet. Il est intéressant, mais on ne sait pas encore ce que vous voulez comprendre.',
+          feedback: 'C’est un sujet : on ne sait pas encore ce que vous voulez comprendre.',
         },
         {
           text: 'Comment des personnes pair-aidantes vivent-elles leur première année en équipe mobile ?',
@@ -295,7 +294,7 @@ export const questionSection: Section = {
           text: 'Pourquoi les hôpitaux refusent-ils de recruter des pair-aidants ?',
           correct: true,
           feedback:
-            'Elle part du principe que les hôpitaux refusent. C’est peut-être vrai, mais c’est justement ce qu’il faudrait vérifier.',
+            'Elle part du principe que les hôpitaux refusent. C’est peut-être vrai, mais c’est ce que votre travail doit vérifier.',
         },
       ],
     },
@@ -306,7 +305,8 @@ export const questionSection: Section = {
         {
           text: 'Vous changez de sujet.',
           correct: false,
-          feedback: 'Surtout pas ! Une réponse qui manque est tout à fait normale au début.',
+          feedback:
+            'Non : au début, il manque souvent des réponses. Gardez votre sujet, et notez la question comme piste de lecture.',
         },
         {
           text: 'Vous le notez : c’est une piste de lecture.',

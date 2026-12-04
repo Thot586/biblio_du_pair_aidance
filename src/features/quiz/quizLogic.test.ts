@@ -48,7 +48,7 @@ describe('toggleChoice', () => {
 
 describe('resultMessage', () => {
   it('reste encourageant, même sans bonne réponse', () => {
-    expect(resultMessage(0, 5)).toContain('normal');
+    expect(resultMessage(0, 5)).toContain('refaites le quiz');
     expect(resultMessage(5, 5)).toContain('Tout est juste');
   });
 });

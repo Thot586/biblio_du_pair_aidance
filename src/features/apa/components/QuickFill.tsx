@@ -71,8 +71,8 @@ export function QuickFill({ onFill }: { onFill: (entry: ReferenceEntry) => void 
       <div role="status">
         {status === 'notFound' && (
           <p>
-            Rien de trouvé dans Crossref. Pas d’inquiétude, c’est fréquent pour les documents
-            français : remplissez simplement le formulaire ci-dessous.
+            Rien de trouvé dans Crossref, ce qui arrive souvent pour les documents français.
+            Remplissez le formulaire ci-dessous.
           </p>
         )}
         {status === 'error' && (

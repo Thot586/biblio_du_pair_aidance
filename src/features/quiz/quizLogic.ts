@@ -19,6 +19,7 @@ export function toggleChoice(
 /** Un bilan encourageant : le quiz sert à apprendre, pas à classer. */
 export function resultMessage(correct: number, total: number): string {
   if (correct === total) return 'Tout est juste. Vous pouvez passer à la suite.';
-  if (correct >= total / 2) return 'C’est une bonne base. Relisez les points qui vous ont surpris.';
-  return 'Ces notions sont nouvelles, c’est normal. Relisez les leçons et réessayez quand vous voulez.';
+  if (correct >= total / 2)
+    return 'Relisez les questions qui vous ont surpris, puis passez à la suite.';
+  return 'Relisez les leçons concernées, puis refaites le quiz quand vous voulez.';
 }

@@ -150,11 +150,10 @@ const scene: SceneDefinition = {
     },
     {
       caption:
-        'C’est tout l’intérêt d’une référence : laisser une piste que d’autres peuvent suivre.',
+        'En suivant les flèches, n’importe quel lecteur va de la citation à la bibliographie, puis à l’article.',
     },
   ],
-  conclusion:
-    'Une référence laisse une piste : de la citation à la bibliographie, puis au document.',
+  conclusion: 'Une référence permet à tout lecteur de retrouver le document cité.',
   Visual: ReferenceTrailVisual,
 };
 

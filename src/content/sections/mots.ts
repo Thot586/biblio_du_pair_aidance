@@ -6,14 +6,14 @@ export const motsSection: Section = {
   question: 'Quels mots utiliser pour chercher ?',
   shortTitle: 'Mes mots',
   promise:
-    'Vous avez votre question ? Il reste à la traduire en mots qu’un outil de recherche comprendra. C’est plus simple qu’il n’y paraît : nous allons trouver vos mots, les passer en anglais si besoin, puis apprendre à les combiner.',
+    'Une fois votre question posée, il reste à la traduire en mots qu’un outil de recherche comprend : trouver vos mots, les passer en anglais si besoin, puis les combiner.',
   lessons: [
     {
       slug: 'trouver-mes-mots',
       question: 'Comment trouver mes mots-clés ?',
       minutes: 5,
       summary:
-        'Repartez de votre question et soulignez les deux ou trois idées importantes. Pour chacune, notez les synonymes et les mots proches. Plus votre vocabulaire est riche, meilleurs seront vos résultats.',
+        'Repartez de votre question et soulignez les deux ou trois idées importantes. Pour chacune, notez les synonymes et les mots proches. Chaque synonyme peut faire apparaître d’autres documents.',
       blocks: [
         {
           kind: 'paragraph',
@@ -21,7 +21,7 @@ export const motsSection: Section = {
         },
         {
           kind: 'paragraph',
-          text: 'Reprenons la question de Sam : « Comment une personne pair-aidante trouve-t-elle sa place dans une équipe d’addictologie ? ». Trois idées ressortent : la pair-aidance, l’addictologie et la place dans l’équipe.',
+          text: 'Dans la question de Sam, « Comment une personne pair-aidante trouve-t-elle sa place dans une équipe d’addictologie ? », trois idées ressortent : la pair-aidance, l’addictologie et la place dans l’équipe.',
         },
         {
           kind: 'table',
@@ -71,7 +71,7 @@ export const motsSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Si l’anglais vous inquiète, rassurez-vous : personne ne vous demande de lire des articles entiers sans aide. Il s’agit surtout de connaître quelques mots pour chercher, puis de vous appuyer sur le résumé ou sur une traduction.',
+          text: 'Personne ne vous demande de lire des articles entiers en anglais sans aide. Quelques mots suffisent pour chercher, puis le résumé ou une traduction vous aident à lire.',
         },
         {
           kind: 'table',
@@ -92,7 +92,7 @@ export const motsSection: Section = {
         },
         {
           kind: 'paragraph',
-          text: 'Et pour un mot qui n’est pas dans ce tableau ? PubMed utilise sa propre liste de [[mot-cle|mots-clés]], le [[mesh|MeSH]]. Le site HeTOP permet de la consulter en français. Regardons comment Sam s’y prend.',
+          text: 'Et pour un mot qui n’est pas dans ce tableau ? PubMed utilise sa propre liste de [[mot-cle|mots-clés]], le [[mesh|MeSH]]. Le site HeTOP permet de la consulter en français.',
         },
         { kind: 'scene', scene: 'traduire-mesh' },
         {
@@ -114,12 +114,12 @@ export const motsSection: Section = {
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Une astuce de documentaliste',
+          title: 'Repérer les mots des chercheurs',
           text: 'Faites d’abord une recherche en anglais sur Google Scholar. Les titres des résultats vous montreront les mots que les chercheurs utilisent vraiment.',
         },
       ],
       takeaways: [
-        'L’anglais n’est pas obligatoire, mais il ouvre beaucoup de portes.',
+        'L’anglais n’est pas obligatoire, mais il donne accès à beaucoup plus d’études.',
         'Quelques mots suffisent pour chercher.',
         'HeTOP vous aide à trouver le terme anglais exact.',
       ],
@@ -129,11 +129,11 @@ export const motsSection: Section = {
       question: 'Comment combiner mes mots ?',
       minutes: 6,
       summary:
-        'Trois petits mots font tout le travail : **ET** resserre la recherche, **OU** l’élargit, **SAUF** retire un mot. On les appelle les [[operateurs|opérateurs]]. Avec eux, vous construisez votre [[equation|équation de recherche]].',
+        'Trois mots combinent vos recherches : **ET** resserre la recherche, **OU** l’élargit, **SAUF** retire un mot. On les appelle les [[operateurs|opérateurs]]. Avec eux, vous construisez votre [[equation|équation de recherche]].',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Le mot « équation » fait peur, mais il n’y a aucune mathématique là-dedans. Une équation de recherche est simplement une façon claire d’écrire ce que vous cherchez. L’animation vous montre ce que fait chaque opérateur.',
+          text: 'Malgré son nom, une équation de recherche ne demande aucun calcul : c’est une façon claire d’écrire ce que vous cherchez.',
         },
         { kind: 'scene', scene: 'et-ou-sauf' },
         {
@@ -191,12 +191,12 @@ export const motsSection: Section = {
       question: 'À quoi servent les guillemets et l’astérisque ?',
       minutes: 4,
       summary:
-        'Les **guillemets** demandent une expression exacte. L’**astérisque** remplace la fin d’un mot : c’est la [[troncature|troncature]]. Ces deux petits signes changent beaucoup vos résultats.',
+        'Les **guillemets** demandent une expression exacte. L’**astérisque** remplace la fin d’un mot : c’est la [[troncature|troncature]].',
       blocks: [
         { kind: 'scene', scene: 'guillemets-asterisque' },
         {
           kind: 'paragraph',
-          text: 'Prenons un exemple. Si vous tapez *médiateur de santé pair* sans guillemets, l’outil peut trouver des documents où ces mots sont éparpillés. Avec des guillemets, il cherche ces mots collés, dans cet ordre.',
+          text: 'Si vous tapez *médiateur de santé pair* sans guillemets, l’outil peut trouver des documents où ces mots sont éparpillés. Avec des guillemets, il cherche ces mots collés, dans cet ordre.',
         },
         {
           kind: 'paragraph',
@@ -253,7 +253,7 @@ export const motsSection: Section = {
           kind: 'callout',
           tone: 'warning',
           title: 'Une recherche ne se copie pas d’une base à l’autre',
-          text: 'Chaque base a son propre langage. Une équation qui marche dans SantéPsy devra être adaptée pour PubMed. C’est tout à fait normal.',
+          text: 'Chaque base a son propre langage. Une équation qui marche dans SantéPsy devra être adaptée pour PubMed.',
         },
       ],
       takeaways: [

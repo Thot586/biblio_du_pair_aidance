@@ -83,13 +83,13 @@ function CycleVisual(frame: SceneFrame) {
 const scene: SceneDefinition = {
   id: 'cycle-ia',
   title: 'Où une IA peut-elle aider dans un mémoire ?',
-  legend: 'Autour, ce qu’une IA peut faire. Au centre, vous : c’est vous qui décidez.',
+  legend: 'Autour, ce qu’une IA peut faire. Au centre, vous, qui décidez de ce que vous gardez.',
   steps: [
     {
       caption: 'Vous pouvez vous faire aider pour trouver des idées.',
     },
     {
-      caption: 'L’IA peut vous aider à repérer des articles. À vous de vérifier qu’ils existent.',
+      caption: 'L’IA peut vous aider à repérer des articles. Vérifiez qu’ils existent.',
     },
     {
       caption: 'Elle peut résumer un texte. Lisez vous-même ceux qui comptent vraiment.',
@@ -104,10 +104,11 @@ const scene: SceneDefinition = {
       caption: 'Elle peut corriger votre français. Vous acceptez ou refusez chaque correction.',
     },
     {
-      caption: 'À chaque étape, vous gardez la main : vous vérifiez, vous ajustez, vous décidez.',
+      caption:
+        'À chaque étape, c’est vous qui vérifiez ce qu’elle propose, et qui décidez de ce que vous gardez.',
     },
   ],
-  conclusion: 'Une IA peut aider à chaque étape. Vous vérifiez, vous ajustez, vous décidez.',
+  conclusion: 'Une IA peut aider à chaque étape, mais c’est vous qui vérifiez et qui décidez.',
   Visual: CycleVisual,
 };
 

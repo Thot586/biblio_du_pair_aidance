@@ -35,8 +35,8 @@ export function AiDeclaration() {
           1. Ajoutez chaque usage
         </h2>
         <p>
-          Ajoutez une ligne dès que vous vous servez d’une IA : ce sera bien plus simple que d’y
-          penser à la fin. Vos lignes restent sur cet appareil.
+          Ajoutez une ligne dès que vous vous servez d’une IA, sans attendre la fin du mémoire. Vos
+          lignes restent sur cet appareil.
         </p>
         <Field
           label="Quel outil ?"

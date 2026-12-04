@@ -117,10 +117,11 @@ const scene: SceneDefinition = {
       caption: 'La discussion dit ce qu’il faut en retenir, et quelles sont les limites.',
     },
     {
-      caption: 'Pour aller à l’essentiel : le résumé, puis la discussion, puis la méthode.',
+      caption: 'Ordre de lecture conseillé : le résumé, puis la discussion, puis la méthode.',
     },
   ],
-  conclusion: 'Pour aller à l’essentiel : le résumé, puis la discussion, puis la méthode.',
+  conclusion:
+    'Un article suit quatre parties. Lisez d’abord le résumé, puis la discussion, puis la méthode.',
   Visual: ArticlePlanVisual,
 };
 

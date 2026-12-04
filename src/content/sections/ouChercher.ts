@@ -6,7 +6,7 @@ export const ouChercherSection: Section = {
   question: 'Où chercher : quel outil choisir ?',
   shortTitle: 'Où chercher',
   promise:
-    'Il existe beaucoup d’outils, et c’est sans doute ce qui impressionne le plus au début. Rassurez-vous, trois ou quatre suffisent pour un mémoire. Voyons lesquels choisir, et comment vous en servir.',
+    'Il existe beaucoup d’outils, mais trois ou quatre suffisent pour un mémoire. Voici lesquels choisir, et comment vous en servir.',
   lessons: [
     {
       slug: 'quel-outil',
@@ -17,7 +17,7 @@ export const ouChercherSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Posez-vous d’abord cette question : qu’est-ce que je cherche, là, maintenant ? Une définition, un témoignage, une étude, un texte de loi ? Selon la réponse, l’outil ne sera pas le même.',
+          text: 'L’outil dépend de ce que vous cherchez : une définition, un témoignage, une étude ou un texte de loi ne se trouvent pas au même endroit.',
         },
         { kind: 'tool', tool: 'choisir-outil' },
         {
@@ -48,7 +48,7 @@ export const ouChercherSection: Section = {
             },
             {
               kind: 'paragraph',
-              text: 'Autrement dit, un moteur trouve plus, mais c’est à vous de faire le tri. Une base trouve moins, et ce qu’elle trouve est souvent plus fiable.',
+              text: 'Un moteur trouve donc plus de documents, mais le tri vous revient. Une base en trouve moins, et ils sont souvent plus fiables.',
             },
           ],
         },
@@ -146,11 +146,11 @@ export const ouChercherSection: Section = {
       question: 'Comment utiliser Google Scholar ?',
       minutes: 6,
       summary:
-        'Google Scholar est un Google réservé aux travaux académiques. C’est un excellent point de départ, en français comme en anglais. Son grand avantage : le bouton « Cité par », qui mène à des travaux plus récents.',
+        'Google Scholar est un Google réservé aux travaux académiques, en français comme en anglais. Sous chaque résultat, le lien « Cité par » mène aux travaux plus récents qui le citent.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Si vous savez utiliser Google, vous savez presque utiliser Google Scholar. Trois réglages vont pourtant vous changer la vie. Regardons-les ensemble.',
+          text: 'Google Scholar s’utilise presque comme Google. Trois réglages le rendent plus utile pour un mémoire.',
         },
         { kind: 'scene', scene: 'scholar' },
         {
@@ -159,13 +159,13 @@ export const ouChercherSection: Section = {
           items: [
             '**Reliez-le à Lyon 1.** Dans les paramètres, ouvrez « Liens vers des bibliothèques », puis ajoutez Lyon 1. Des liens d’accès apparaîtront à côté des résultats.',
             '**Utilisez la recherche avancée.** Le menu vous propose des cases : tous les mots, expression exacte, au moins un des mots, aucun des mots, dans le titre.',
-            '**Suivez « Cité par ».** Sous chaque résultat, ce lien montre les travaux qui ont cité ce document. C’est une très bonne façon de trouver des études récentes.',
+            '**Suivez « Cité par ».** Sous chaque résultat, ce lien montre les travaux qui ont cité ce document, donc parus après lui.',
           ],
         },
         {
           kind: 'callout',
           tone: 'warning',
-          title: 'Restez critique',
+          title: 'Ce que Google Scholar ne fait pas',
           text: 'Google Scholar ne trie pas pour vous : on y trouve le meilleur comme le moins bon. Son bouton « Citer » est pratique, mais il fait parfois des erreurs. Relisez toujours la [[reference|référence]].',
         },
         {
@@ -198,7 +198,7 @@ export const ouChercherSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'L’interface en anglais peut impressionner, mais les gestes sont simples. Suivons Sam dans sa première recherche.',
+          text: 'L’interface est en anglais. Voici ce que fait Sam pour sa première recherche, puis les réglages les plus utiles.',
         },
         { kind: 'scene', scene: 'pubmed' },
         {
@@ -265,7 +265,7 @@ export const ouChercherSection: Section = {
         { kind: 'scene', scene: 'semantic-scholar' },
         {
           kind: 'paragraph',
-          text: 'Son intérêt principal est de vous aider à comprendre rapidement de quoi parle un article, et lesquels sont les plus cités. Dans les domaines biomédical et informatique, il propose un résumé très court, le « TLDR ».',
+          text: 'Il aide à voir rapidement de quoi parle un article, et lesquels sont les plus cités. Dans les domaines biomédical et informatique, il propose un résumé très court, le « TLDR ».',
         },
         {
           kind: 'table',
@@ -327,7 +327,7 @@ export const ouChercherSection: Section = {
           kind: 'callout',
           tone: 'tip',
           title: 'Consultez aussi les supports du DU',
-          text: 'La [[bibliographie|bibliographie]] du guide du DU rassemble déjà des dossiers, des guides et des vidéos sur la pair-aidance. C’est un excellent point de départ.',
+          text: 'La [[bibliographie|bibliographie]] du guide du DU rassemble déjà des dossiers, des guides et des vidéos sur la pair-aidance.',
         },
       ],
       takeaways: [
@@ -376,7 +376,7 @@ export const ouChercherSection: Section = {
         {
           text: 'À trouver des travaux plus récents qui ont cité ce document.',
           correct: true,
-          feedback: 'Exactement, c’est une excellente façon d’avancer dans le temps.',
+          feedback: 'Oui : ces travaux sont parus après le document, et le citent.',
         },
         {
           text: 'À copier la référence en APA.',

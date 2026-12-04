@@ -41,8 +41,7 @@ export const NEEDS: readonly Need[] = [
   {
     id: 'decouvrir',
     label: 'Je découvre le sujet',
-    advice:
-      'Commencez simple : lisez deux ou trois textes généraux avant de chercher plus précisément.',
+    advice: 'Lisez d’abord deux ou trois textes généraux, puis cherchez plus précisément.',
     tools: [
       CRR_LIBRARY,
       GOOGLE_SCHOLAR,
@@ -57,7 +56,7 @@ export const NEEDS: readonly Need[] = [
   {
     id: 'articles-fr',
     label: 'Je cherche des articles en français',
-    advice: 'Ces trois outils couvrent l’essentiel des revues françaises dans votre domaine.',
+    advice: 'Ces trois outils rassemblent des revues françaises de votre domaine.',
     tools: [
       SANTE_PSY,
       {

@@ -6,7 +6,7 @@ export const trierSection: Section = {
   question: 'Comment trier ce que je trouve ?',
   shortTitle: 'Trier',
   promise:
-    'Vous avez lancé vos premières recherches, et les résultats arrivent. Comment savoir ce qui mérite votre temps ? Voyons comment ajuster une recherche, juger un document, lire un article efficacement et obtenir le texte complet.',
+    'Une fois les premières recherches lancées, il faut trier : ajuster la recherche, juger chaque document, lire les articles retenus et obtenir leur texte complet.',
   lessons: [
     {
       slug: 'trop-ou-pas-assez',
@@ -17,7 +17,7 @@ export const trierSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'C’est le problème le plus fréquent, et c’est aussi le plus facile à régler. Une première recherche donne rarement le bon résultat du premier coup, même pour les documentalistes. On ajuste, on relance, on ajuste encore.',
+          text: 'Une première recherche donne rarement le bon résultat du premier coup, même pour les documentalistes. Il faut souvent changer quelques mots, puis relancer.',
         },
         { kind: 'scene', scene: 'bruit-silence' },
         {
@@ -41,12 +41,12 @@ export const trierSection: Section = {
           kind: 'callout',
           tone: 'tip',
           title: 'Combien de résultats viser ?',
-          text: 'Il n’y a pas de bon chiffre. Regardez les dix premiers : s’ils sont en lien avec votre question, votre recherche est bonne. Et n’oubliez pas de noter vos essais dans votre journal de bord.',
+          text: 'Il n’y a pas de bon chiffre. Regardez les dix premiers : s’ils sont en lien avec votre question, votre recherche est bonne. Notez aussi vos essais dans votre journal de bord.',
         },
       ],
       takeaways: [
         'Trop de résultats : resserrez. Trop peu : élargissez.',
-        'Ajuster sa recherche plusieurs fois est tout à fait normal.',
+        'Une recherche se reprend souvent plusieurs fois.',
         'Jugez une recherche d’après ses dix premiers résultats.',
       ],
     },
@@ -59,7 +59,7 @@ export const trierSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Sur Internet, chacun peut publier ce qu’il veut. Dans une revue sérieuse, un texte passe par un [[comite-de-lecture|comité de lecture]]. Cela ne veut pas dire qu’un blog ne vaut rien, ni qu’un article est toujours juste. Il faut simplement savoir ce qu’on a sous les yeux.',
+          text: 'Sur Internet, chacun peut publier ce qu’il veut. Dans une revue sérieuse, un texte passe par un [[comite-de-lecture|comité de lecture]]. Cela ne veut pas dire qu’un blog ne vaut rien, ni qu’un article est toujours juste. Les quatre questions ci-dessous aident à situer chaque document.',
         },
         { kind: 'scene', scene: 'fiabilite' },
         {
@@ -105,11 +105,11 @@ export const trierSection: Section = {
       question: 'Comment lire un article sans tout lire ?',
       minutes: 6,
       summary:
-        'Un article scientifique ne se lit pas comme un roman. Commencez par le titre et le [[abstract|résumé]], passez à la conclusion, et n’entrez dans le détail que si le texte vous sert vraiment.',
+        'Pour un article scientifique, commencez par le titre et le [[abstract|résumé]], passez à la conclusion, et n’entrez dans le détail que si le texte vous sert vraiment.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Beaucoup de personnes abandonnent un article au bout de deux pages, parce qu’il semble trop difficile. Or il existe une méthode. La plupart des articles suivent le même plan, appelé [[imrad|IMRaD]]. Une fois ce plan connu, vous savez où aller.',
+          text: 'Beaucoup de personnes abandonnent un article au bout de deux pages, parce qu’il semble trop difficile. La plupart des articles suivent pourtant le même plan, appelé [[imrad|IMRaD]] : en le connaissant, vous savez où chercher chaque information.',
         },
         { kind: 'scene', scene: 'imrad' },
         {
@@ -119,14 +119,14 @@ export const trierSection: Section = {
             '**Lisez le titre et le résumé.** En deux minutes, vous savez si l’article parle de votre question.',
             '**Allez à la conclusion ou à la discussion.** Vous y trouverez ce que les auteurs ont retenu.',
             '**Regardez la méthode.** Combien de personnes ont participé ? Où ? Comment ?',
-            '**Lisez le reste seulement si cela vous aide.** Vous avez le droit de ne pas tout comprendre.',
+            '**Lisez le reste seulement si cela vous aide.** Vous pouvez laisser de côté ce que vous ne comprenez pas.',
           ],
         },
         {
           kind: 'callout',
           tone: 'tip',
           title: 'Prenez des notes en lisant',
-          text: 'Notez la [[reference|référence]], l’idée principale et ce que cela apporte à votre question, en deux ou trois lignes avec vos propres mots. Votre rédaction sera bien plus facile, et vous éviterez le [[plagiat]] sans le vouloir.',
+          text: 'Notez la [[reference|référence]], l’idée principale et ce que cela apporte à votre question, en deux ou trois lignes avec vos propres mots. Ces notes vous serviront à la rédaction, et limiteront le risque de [[plagiat]] involontaire.',
         },
         {
           kind: 'more',
@@ -140,7 +140,7 @@ export const trierSection: Section = {
         },
       ],
       takeaways: [
-        'Titre, résumé, conclusion : c’est l’ordre de lecture le plus efficace.',
+        'Lisez dans cet ordre : titre, résumé, conclusion, puis le reste si besoin.',
         'La plupart des articles suivent le plan IMRaD.',
         'Notez vos idées avec vos propres mots dès la lecture.',
       ],
@@ -150,11 +150,11 @@ export const trierSection: Section = {
       question: 'Comment obtenir le texte complet ?',
       minutes: 4,
       summary:
-        'Si un article n’est pas accessible, ne renoncez pas. Regardez d’abord s’il existe en [[open-access|accès libre]], passez ensuite par votre accès Lyon 1, puis demandez à la bibliothèque du CRR.',
+        'Si un article n’est pas accessible, regardez d’abord s’il existe en [[open-access|accès libre]], passez ensuite par votre accès Lyon 1, puis demandez à la bibliothèque du CRR.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'C’est frustrant de tomber sur un article payant au moment où l’on trouve enfin ce qu’on cherchait. Avant de passer à autre chose, essayez ces quatre pistes, dans cet ordre.',
+          text: 'Avant de renoncer à un article payant, essayez ces quatre pistes, dans cet ordre.',
         },
         {
           kind: 'list',
@@ -170,7 +170,7 @@ export const trierSection: Section = {
           kind: 'callout',
           tone: 'tip',
           title: 'Comment demander un document',
-          text: 'Envoyez à [bibliotheque-crr@ch-le-vinatier.fr](mailto:bibliotheque-crr@ch-le-vinatier.fr) les auteurs, le titre, la revue, l’année et le [[doi|DOI]]. Plus votre référence est précise, plus la réponse sera rapide.',
+          text: 'Envoyez à [bibliotheque-crr@ch-le-vinatier.fr](mailto:bibliotheque-crr@ch-le-vinatier.fr) les auteurs, le titre, la revue, l’année et le [[doi|DOI]]. Avec une référence précise, l’équipe trouve le document plus vite.',
         },
         {
           kind: 'callout',
@@ -181,7 +181,7 @@ export const trierSection: Section = {
       ],
       takeaways: [
         'Vérifiez d’abord s’il existe une version en accès libre.',
-        'Votre accès Lyon 1 et la bibliothèque du CRR sont là pour vous aider.',
+        'Sinon, passez par votre accès Lyon 1, puis par la bibliothèque du CRR.',
         'Donnez toujours la référence la plus complète possible.',
       ],
     },
@@ -232,7 +232,7 @@ export const trierSection: Section = {
         {
           text: 'Je m’en méfie, et je cherche une source plus solide.',
           correct: true,
-          feedback: 'C’est le bon réflexe. Sans auteur ni date, difficile de la juger.',
+          feedback: 'Oui : sans auteur ni date, impossible de juger cette page.',
         },
         {
           text: 'Elle est fiable si elle est bien présentée.',
@@ -254,7 +254,7 @@ export const trierSection: Section = {
           text: 'De la première à la dernière page, sans rien sauter.',
           correct: false,
           feedback:
-            'Vous pouvez le faire, mais c’est long. Commencez plutôt par repérer l’essentiel.',
+            'Vous pouvez le faire, mais c’est long. Commencez plutôt par le titre, le résumé et la conclusion.',
         },
       ],
     },
@@ -265,7 +265,7 @@ export const trierSection: Section = {
         {
           text: 'Chercher une version gratuite, essayer Lyon 1, puis demander à la bibliothèque.',
           correct: true,
-          feedback: 'Exactement, il y a souvent une solution.',
+          feedback: 'Oui, dans cet ordre.',
         },
         {
           text: 'Citer l’article à partir de son seul résumé.',

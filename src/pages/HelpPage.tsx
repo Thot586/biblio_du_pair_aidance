@@ -11,7 +11,7 @@ export function HelpPage() {
       <h1>Qui peut m’aider ?</h1>
       <p>
         Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie.
-        Leur demander de l’aide est normal, et c’est même une bonne façon d’avancer.
+        Écrivez-leur dès qu’une étape vous bloque.
       </p>
       {CONTACT_PLACES.map((place) => (
         <section key={place.name}>

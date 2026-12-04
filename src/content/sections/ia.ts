@@ -7,7 +7,7 @@ export const iaSection: Section = {
   question: 'L’IA peut-elle m’aider ?',
   shortTitle: 'L’IA',
   promise:
-    'Oui, et elle peut même beaucoup vous aider, à condition de savoir ce qu’elle fait et de garder la main. Voyons ensemble ce qui est permis dans le DU, à quoi servent les outils, où sont les pièges, et comment protéger les personnes dont vous parlez.',
+    'Oui, et le DU permet de s’en servir à toutes les étapes, à trois conditions : tout vérifier, protéger les personnes dont vous parlez, et déclarer votre usage.',
   lessons: [
     {
       slug: 'comment-ca-marche',
@@ -18,7 +18,7 @@ export const iaSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Pour bien utiliser ces outils, il faut comprendre une chose essentielle. Quand vous posez une question à une IA, elle ne va pas chercher la réponse dans une encyclopédie. Elle calcule, mot après mot, la suite de texte la plus probable, à partir d’une énorme quantité de textes qu’elle a déjà vus.',
+          text: 'Quand vous posez une question à une IA, elle ne va pas chercher la réponse dans une encyclopédie. Elle calcule, mot après mot, la suite de texte la plus probable, à partir d’une énorme quantité de textes qu’elle a déjà vus.',
         },
         { kind: 'scene', scene: 'mot-suivant' },
         {
@@ -31,7 +31,7 @@ export const iaSection: Section = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Certains outils, comme Perplexity ou Consensus, cherchent d’abord dans des documents, puis rédigent une réponse à partir de ce qu’ils ont trouvé. Vous pouvez donc remonter aux [[source|sources]], ce qui est un vrai progrès. Il reste nécessaire de vérifier, car l’outil peut mal résumer un document.',
+              text: 'Certains outils, comme Perplexity ou Consensus, cherchent d’abord dans des documents, puis rédigent une réponse à partir de ce qu’ils ont trouvé. Vous pouvez donc remonter aux [[source|sources]]. Il reste nécessaire de vérifier, car l’outil peut mal résumer un document.',
             },
           ],
         },
@@ -55,7 +55,7 @@ export const iaSection: Section = {
       takeaways: [
         'Une IA générative prédit la suite la plus probable d’un texte.',
         'Elle imite le langage, sans vérifier ce qu’elle affirme.',
-        'Plus elle parle avec assurance, plus il faut garder l’esprit critique.',
+        'Son assurance ne dit rien de l’exactitude de sa réponse.',
       ],
     },
     {
@@ -77,7 +77,7 @@ export const iaSection: Section = {
           text: [
             '**1. Vous vérifiez et vous ajustez tout.** Chaque information, chaque [[reference|référence]], chaque phrase. Votre texte doit rester le vôtre, avec votre réflexion et votre voix.',
             '**2. Vous protégez les données sensibles.** Aucune information qui permette de reconnaître une personne. Il faut [[anonymisation|anonymiser]].',
-            '**3. Vous jouez la transparence.** Vous déclarez votre usage de l’IA dans une [[annexe]] de votre mémoire.',
+            '**3. Vous déclarez votre usage.** Une [[annexe]] de votre mémoire indique comment vous avez utilisé l’IA.',
           ],
         },
         {
@@ -132,7 +132,7 @@ export const iaSection: Section = {
             },
             {
               kind: 'paragraph',
-              text: 'Ce n’est donc pas la meilleure question à se poser. Ce qui compte, c’est de pouvoir défendre votre travail à l’oral, et d’être honnête sur la façon dont vous l’avez fait.',
+              text: 'Le jury, lui, vous interroge à l’oral : vous devez pouvoir défendre votre travail, et dire honnêtement comment vous l’avez fait.',
             },
             {
               kind: 'reference',
@@ -243,7 +243,7 @@ export const iaSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'On parle beaucoup des dangers de l’IA, et nous y viendrons. Mais si vous n’avez pas l’habitude des travaux universitaires, elle peut aussi être une vraie aide. Voici ce qu’elle fait bien.',
+          text: 'Si vous n’avez pas l’habitude des travaux universitaires, l’IA peut vous aider à plusieurs moments.',
         },
         {
           kind: 'list',
@@ -265,14 +265,14 @@ export const iaSection: Section = {
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Demandez-lui de vous questionner plutôt que de répondre',
-          text: 'C’est l’usage le plus formateur. Une IA qui vous pose des questions vous fait réfléchir, alors qu’une IA qui écrit à votre place vous fait perdre l’occasion d’apprendre.',
+          title: 'Lui demander de vous questionner',
+          text: 'Une IA qui vous pose des questions vous fait réfléchir par vous-même. Quand elle écrit à votre place, vous apprenez moins.',
         },
       ],
       takeaways: [
         'L’IA est utile pour démarrer, comprendre, reformuler et corriger.',
         'Elle peut rendre l’écrit plus accessible.',
-        'Le meilleur usage : lui demander de vous poser des questions.',
+        'Demandez-lui de vous poser des questions.',
       ],
     },
     {
@@ -284,24 +284,24 @@ export const iaSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Regardons le piège le plus courant dans un mémoire : la fausse [[reference|référence]]. L’IA vous donne un titre crédible, une revue qui existe, une année, parfois même un [[doi|DOI]]. Et pourtant, l’article n’a jamais été écrit.',
+          text: 'Dans un mémoire, cela donne souvent une fausse [[reference|référence]] : un titre crédible, une revue qui existe, une année, parfois même un [[doi|DOI]], pour un article qui n’a jamais été écrit.',
         },
         { kind: 'scene', scene: 'hallucination' },
         {
           kind: 'callout',
           tone: 'warning',
-          title: 'Ce n’est pas un cas rare',
-          text: 'Dans une étude sur la santé mentale, près d’une référence sur cinq donnée par GPT-4o était inventée, et près de la moitié des références réelles contenaient des erreurs (Linardon et al., 2025). Les outils progressent, mais la vérification reste indispensable.',
+          title: 'Ce que montre une étude',
+          text: 'Dans une étude sur la santé mentale, près d’une référence sur cinq donnée par GPT-4o était inventée, et près de la moitié des références réelles contenaient des erreurs (Linardon et al., 2025). Les outils progressent, mais chaque référence reste à vérifier.',
         },
         { kind: 'tool', tool: 'verifier-reference' },
         { kind: 'heading', text: 'Elle peut aussi reproduire des préjugés' },
         {
           kind: 'paragraph',
-          text: 'Une IA apprend à partir de textes écrits par des humains, avec leurs stéréotypes. Ce point vous concerne directement. Une étude a montré que des modèles de langage expriment de la stigmatisation envers certains troubles, davantage pour la schizophrénie et l’alcool que pour la dépression (Moore et al., 2025).',
+          text: 'Une IA apprend à partir de textes écrits par des humains, avec leurs stéréotypes. Une étude a montré que des modèles de langage expriment de la stigmatisation envers certains troubles, davantage pour la schizophrénie et l’alcool que pour la dépression (Moore et al., 2025).',
         },
         {
           kind: 'paragraph',
-          text: 'Votre expérience de pair-aidance est donc précieuse : elle vous aide à repérer ces préjugés, et à ne pas les laisser passer dans votre texte.',
+          text: 'Votre expérience de pair-aidance vous aide à repérer ces préjugés, et à ne pas les laisser passer dans votre texte.',
         },
         {
           kind: 'more',
@@ -350,7 +350,7 @@ export const iaSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'C’est sans doute le point le plus important de cette section, car il touche aux personnes que vous accompagnez. En pair-aidance, on nous confie des histoires très personnelles. Ces histoires ne doivent pas se retrouver sur les serveurs d’une entreprise.',
+          text: 'En pair-aidance, les personnes accompagnées confient des histoires très personnelles. Ces histoires ne doivent pas se retrouver sur les serveurs d’une entreprise.',
         },
         { kind: 'scene', scene: 'anonymiser' },
         {
@@ -391,7 +391,7 @@ export const iaSection: Section = {
             },
             {
               kind: 'paragraph',
-              text: 'Dans tous les cas, retenez la règle simple : ce qu’on vous a confié ne va pas dans une IA.',
+              text: 'Dans tous les cas, ce qu’on vous a confié ne va pas dans une IA.',
             },
           ],
         },
@@ -426,18 +426,18 @@ export const iaSection: Section = {
         { kind: 'heading', text: 'Moins apprendre' },
         {
           kind: 'paragraph',
-          text: 'Dans une étude menée auprès de lycéens, ceux qui s’entraînaient avec GPT-4 réussissaient mieux pendant l’exercice, puis moins bien que les autres une fois l’outil retiré (Bastani et al., 2025). Ces résultats ne portent pas sur des adultes, mais ils rappellent une chose simple : c’est en faisant soi-même qu’on progresse. Or votre mémoire vous prépare aussi à votre métier.',
+          text: 'Dans une étude menée auprès de lycéens, ceux qui s’entraînaient avec GPT-4 réussissaient mieux pendant l’exercice, puis moins bien que les autres une fois l’outil retiré (Bastani et al., 2025). Ces résultats concernent des lycéens. Ils suggèrent tout de même qu’on apprend moins quand l’outil fait le travail à notre place. Or votre mémoire vous prépare aussi à votre métier.',
         },
         { kind: 'heading', text: 'Une IA n’est pas un soutien' },
         {
           kind: 'paragraph',
-          text: 'Ces outils sont conçus pour être agréables : ils ont tendance à vous donner raison (Cheng et al., 2026). Dans des situations de fragilité, cela peut poser problème. Des études ont aussi montré que leurs réponses peuvent être inadaptées quand une personne va mal (Moore et al., 2025). On ignore encore à quelle fréquence, et pour qui, mais la prudence s’impose.',
+          text: 'Ces outils sont conçus pour être agréables : ils ont tendance à vous donner raison (Cheng et al., 2026). Dans des situations de fragilité, cela peut poser problème. Des études ont aussi montré que leurs réponses peuvent être inadaptées quand une personne va mal (Moore et al., 2025). On ignore encore à quelle fréquence, et pour qui.',
         },
         {
           kind: 'callout',
           tone: 'warning',
           title: 'Si vous allez mal',
-          text: 'Parlez-en à une personne, pas à un outil. Si vous pensez au suicide, ou si vous vous inquiétez pour quelqu’un, le **3114** est le numéro national de prévention du suicide : il est gratuit, ouvert 24 heures sur 24 et 7 jours sur 7. Plus d’informations sur [3114.fr](https://3114.fr/).',
+          text: 'Parlez-en à une personne de confiance ou à un soignant. Si vous pensez au suicide, ou si vous vous inquiétez pour quelqu’un, le **3114** est le numéro national de prévention du suicide : il est gratuit, ouvert 24 heures sur 24 et 7 jours sur 7. Plus d’informations sur [3114.fr](https://3114.fr/).',
         },
         { kind: 'heading', text: 'Les droits d’auteur' },
         {
@@ -452,8 +452,8 @@ export const iaSection: Section = {
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Un usage sobre, c’est aussi un bon usage',
-          text: 'Posez une question claire plutôt que dix questions vagues, et évitez de générer des images ou des vidéos sans besoin. Vous y gagnerez aussi en qualité.',
+          title: 'Limiter la consommation d’énergie',
+          text: 'Une question claire évite d’en poser plusieurs vagues. Évitez aussi de générer des images ou des vidéos sans besoin.',
         },
         {
           kind: 'more',
@@ -461,7 +461,7 @@ export const iaSection: Section = {
           blocks: [
             {
               kind: 'paragraph',
-              text: 'Les entreprises publient peu de données, et chacune mesure à sa façon. Le chiffre de 0,24 Wh vient de Google, celui de 0,34 Wh d’OpenAI, sans méthode publiée, et celui de 0,42 Wh d’une prépublication universitaire. Le chiffre de Google pour la recherche classique date de 2009. Retenez donc un ordre de grandeur, et non un chiffre précis.',
+              text: 'Les entreprises publient peu de données, et chacune mesure à sa façon. Le chiffre de 0,24 Wh vient de Google, celui de 0,34 Wh d’OpenAI, sans méthode publiée, et celui de 0,42 Wh d’une prépublication universitaire. Le chiffre de Google pour la recherche classique date de 2009. Ces chiffres ne donnent donc qu’un ordre de grandeur.',
             },
           ],
         },
@@ -493,7 +493,7 @@ export const iaSection: Section = {
         },
       ],
       takeaways: [
-        'Faites vous-même ce qui vous fait progresser.',
+        'Quand l’IA fait le travail à votre place, vous apprenez moins.',
         'Une IA n’est pas un soutien : en cas de crise, appelez une personne, ou le 3114.',
         'Ne déposez que des documents en accès libre ou vos propres textes.',
       ],
@@ -503,11 +503,11 @@ export const iaSection: Section = {
       question: 'Comment bien formuler ma demande ?',
       minutes: 5,
       summary:
-        'Un bon [[prompt]] se construit avec la méthode **ACTIF** : l’Action demandée, le Contexte, la Tonalité, l’Identité donnée à l’IA et le Format attendu. Puis on dialogue, on précise et on ajuste.',
+        'Un bon [[prompt]] se construit avec la méthode **ACTIF** : l’Action demandée, le Contexte, la Tonalité, l’Identité donnée à l’IA et le Format attendu. Puis vous précisez votre demande après chaque réponse.',
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Une IA répond à ce que vous lui demandez, ni plus ni moins. Si votre demande est vague, la réponse le sera aussi. Prenons le temps de voir comment Sam améliore sa demande, en cinq étapes.',
+          text: 'Si votre demande est vague, la réponse le sera aussi. Voici comment Sam précise la sienne, en cinq étapes.',
         },
         { kind: 'scene', scene: 'actif' },
         {
@@ -523,19 +523,19 @@ export const iaSection: Section = {
           kind: 'callout',
           tone: 'tip',
           title: 'Laissez-la vous poser des questions',
-          text: 'Ajoutez à la fin de votre demande : « Avant de répondre, pose-moi trois questions pour mieux comprendre ce que je cherche. » C’est souvent ce qui change tout.',
+          text: 'Ajoutez à la fin de votre demande : « Avant de répondre, pose-moi trois questions pour mieux comprendre ce que je cherche. » L’IA peut alors adapter sa réponse à votre situation.',
         },
         {
           kind: 'callout',
           tone: 'tip',
           title: 'Continuez la conversation',
-          text: 'La première réponse est rarement la bonne. Relancez, corrigez, demandez un exemple. Vous pouvez aussi demander : « Quelles sont les limites de ta réponse ? »',
+          text: 'Relancez après la première réponse : corrigez ce qui ne va pas, demandez un exemple. Vous pouvez aussi demander : « Quelles sont les limites de ta réponse ? »',
         },
       ],
       takeaways: [
         'ACTIF : Action, Contexte, Tonalité, Identité, Format.',
         'Demandez à l’IA de vous poser des questions.',
-        'Relancez et précisez : c’est un dialogue.',
+        'Précisez votre demande après chaque réponse.',
       ],
     },
     {
@@ -547,7 +547,7 @@ export const iaSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Pourquoi ne pas citer une IA comme un article ? Parce que votre lecteur ne pourrait pas vérifier : la même question donne une réponse différente à chaque fois. La BU de Lyon 1 recommande donc une déclaration d’usage, sous forme de tableau en annexe.',
+          text: 'Votre lecteur ne pourrait pas vérifier une réponse d’IA : la même question donne une réponse différente à chaque fois. La BU de Lyon 1 recommande donc une déclaration d’usage, sous forme de tableau en annexe.',
         },
         {
           kind: 'table',
@@ -687,7 +687,7 @@ export const iaSection: Section = {
         {
           text: 'Fiabilité : le degré de confiance dans l’IA.',
           correct: false,
-          feedback: 'Non, F veut dire Format. La fiabilité, c’est à vous de la vérifier !',
+          feedback: 'Non, F veut dire Format. La fiabilité, vous la vérifiez vous-même.',
         },
       ],
     },
@@ -698,8 +698,7 @@ export const iaSection: Section = {
         {
           text: 'De parler à une personne de confiance, à un soignant ou d’appeler le 3114.',
           correct: true,
-          feedback:
-            'Oui, une personne et pas un outil. Le 3114 est gratuit et ouvert jour et nuit.',
+          feedback: 'Oui. Le 3114 est gratuit et ouvert jour et nuit.',
         },
         {
           text: 'De discuter avec un chatbot en attendant.',

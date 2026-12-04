@@ -1,12 +1,4 @@
-import {
-  appear,
-  Arrow,
-  Card,
-  Label,
-  Lines,
-  sceneColor,
-  Stage,
-} from '@/features/scene-player/kit';
+import { appear, Arrow, Card, Label, Lines, sceneColor, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
 const PARAGRAPH_LEFT = 28;
@@ -126,7 +118,8 @@ const scene: SceneDefinition = {
       caption: 'La liste est rangée par ordre alphabétique, selon le premier auteur.',
     },
     {
-      caption: 'Retenez la règle : à chaque citation sa référence, à chaque référence sa citation.',
+      caption:
+        'Toute citation a sa ligne dans la liste, et la liste ne contient que des documents cités.',
     },
   ],
   conclusion:

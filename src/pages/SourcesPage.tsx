@@ -9,10 +9,7 @@ export function SourcesPage() {
   return (
     <article className={styles.page}>
       <h1>Sources</h1>
-      <p>
-        Ce support a été réécrit pour le rendre plus simple et plus progressif. Voici les documents
-        sur lesquels il s’appuie.
-      </p>
+      <p>Ce support a été réécrit à partir des documents suivants.</p>
       <ul className={styles.list}>
         {CREDITS.map((credit) => (
           <li key={credit.title}>

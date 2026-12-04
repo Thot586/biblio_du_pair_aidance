@@ -45,8 +45,8 @@ function NoResult() {
   return (
     <>
       <p className={styles.lead}>
-        Rien ne correspond à cette recherche. C’est fréquent : essayez un seul mot, plus simple, par
-        exemple « citer » ou « PubMed ».
+        Rien ne correspond à cette recherche. Essayez un seul mot, plus court, par exemple « citer »
+        ou « PubMed ».
       </p>
       <section className={styles.group} aria-labelledby="titre-frequent">
         <h2 id="titre-frequent">Vous êtes peut-être dans l’une de ces situations ?</h2>

@@ -104,7 +104,7 @@ const scene: SceneDefinition = {
   legend: 'Une case par étape, dans l’ordre. Flèche rouge : le retour en arrière.',
   steps: [
     {
-      caption: 'Tout commence par votre question : que voulez-vous comprendre ?',
+      caption: 'D’abord, votre question : que voulez-vous comprendre ?',
     },
     {
       caption: 'Ensuite, vous choisissez les mots qui décrivent votre question.',
@@ -123,7 +123,8 @@ const scene: SceneDefinition = {
       caption: 'Enfin, vous citez dans votre mémoire ce que vous avez utilisé.',
     },
     {
-      caption: 'Et souvent, on revient en arrière pour ajuster. C’est tout à fait normal !',
+      caption:
+        'Souvent, on revient à une étape précédente, pour reformuler la question ou changer de mots.',
     },
   ],
   conclusion: 'Une recherche suit six étapes, et l’on revient souvent en arrière pour ajuster.',

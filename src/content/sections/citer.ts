@@ -9,7 +9,7 @@ export const citerSection: Section = {
   question: 'Comment citer et faire ma bibliographie ?',
   shortTitle: 'Citer',
   promise:
-    'La norme APA a mauvaise réputation, mais elle repose sur une logique simple. Nous allons voir comment citer dans votre texte, comment écrire une référence pour chaque type de document, et comment vous faire aider par des outils.',
+    'Avec la norme APA, le texte donne le nom et l’année, et la bibliographie donne la référence complète. La forme de la référence change un peu selon le document, et des outils peuvent la préparer pour vous.',
   lessons: [
     {
       slug: 'pourquoi-citer',
@@ -20,7 +20,7 @@ export const citerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Citer n’a rien d’une simple formalité. Quand vous écrivez « selon Castro, la pair-aidance… », vous montrez que vous avez lu, vous rendez à l’autrice ce qui lui appartient, et votre lecteur peut aller vérifier. C’est une marque de sérieux, et de respect.',
+          text: 'Quand vous écrivez « selon Castro, la pair-aidance… », vous montrez que vous avez lu, vous attribuez l’idée à son autrice, et votre lecteur peut aller vérifier.',
         },
         {
           kind: 'paragraph',
@@ -40,7 +40,7 @@ export const citerSection: Section = {
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Le réflexe qui protège',
+          title: 'Prendre des notes sans plagier',
           text: 'Quand vous lisez, notez les idées avec vos propres mots, et notez toujours la [[reference|référence]] à côté. Le plagiat involontaire vient presque toujours de notes mal tenues.',
         },
       ],
@@ -59,7 +59,7 @@ export const citerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Le principe tient en une phrase : chaque [[citation|citation dans le texte]] renvoie à une ligne de la [[bibliographie]]. L’animation vous montre le lien entre les deux.',
+          text: 'Chaque [[citation|citation dans le texte]] renvoie à une ligne de la [[bibliographie]], où le lecteur trouve la référence complète.',
         },
         { kind: 'scene', scene: 'citer-texte-liste' },
         {
@@ -78,7 +78,7 @@ export const citerSection: Section = {
         { kind: 'heading', text: 'Reprendre les mots exacts d’un auteur' },
         {
           kind: 'paragraph',
-          text: 'La norme APA préfère la [[paraphrase|reformulation]]. Mais une phrase est parfois si juste qu’on a envie de la garder telle quelle. Dans ce cas, deux cas se présentent.',
+          text: 'La norme APA préfère la [[paraphrase|reformulation]]. Si vous gardez une phrase telle quelle, sa présentation dépend de sa longueur.',
         },
         {
           kind: 'list',
@@ -133,7 +133,7 @@ export const citerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Une référence peut sembler pleine de pièges, avec ses points, ses virgules et ses italiques. Pourtant, la logique est toujours la même. Regardons comment elle se construit.',
+          text: 'Les points, les virgules et les italiques d’une référence suivent des règles fixes, et ses morceaux viennent toujours dans le même ordre.',
         },
         { kind: 'scene', scene: 'anatomie-reference' },
         { kind: 'tool', tool: 'mise-en-forme-apa' },
@@ -170,7 +170,7 @@ export const citerSection: Section = {
       question: 'À quoi ressemble chaque type de référence ?',
       minutes: 8,
       summary:
-        'La forme d’une [[reference|référence]] [[apa|APA]] change un peu selon le document. Voici un exemple réel pour chaque cas fréquent. Gardez cette page sous la main : vous y reviendrez en écrivant votre [[bibliographie|bibliographie]].',
+        'La forme d’une [[reference|référence]] [[apa|APA]] change un peu selon le document. Voici un exemple réel pour chaque cas fréquent, à reprendre en écrivant votre [[bibliographie|bibliographie]].',
       blocks: [
         { kind: 'heading', text: 'Les plus fréquents' },
         {
@@ -301,12 +301,12 @@ export const citerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Vous avez trouvé un article, un livre, ou même une référence copiée dans la [[bibliographie|bibliographie]] d’un autre texte. Voici le chemin le plus simple, selon ce que vous avez sous la main.',
+          text: 'Vous avez trouvé un article, un livre, ou même une référence copiée dans la [[bibliographie|bibliographie]] d’un autre texte. Voici comment procéder, selon ce que vous avez sous la main.',
         },
         {
           kind: 'table',
           caption: 'Que faire selon ce que vous avez',
-          headers: ['Ce que vous avez', 'Le plus simple'],
+          headers: ['Ce que vous avez', 'Ce que vous faites'],
           rows: [
             [
               'Un DOI',
@@ -359,7 +359,7 @@ export const citerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Cette question revient souvent dans le DU, car les paroles de personnes concernées comptent beaucoup. Tout dépend d’une seule chose : votre lecteur peut-il retrouver ce que vous citez ?',
+          text: 'Cette question revient souvent dans le DU, car les paroles de personnes concernées comptent beaucoup. Pour choisir, demandez-vous si votre lecteur peut retrouver ce que vous citez.',
         },
         {
           kind: 'table',
@@ -421,7 +421,7 @@ export const citerSection: Section = {
       blocks: [
         {
           kind: 'paragraph',
-          text: 'Pour un mémoire de 5 à 25 références, l’outil de ce site suffit largement. Zotero devient très utile si vous avez beaucoup de lectures, ou si vous comptez continuer à écrire après le DU. Regardons ce qu’il fait.',
+          text: 'Pour un mémoire de 5 à 25 références, l’outil de ce site suffit largement. Zotero devient très utile si vous avez beaucoup de lectures, ou si vous comptez continuer à écrire après le DU.',
         },
         { kind: 'scene', scene: 'zotero' },
         {
@@ -446,7 +446,7 @@ export const citerSection: Section = {
           kind: 'callout',
           tone: 'tip',
           title: 'Faites-vous accompagner',
-          text: 'La BU de Lyon 1 propose des [tutoriels Zotero](https://portaildoc.univ-lyon1.fr/se-former/gerer-sa-bibliographie) et des [ateliers](https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero). Une heure en atelier vous fera gagner beaucoup de temps.',
+          text: 'La BU de Lyon 1 propose des [tutoriels Zotero](https://portaildoc.univ-lyon1.fr/se-former/gerer-sa-bibliographie) et des [ateliers](https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero).',
         },
         {
           kind: 'callout',
@@ -466,7 +466,7 @@ export const citerSection: Section = {
       question: 'Quelles sont les erreurs les plus fréquentes ?',
       minutes: 3,
       summary:
-        'La plupart des erreurs se ressemblent, et elles sont faciles à éviter. Avant de rendre votre mémoire, prenez dix minutes pour relire votre [[bibliographie|bibliographie]] avec cette liste.',
+        'Ces erreurs reviennent souvent. Avant de rendre votre mémoire, prenez dix minutes pour relire votre [[bibliographie|bibliographie]] avec cette liste.',
       blocks: [
         {
           kind: 'list',
@@ -483,12 +483,12 @@ export const citerSection: Section = {
         {
           kind: 'callout',
           tone: 'tip',
-          title: 'Une relecture efficace',
+          title: 'Relire la liste en cochant',
           text: 'Parcourez votre mémoire du début à la fin. À chaque citation, cochez la référence dans votre liste. À la fin, toutes les lignes doivent être cochées.',
         },
       ],
       takeaways: [
-        'Chaque citation a sa référence, et chaque référence a sa citation.',
+        'Vérifiez dans les deux sens : du texte vers la liste, et de la liste vers le texte.',
         'Pour un article, c’est la revue qui est en italique.',
         'Gardez une seule norme, du début à la fin.',
       ],
@@ -588,7 +588,7 @@ export const citerSection: Section = {
         {
           text: 'Oui, cela allonge ma bibliographie.',
           correct: false,
-          feedback: 'Le jury préfère une liste courte et bien utilisée.',
+          feedback: 'Une référence non lue ne va pas dans la liste, même pour l’allonger.',
         },
       ],
     },

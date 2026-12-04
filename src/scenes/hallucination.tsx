@@ -142,7 +142,7 @@ function HallucinationVisual(frame: SceneFrame) {
         opacity={appear(frame, 5)}
       >
         <Label x={320} y={400} anchor="middle" size={28} weight={700} color="paper" display>
-          On vérifie, et on lit
+          Sam garde l’article A
         </Label>
       </Card>
     </Stage>
@@ -165,7 +165,7 @@ const scene: SceneDefinition = {
     },
     { caption: 'Le troisième existe, mais il ne dit pas ce que l’IA affirme.' },
     {
-      caption: 'La leçon est simple : on vérifie chaque référence, et on lit le document.',
+      caption: 'Sur les trois articles, Sam ne garde que le premier, et le lit avant de le citer.',
     },
   ],
   conclusion: 'On vérifie chaque référence, et on lit le document avant de le citer.',

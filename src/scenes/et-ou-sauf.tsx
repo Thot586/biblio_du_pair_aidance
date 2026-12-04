@@ -107,7 +107,7 @@ const scene: SceneDefinition = {
   steps: [
     {
       caption:
-        'Imaginons deux tas de documents : ceux sur la pair-aidance, et ceux sur l’addictologie.',
+        'Voici deux tas de documents : ceux sur la pair-aidance, et ceux sur l’addictologie.',
     },
     {
       caption:

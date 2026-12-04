@@ -78,7 +78,7 @@ const scene: SceneDefinition = {
   steps: [
     {
       caption:
-        'Au départ, Sam a un sujet très large : la pair-aidance. On pourrait en parler pendant des heures.',
+        'Au départ, Sam a un sujet très large : la pair-aidance. Trop large pour un mémoire de 25 à 30 pages.',
     },
     {
       caption: 'Sam choisit d’abord un domaine bien connu : l’addictologie, son lieu de travail.',
@@ -88,11 +88,10 @@ const scene: SceneDefinition = {
     },
     {
       caption:
-        'Enfin, Sam choisit un moment : l’arrivée dans cette équipe, ces premiers mois souvent délicats.',
+        'Enfin, Sam choisit un moment : l’arrivée dans cette équipe, et les premiers mois qui suivent.',
     },
     {
-      caption:
-        'Et voilà sa question ! Sam sait maintenant ce qu’il faut chercher et ce qu’il faut lire.',
+      caption: 'Sam a maintenant une question précise : elle dit quoi chercher, et quoi lire.',
     },
   ],
   conclusion: 'Un domaine, un cadre, un moment : le sujet devient une question précise.',

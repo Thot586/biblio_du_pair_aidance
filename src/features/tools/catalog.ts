@@ -15,7 +15,8 @@ export const TOOLS: readonly ToolEntry[] = [
     id: 'atelier-question',
     slug: 'atelier-question',
     title: 'Atelier de question de recherche',
-    summary: 'Répondez à six questions simples, et repartez avec une question de recherche.',
+    summary:
+      'Répondez à six questions sur votre sujet, et obtenez une première question de recherche.',
   },
   {
     id: 'constructeur-equation',

@@ -15,8 +15,8 @@ export function HomePage() {
           <h1 className={styles.title}>{SITE_TITLE}</h1>
           <p className={styles.subtitle}>{SITE_SUBTITLE}</p>
           <p className={styles.lead}>
-            Vous n’avez jamais fait de recherche documentaire ? Ne vous inquiétez pas, nous allons
-            avancer ensemble.
+            Pour la recherche documentaire du mémoire : trouver sa question, chercher, trier, citer
+            en APA, et utiliser l’IA avec prudence.
           </p>
           <NextStepCall />
         </section>

@@ -191,7 +191,7 @@ const scene: SceneDefinition = {
     },
     {
       caption:
-        'Sam relit, et entoure ce qui l’attire le plus. Voilà de nouvelles pistes de lecture !',
+        'Sam relit et encadre les mots qui l’intéressent le plus : ce sont ses pistes de lecture.',
     },
   ],
   conclusion: 'Une carte mentale fait sortir des idées, puis des pistes de lecture.',

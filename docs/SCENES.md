@@ -59,13 +59,13 @@ serveur de développement lancé (`npm run dev`). À relancer après chaque modi
 ### six-etapes : Quelles sont les étapes d'une recherche ?
 Six tuiles numérotées sur un chemin (deux rangées de trois) qui se colorent une à une, avec un mot :
 Question, Mots, Outils, Documents, Tri, Citation. À la dernière étape, une flèche revient vers le début.
-1. Tout commence par votre question : que voulez-vous comprendre ?
+1. D'abord, votre question : que voulez-vous comprendre ?
 2. Ensuite, vous choisissez les mots qui décrivent votre question.
 3. Puis vous décidez où chercher : une bibliothèque, une base de données, un moteur de recherche.
 4. Vous repérez les documents utiles, et vous obtenez le texte complet.
 5. Vous les triez : sont-ils fiables ? Répondent-ils à votre question ?
 6. Enfin, vous citez dans votre mémoire ce que vous avez utilisé.
-7. Et souvent, on revient en arrière pour ajuster. C'est tout à fait normal !
+7. Souvent, on revient à une étape précédente, pour reformuler la question ou changer de mots.
 
 ### reference-piste : À quoi sert une référence ?
 À gauche, une page de mémoire avec des lignes grises et « (Castro, 2020) » en évidence. Une flèche
@@ -74,7 +74,7 @@ mène à une carte « Bibliographie » avec une ligne en évidence, puis une fl�
 1. Dans son mémoire, Sam présente une idée, et ajoute (Castro, 2020) juste après.
 2. À la fin du mémoire, la bibliographie donne la référence complète de ce document.
 3. Grâce à cette référence, un lecteur peut retrouver l'article et le lire à son tour.
-4. C'est tout l'intérêt d'une référence : laisser une piste que d'autres peuvent suivre.
+4. En suivant les flèches, n'importe quel lecteur va de la citation à la bibliographie, puis à l'article.
 
 ### qqoqcp : Quelles questions poser à son sujet ?
 Au centre, une carte « La pair-aidance en addictologie ». Autour, six petites cartes apparaissent
@@ -95,13 +95,13 @@ Les outils, Le contexte. Puis deux ou trois mots par branche. À la fin, trois m
 1. Sam écrit son sujet au milieu de la feuille.
 2. Sam trace quatre branches : le sujet, les personnes, les outils, le contexte.
 3. Sur chaque branche, Sam ajoute des mots, comme ils viennent, sans les trier.
-4. Sam relit, et entoure ce qui l'attire le plus. Voilà de nouvelles pistes de lecture !
+4. Sam relit et encadre les mots qui l'intéressent le plus : ce sont ses pistes de lecture.
 
 ### et-ou-sauf : Que changent ET, OU et SAUF ?
 Diagramme de Venn : deux cercles « pair-aidance » et « addictologie ». Selon l'étape, la zone gardée
 se remplit en couleur : intersection pour ET, les deux cercles pour OU, le cercle gauche privé de
 l'intersection pour SAUF. L'équation s'affiche en bas.
-1. Imaginons deux tas de documents : ceux sur la pair-aidance, et ceux sur l'addictologie.
+1. Voici deux tas de documents : ceux sur la pair-aidance, et ceux sur l'addictologie.
 2. Avec ET, vous gardez seulement les documents qui parlent des deux. La recherche se resserre.
 3. Avec OU, vous gardez tout ce qui parle de l'un ou de l'autre. La recherche s'élargit.
 4. Avec SAUF, vous retirez les documents qui parlent du second mot.
@@ -185,13 +185,13 @@ bibliographie qui apparaît en bas.
 ### hallucination : Pourquoi vérifier une référence donnée par une IA ?
 Conversation : bulle de Sam, puis bulle de l'IA avec trois lignes « Article A », « Article B »,
 « Article C » (ne pas écrire de vrais noms). Puis un marqueur pour chaque ligne : coche pour A,
-croix pour B, point d'interrogation pour C.
+croix pour B, point d'interrogation pour C. À la fin, un bandeau : « Sam garde l'article A ».
 1. Sam demande à une IA trois articles sur son sujet.
 2. L'IA répond avec assurance : auteurs, titre, revue, année.
 3. Sam vérifie le premier article : il existe bien.
 4. Le deuxième est introuvable. Il a été inventé, et il semblait pourtant très crédible.
 5. Le troisième existe, mais il ne dit pas ce que l'IA affirme.
-6. La leçon est simple : on vérifie chaque référence, et on lit le document.
+6. Sur les trois articles, Sam ne garde que le premier, et le lit avant de le citer.
 
 ## Documents et IA
 
@@ -212,7 +212,7 @@ s'éclaire. À la fin, des numéros 1, 2, 3 montrent l'ordre de lecture : résum
 3. La méthode dit comment : avec qui, où, de quelle façon.
 4. Les résultats présentent ce qui a été trouvé.
 5. La discussion dit ce qu'il faut en retenir, et quelles sont les limites.
-6. Pour aller à l'essentiel : le résumé, puis la discussion, puis la méthode.
+6. Ordre de lecture conseillé : le résumé, puis la discussion, puis la méthode.
 
 ### citer-texte-liste : Comment relier une citation et sa référence ?
 À gauche, un paragraphe de lignes grises avec deux citations en couleur. À droite, une liste de trois
@@ -221,7 +221,7 @@ reliées par des flèches, par ordre alphabétique ; la première lettre de chac
 1. Dans votre texte, chaque idée empruntée porte une citation : le nom et l'année.
 2. Cette citation renvoie à une ligne de votre bibliographie.
 3. La liste est rangée par ordre alphabétique, selon le premier auteur.
-4. Retenez la règle : à chaque citation sa référence, à chaque référence sa citation.
+4. Toute citation a sa ligne dans la liste, et la liste ne contient que des documents cités.
 
 ### anatomie-reference : De quoi se compose une référence ?
 La référence de Castro (2020) se construit en quatre blocs colorés, empilés ligne par ligne pour
@@ -247,12 +247,12 @@ nouvelles barres apparaissent.
 Six tuiles en cercle : Idées, Recherche, Lecture, Plan, Rédaction, Correction. Au centre une grande
 carte « Vous ». Une à une, les tuiles s'allument, avec une flèche vers le centre.
 1. Vous pouvez vous faire aider pour trouver des idées.
-2. L'IA peut vous aider à repérer des articles. À vous de vérifier qu'ils existent.
+2. L'IA peut vous aider à repérer des articles. Vérifiez qu'ils existent.
 3. Elle peut résumer un texte. Lisez vous-même ceux qui comptent vraiment.
 4. Elle peut proposer un plan. C'est vous qui décidez de votre fil conducteur.
 5. Elle peut vous aider à reformuler. Le texte final doit rester le vôtre.
 6. Elle peut corriger votre français. Vous acceptez ou refusez chaque correction.
-7. À chaque étape, vous gardez la main : vous vérifiez, vous ajustez, vous décidez.
+7. À chaque étape, c'est vous qui vérifiez ce qu'elle propose, et qui décidez de ce que vous gardez.
 
 ### anonymiser : Comment anonymiser une note avant de la confier à une IA ?
 Une note fictive sur quatre lignes : « Mme D., 42 ans », « hospitalisée à Bron », « en mars 2026 »,
