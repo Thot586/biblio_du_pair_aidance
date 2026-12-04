@@ -99,10 +99,10 @@ function ResultsScreen({ frame }: { frame: SceneFrame }) {
         </Label>
         <Bar x={CONTENT_X} y={164} width={500} />
         <Bar x={CONTENT_X} y={182} width={380} />
-        <Label x={52} y={222} size={20}>
+        <Label x={52} y={222} size={22}>
           Citer
         </Label>
-        <Label x={160} y={222} size={20}>
+        <Label x={160} y={222} size={22}>
           Cité par 34
         </Label>
         <Label x={CONTENT_X} y={278} size={22} color="accent">
@@ -113,7 +113,7 @@ function ResultsScreen({ frame }: { frame: SceneFrame }) {
       </g>
       <Marker x={152} y={200} width={186} height={30} progress={appear(frame, 3, 0, 0.5)} />
       <Arrow from={[348, 215]} to={[400, 215]} progress={appear(frame, 3, 0.4, 0.8)} />
-      <Label x={412} y={222} size={20} weight={500} opacity={appear(frame, 3, 0.5, 0.9)}>
+      <Label x={412} y={222} size={22} weight={500} opacity={appear(frame, 3, 0.5, 0.9)}>
         Plus récents
       </Label>
       <Marker x={44} y={200} width={100} height={30} progress={appear(frame, 4, 0, 0.4)} />
@@ -160,20 +160,22 @@ function ScholarVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'scholar',
-  title: 'Trois réglages sur Google Scholar',
+  title: 'Comment régler et utiliser Google Scholar ?',
+  legend: 'Écran de Google Scholar. Encadrés rouges : les liens que Sam utilise.',
+  note: 'Sam : cas fictif. Écran redessiné et simplifié, chiffres illustratifs.',
   steps: [
-    { caption: 'Sam ouvre Google Scholar, puis le menu des paramètres.', durationMs: 4000 },
-    { caption: 'Dans « Liens vers des bibliothèques », Sam ajoute Lyon 1.', durationMs: 4000 },
-    { caption: 'Sam lance sa recherche, et lit les premiers résultats.', durationMs: 4000 },
+    { caption: 'Sam ouvre Google Scholar, puis le menu des paramètres.' },
+    { caption: 'Dans « Liens vers des bibliothèques », Sam ajoute Lyon 1.' },
+    { caption: 'Sam lance sa recherche, et lit les premiers résultats.' },
     {
       caption: 'Sous un résultat, « Cité par » mène à des travaux plus récents sur le même sujet.',
-      durationMs: 5000,
     },
     {
       caption: 'Le bouton « Citer » donne la référence en [[apa|APA]]. Il faudra la relire.',
-      durationMs: 4000,
     },
   ],
+  conclusion:
+    'Lyon 1 dans les réglages, « Cité par » pour des travaux plus récents, « Citer » pour la référence, à relire.',
   Visual: ScholarVisual,
 };
 

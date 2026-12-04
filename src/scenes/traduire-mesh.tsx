@@ -45,14 +45,14 @@ function TranslateVisual(frame: SceneFrame) {
           corner={14}
           opacity={term}
         >
-          <Label x={64} y={212} size={20} weight={500} color="muted">
+          <Label x={64} y={212} size={22} weight={500} color="muted">
             Terme officiel
           </Label>
           <Label x={64} y={250} size={28} weight={700}>
             Stigmatisation sociale
           </Label>
         </Card>
-        <Label x={64} y={296} size={20} weight={500} color="muted" opacity={english}>
+        <Label x={64} y={296} size={22} weight={500} color="muted" opacity={english}>
           En anglais
         </Label>
         <Label x={64} y={336} size={28} weight={700} color="accent" opacity={english}>
@@ -77,16 +77,22 @@ function TranslateVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'traduire-mesh',
-  title: 'Trouver le mot anglais',
+  title: 'Comment trouver le terme anglais exact ?',
+  legend: 'Écran de HeTOP. Encadré rouge : le terme anglais que Sam reprend.',
+  note: 'Sam : cas fictif. Écran redessiné et simplifié.',
   steps: [
-    { caption: 'Sam ouvre HeTOP et tape un mot en français : stigmatisation.', durationMs: 4000 },
-    { caption: 'Le site propose le terme officiel.', durationMs: 4000 },
+    {
+      caption:
+        'Sam ouvre HeTOP, un dictionnaire médical en plusieurs langues, et tape : stigmatisation.',
+    },
+    { caption: 'Le site propose le terme officiel.' },
     {
       caption: 'Juste en dessous, Sam trouve sa version anglaise : Social Stigma.',
-      durationMs: 4000,
     },
-    { caption: 'Sam peut maintenant utiliser ce terme dans PubMed.', durationMs: 4000 },
+    { caption: 'Sam peut maintenant utiliser ce terme dans PubMed.' },
   ],
+  conclusion:
+    'HeTOP donne le terme officiel en français et sa traduction anglaise, à utiliser dans PubMed.',
   Visual: TranslateVisual,
 };
 

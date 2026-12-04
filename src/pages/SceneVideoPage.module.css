@@ -1,0 +1,131 @@
+/* 1280 × 720 : la vidéo se lit seule, en plein écran comme dans une diapositive. */
+.video {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  width: 1280px;
+  height: 720px;
+  display: grid;
+  grid-template-columns: 800px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 40px;
+  padding: 26px 36px 24px 32px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.head {
+  grid-column: 1 / -1;
+  padding-bottom: 14px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--color-heading);
+}
+
+.legend {
+  margin-top: 6px;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.note {
+  font-style: italic;
+}
+
+.left {
+  display: grid;
+  grid-template-rows: 34px auto;
+  align-content: start;
+  background: var(--scene-bg);
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 13px 10px 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1;
+  height: 8px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.steps li span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: center;
+  justify-self: start;
+  margin-left: 10px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.badgeIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.badgeIcon svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  fill: var(--color-primary-contrast);
+}
+
+.stage {
+  width: 800px;
+}
+
+.right {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.counter {
+  font-size: 21px;
+  color: var(--color-text-muted);
+}
+
+.caption {
+  font-size: 32px;
+  line-height: 1.38;
+}
+
+.right[data-ended] .counter {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.right[data-ended] .caption {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--color-heading);
+}

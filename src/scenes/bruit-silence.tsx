@@ -137,31 +137,30 @@ function NoiseSilenceVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'bruit-silence',
-  title: 'Le bruit et le silence',
+  title: 'Trop de résultats, ou presque rien : que faire ?',
+  legend: 'Chaque carré : un résultat. En couleur : les résultats utiles.',
+  note: 'Chiffres illustratifs.',
   steps: [
     {
       caption:
         'Une recherche trop large donne du [[bruit|bruit]] : beaucoup de résultats, mais peu d’utiles.',
-      durationMs: 5000,
     },
     {
       caption: 'Pour réduire le bruit, on resserre : ET, guillemets, filtre de date.',
-      durationMs: 4000,
     },
     {
       caption:
         'À l’inverse, une recherche trop étroite donne du [[silence|silence]] : presque rien.',
-      durationMs: 4000,
     },
     {
       caption: 'Pour réduire le silence, on élargit : OU, synonymes, anglais, autre outil.',
-      durationMs: 4000,
     },
     {
       caption: 'On ajuste ainsi plusieurs fois, jusqu’à obtenir des résultats vraiment utiles.',
-      durationMs: 4000,
     },
   ],
+  conclusion:
+    'Trop de bruit : on resserre. Trop de silence : on élargit. On ajuste jusqu’à des résultats utiles.',
   Visual: NoiseSilenceVisual,
 };
 

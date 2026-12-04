@@ -130,26 +130,25 @@ function NextWordVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'mot-suivant',
-  title: 'Comment une IA écrit',
+  title: 'Comment une IA écrit-elle ?',
+  legend:
+    'En haut, la phrase qui s’écrit. Barres : les mots possibles ensuite ; plus la barre est longue, plus le mot est probable.',
   steps: [
     {
       caption: 'Une IA reçoit le début d’une phrase.',
-      durationMs: 4000,
     },
     {
       caption:
         'Elle calcule quels mots pourraient venir ensuite, d’après tous les textes qu’elle a vus.',
-      durationMs: 5000,
     },
     {
       caption: 'Elle choisit un mot probable, l’ajoute, et recommence.',
-      durationMs: 4000,
     },
     {
       caption: 'Mot après mot, le texte s’écrit. À aucun moment, elle ne vérifie si c’est vrai.',
-      durationMs: 5000,
     },
   ],
+  conclusion: 'Une IA choisit des mots probables. Elle ne vérifie jamais si c’est vrai.',
   Visual: NextWordVisual,
 };
 

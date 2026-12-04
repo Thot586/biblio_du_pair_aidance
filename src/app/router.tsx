@@ -14,14 +14,23 @@ import { ToolboxPage } from '@/pages/ToolboxPage';
 import { ToolPage } from '@/pages/ToolPage';
 import { RootLayout } from './RootLayout';
 
-/** Planche de contrôle des animations, absente du site publié. */
-const DEV_PREVIEW_ROUTE: RouteObject = {
-  path: 'apercu',
-  lazy: async () => {
-    const { ScenesPreviewPage } = await import('@/pages/ScenesPreviewPage');
-    return { Component: ScenesPreviewPage };
+/** Planche de contrôle et images des vidéos des animations, absentes du site publié. */
+const DEV_ROUTES: RouteObject[] = [
+  {
+    path: 'apercu',
+    lazy: async () => {
+      const { ScenesPreviewPage } = await import('@/pages/ScenesPreviewPage');
+      return { Component: ScenesPreviewPage };
+    },
   },
-};
+  {
+    path: 'video',
+    lazy: async () => {
+      const { SceneVideoPage } = await import('@/pages/SceneVideoPage');
+      return { Component: SceneVideoPage };
+    },
+  },
+];
 
 export const routes: RouteObject[] = [
   {
@@ -37,7 +46,7 @@ export const routes: RouteObject[] = [
       { path: 'aide', element: <HelpPage /> },
       { path: 'sources', element: <SourcesPage /> },
       { path: 'a-propos', element: <AboutPage /> },
-      ...(import.meta.env.DEV ? [DEV_PREVIEW_ROUTE] : []),
+      ...(import.meta.env.DEV ? DEV_ROUTES : []),
       { path: ':sectionSlug', element: <SectionPage /> },
       { path: ':sectionSlug/quiz', element: <QuizPage /> },
       { path: ':sectionSlug/:lessonSlug', element: <LessonPage /> },

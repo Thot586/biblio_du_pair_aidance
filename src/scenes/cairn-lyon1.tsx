@@ -67,7 +67,7 @@ function LoginScreen({ frame }: { frame: SceneFrame }) {
       <Label x={320} y={106} anchor="middle" size={28} weight={700} display>
         Connexion Lyon 1
       </Label>
-      <Label x={LOGIN_X} y={144} size={20} weight={500} color="muted">
+      <Label x={LOGIN_X} y={144} size={22} weight={500} color="muted">
         Identifiant
       </Label>
       <SearchField
@@ -76,7 +76,7 @@ function LoginScreen({ frame }: { frame: SceneFrame }) {
         width={LOGIN_WIDTH}
         text={typed('sam.exemple', appear(frame, 2, 0.1, 0.35))}
       />
-      <Label x={LOGIN_X} y={226} size={20} weight={500} color="muted">
+      <Label x={LOGIN_X} y={226} size={22} weight={500} color="muted">
         Mot de passe
       </Label>
       <SearchField
@@ -123,7 +123,7 @@ function CairnScreen({ frame }: { frame: SceneFrame }) {
         </Label>
         <Bar x={60} y={216} width={480} />
         <Card x={60} y={240} width={240} height={38} fill="accentSoft" corner={10}>
-          <Label x={180} y={266} anchor="middle" size={20} weight={700}>
+          <Label x={180} y={266} anchor="middle" size={22} weight={700}>
             Texte intégral
           </Label>
         </Card>
@@ -172,17 +172,19 @@ function CairnVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'cairn-lyon1',
-  title: 'Ouvrir Cairn avec Lyon 1',
+  title: 'Comment ouvrir Cairn avec son compte Lyon 1 ?',
+  legend: 'Écrans du portail de Lyon 1, puis de Cairn.',
+  note: 'Sam : cas fictif. Écrans redessinés et simplifiés, identifiants fictifs.',
   steps: [
     {
       caption: 'Sam ouvre le portail des bibliothèques de Lyon 1, puis la bibliothèque en ligne.',
-      durationMs: 5000,
     },
-    { caption: 'Sam y trouve Cairn, dans la liste des ressources.', durationMs: 4000 },
-    { caption: 'Une page demande de se connecter avec son compte Lyon 1.', durationMs: 4000 },
-    { caption: 'Cairn s’ouvre, et Sam tape son mot de recherche.', durationMs: 4000 },
-    { caption: 'Quand un texte est accessible, Sam peut le lire en entier.', durationMs: 4000 },
+    { caption: 'Sam y trouve Cairn, dans la liste des ressources.' },
+    { caption: 'Une page demande de se connecter avec son compte Lyon 1.' },
+    { caption: 'Cairn s’ouvre, et Sam tape son mot de recherche.' },
+    { caption: 'Quand un texte est accessible, Sam peut le lire en entier.' },
   ],
+  conclusion: 'Par le portail de Lyon 1, Cairn ouvre ses textes intégraux.',
   Visual: CairnVisual,
 };
 

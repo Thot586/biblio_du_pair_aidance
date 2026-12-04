@@ -60,7 +60,7 @@ function Checkbox({ x, y, checked }: { x: number; y: number; checked: number }) 
 function ResultRow({ title, y, opacity = 1 }: { title: string; y: number; opacity?: number }) {
   return (
     <g opacity={opacity}>
-      <Label x={RESULT_X} y={y + 24} size={20} color="accent">
+      <Label x={RESULT_X} y={y + 24} size={22} color="accent">
         {title}
       </Label>
       <Bar x={RESULT_X} y={y + 38} width={RESULT_WIDTH} />
@@ -103,10 +103,10 @@ function PubmedVisual(frame: SceneFrame) {
         />
         <g opacity={page}>
           <Checkbox x={FILTER_X} y={176} checked={freeOnly} />
-          <Label x={76} y={195} size={20} weight={500}>
+          <Label x={76} y={195} size={22} weight={500}>
             Free full text
           </Label>
-          <Label x={FILTER_X} y={246} size={20} weight={500}>
+          <Label x={FILTER_X} y={246} size={22} weight={500}>
             Dates
           </Label>
           <line
@@ -136,7 +136,7 @@ function PubmedVisual(frame: SceneFrame) {
         <Label
           x={FILTER_X}
           y={314}
-          size={20}
+          size={22}
           weight={700}
           color="accent"
           opacity={appear(frame, 3, 0.6, 0.9)}
@@ -152,7 +152,7 @@ function PubmedVisual(frame: SceneFrame) {
           corner={10}
           opacity={appear(frame, 4, 0, 0.3)}
         >
-          <Label x={560} y={193} anchor="middle" size={20} weight={700} color="paper">
+          <Label x={560} y={193} anchor="middle" size={22} weight={700} color="paper">
             Cite
           </Label>
         </Card>
@@ -166,14 +166,14 @@ function PubmedVisual(frame: SceneFrame) {
           corner={12}
           opacity={appear(frame, 4, 0.45, 0.7)}
         >
-          <Label x={286} y={338} size={20} weight={500} color="muted">
+          <Label x={286} y={338} size={22} weight={500} color="muted">
             Référence APA
           </Label>
           <Label x={286} y={374} size={22}>
             Peer support
           </Label>
         </Card>
-        <Marker x={280} y={352} width={74} height={32} progress={appear(frame, 4, 0.7, 0.95)} />
+        <Marker x={282} y={352} width={50} height={32} progress={appear(frame, 4, 0.7, 0.95)} />
         <Pointer x={pointerX} y={pointerY} pressed={pressed} />
       </Browser>
     </Stage>
@@ -182,20 +182,25 @@ function PubmedVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'pubmed',
-  title: 'Une première recherche sur PubMed',
+  title: 'Comment faire une première recherche sur PubMed ?',
+  legend: 'Écran de PubMed. Encadrés rouges : ce que Sam utilise.',
+  note: 'Sam : cas fictif. Écran redessiné et simplifié.',
   steps: [
-    { caption: 'Sam ouvre PubMed et tape "peer support"[tiab].', durationMs: 4000 },
-    { caption: 'Les résultats s’affichent, en anglais.', durationMs: 4000 },
+    {
+      caption:
+        'Sam ouvre PubMed et tape "peer support"[tiab]. [tiab] cherche dans le titre et le résumé.',
+    },
+    { caption: 'Les résultats s’affichent, en anglais.' },
     {
       caption: 'À gauche, Sam coche le filtre Free full text pour voir les textes gratuits.',
-      durationMs: 5000,
     },
-    { caption: 'Sam garde les dix dernières années, avec le filtre de dates.', durationMs: 4000 },
+    { caption: 'Sam garde les dix dernières années, avec le filtre de dates.' },
     {
       caption: 'Le bouton Cite donne la référence en [[apa|APA]]. Sam vérifie les majuscules.',
-      durationMs: 5000,
     },
   ],
+  conclusion:
+    'Des mots anglais, deux filtres, puis le bouton Cite : la référence reste à vérifier.',
   Visual: PubmedVisual,
 };
 

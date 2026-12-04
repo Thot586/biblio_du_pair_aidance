@@ -1,11 +1,15 @@
-export type PlayerStatus = 'idle' | 'playing' | 'stepping' | 'ended';
+/**
+ * `poster` : avant la première lecture, l'image finale sert d'affiche. `ended` : la conclusion.
+ * Entre les deux, la lecture enchaîne les étapes sans s'arrêter.
+ */
+export type PlayerStatus = 'poster' | 'playing' | 'paused' | 'ended';
 
 export interface PlayerState {
   step: number;
   elapsedMs: number;
   status: PlayerStatus;
   speed: number;
-  /** Tant que la voix lit la légende, l'animation attend à la fin de l'étape. */
+  /** Tant que la voix lit le sous-titre, l'animation attend à la fin de l'étape. */
   held: boolean;
 }
 
@@ -22,7 +26,7 @@ export type PlayerAction =
 export const INITIAL_PLAYER_STATE: PlayerState = {
   step: 0,
   elapsedMs: 0,
-  status: 'idle',
+  status: 'poster',
   speed: 1,
   held: false,
 };
@@ -33,18 +37,19 @@ export function playerReducer(
   durations: readonly number[],
 ): PlayerState {
   const lastStep = durations.length - 1;
+  const clampStep = (step: number) => Math.min(lastStep, Math.max(0, step));
 
   switch (action.type) {
     case 'toggle':
-      return toggle(state);
+      return toggle(state, durations);
     case 'pause':
-      return { ...state, status: isRunning(state) ? 'idle' : state.status };
+      return state.status === 'playing' ? { ...state, status: 'paused' } : state;
     case 'next':
-      return state.step < lastStep ? enterStep(state, state.step + 1) : state;
+      return goTo(state, state.status === 'poster' ? 0 : clampStep(state.step + 1), durations);
     case 'previous':
-      return enterStep(state, Math.max(0, state.step - 1));
+      return goTo(state, clampStep(state.step - 1), durations);
     case 'goTo':
-      return enterStep(state, Math.min(lastStep, Math.max(0, action.step)));
+      return goTo(state, clampStep(action.step), durations);
     case 'setSpeed':
       return { ...state, speed: action.speed };
     case 'setHeld':
@@ -54,32 +59,36 @@ export function playerReducer(
   }
 }
 
-function isRunning(state: PlayerState): boolean {
-  return state.status === 'playing' || state.status === 'stepping';
+function toggle(state: PlayerState, durations: readonly number[]): PlayerState {
+  switch (state.status) {
+    case 'playing':
+      return { ...state, status: 'paused' };
+    case 'paused': {
+      // Une étape montrée en entier se rejoue depuis son début.
+      const finished = state.elapsedMs >= (durations[state.step] ?? 0);
+      return { ...state, elapsedMs: finished ? 0 : state.elapsedMs, status: 'playing' };
+    }
+    case 'poster':
+    case 'ended':
+      return { ...state, step: 0, elapsedMs: 0, status: 'playing' };
+  }
 }
 
-function toggle(state: PlayerState): PlayerState {
-  if (isRunning(state)) return { ...state, status: 'idle' };
-  if (state.status === 'ended') return { ...state, step: 0, elapsedMs: 0, status: 'playing' };
-  return { ...state, status: 'playing' };
-}
-
-/** Un clic sur Suivant joue l'étape choisie, puis s'arrête pour laisser le temps de lire. */
-function enterStep(state: PlayerState, step: number): PlayerState {
-  return { ...state, step, elapsedMs: 0, status: 'stepping' };
+/** Pendant la lecture, on continue depuis l'étape choisie ; à l'arrêt, on la montre en entier. */
+function goTo(state: PlayerState, step: number, durations: readonly number[]): PlayerState {
+  if (state.status === 'playing') return { ...state, step, elapsedMs: 0 };
+  return { ...state, step, elapsedMs: durations[step] ?? 0, status: 'paused' };
 }
 
 function tick(state: PlayerState, deltaMs: number, durations: readonly number[]): PlayerState {
-  if (!isRunning(state)) return state;
+  if (state.status !== 'playing') return state;
 
   const duration = durations[state.step] ?? 0;
   const elapsedMs = state.elapsedMs + deltaMs * state.speed;
   if (elapsedMs < duration) return { ...state, elapsedMs };
   if (state.held) return { ...state, elapsedMs: duration };
-  if (state.status === 'stepping') return { ...state, elapsedMs: duration, status: 'idle' };
 
-  const isLastStep = state.step >= durations.length - 1;
-  return isLastStep
+  return state.step >= durations.length - 1
     ? { ...state, elapsedMs: duration, status: 'ended' }
     : { ...state, step: state.step + 1, elapsedMs: 0 };
 }

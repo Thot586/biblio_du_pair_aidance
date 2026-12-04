@@ -59,7 +59,7 @@ function VerdictMark({ verdict, y, opacity }: { verdict: Verdict; y: number; opa
 function HallucinationVisual(frame: SceneFrame) {
   return (
     <Stage>
-      <Label x={296} y={56} anchor="end" size={20} weight={700} color="muted">
+      <Label x={296} y={56} anchor="end" size={22} weight={700} color="muted">
         Sam
       </Label>
       <Card
@@ -84,7 +84,7 @@ function HallucinationVisual(frame: SceneFrame) {
         corner={16}
         opacity={appear(frame, 1, 0, 0.3)}
       >
-        <Label x={36} y={84} size={20} weight={700} color="muted">
+        <Label x={36} y={84} size={22} weight={700} color="muted">
           IA
         </Label>
         {ROWS.map((row, index) => {
@@ -151,22 +151,24 @@ function HallucinationVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'hallucination',
-  title: 'La fausse référence',
+  title: 'Pourquoi vérifier une référence donnée par une IA ?',
+  legend:
+    'Coche : l’article existe. Croix : il est inventé. Point d’interrogation : il existe, mais ne dit pas ce qu’affirme l’IA.',
+  note: 'Sam : cas fictif. Articles fictifs.',
   steps: [
-    { caption: 'Sam demande à une IA trois articles sur son sujet.', durationMs: 4000 },
-    { caption: 'L’IA répond avec assurance : auteurs, titre, revue, année.', durationMs: 4000 },
-    { caption: 'Sam vérifie le premier article : il existe bien.', durationMs: 4000 },
+    { caption: 'Sam demande à une IA trois articles sur son sujet.' },
+    { caption: 'L’IA répond avec assurance : auteurs, titre, revue, année.' },
+    { caption: 'Sam vérifie le premier article : il existe bien.' },
     {
       caption:
         'Le deuxième est introuvable. Il a été inventé, et il semblait pourtant très crédible.',
-      durationMs: 5000,
     },
-    { caption: 'Le troisième existe, mais il ne dit pas ce que l’IA affirme.', durationMs: 4000 },
+    { caption: 'Le troisième existe, mais il ne dit pas ce que l’IA affirme.' },
     {
       caption: 'La leçon est simple : on vérifie chaque référence, et on lit le document.',
-      durationMs: 5000,
     },
   ],
+  conclusion: 'On vérifie chaque référence, et on lit le document avant de le citer.',
   Visual: HallucinationVisual,
 };
 

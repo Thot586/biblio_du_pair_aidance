@@ -38,7 +38,7 @@ function AppWindow({ name, children }: { name: string; children: ReactNode }) {
         d="M30 20h580a10 10 0 0 1 10 10v30h-600v-30a10 10 0 0 1 10-10z"
         fill={sceneColor('soft')}
       />
-      <Label x={40} y={48} size={20} weight={700}>
+      <Label x={40} y={48} size={22} weight={700}>
         {name}
       </Label>
       {children}
@@ -173,20 +173,22 @@ function ZoteroVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'zotero',
-  title: 'Zotero en cinq gestes',
+  title: 'Comment Zotero aide-t-il à citer ?',
+  legend: 'Écrans du navigateur, de Zotero et de Word.',
+  note: 'Sam : cas fictif. Écrans redessinés et simplifiés.',
   steps: [
-    { caption: 'Sam ouvre un article dans son navigateur.', durationMs: 4000 },
+    { caption: 'Sam ouvre un article dans son navigateur.' },
     {
       caption: 'Un clic sur le bouton de [[zotero|Zotero]] enregistre la référence.',
-      durationMs: 4000,
     },
-    { caption: 'Sam la retrouve dans sa bibliothèque Zotero, avec les autres.', durationMs: 4000 },
-    { caption: 'Dans Word, Sam insère la citation en deux clics.', durationMs: 4000 },
+    { caption: 'Sam la retrouve dans sa bibliothèque Zotero, avec les autres.' },
+    { caption: 'Dans Word, Sam insère la citation en deux clics.' },
     {
       caption: 'Zotero écrit la [[bibliographie|bibliographie]] tout seul. Il reste à la relire.',
-      durationMs: 4000,
     },
   ],
+  conclusion:
+    'Zotero enregistre la référence, l’insère dans le texte et écrit la bibliographie. Il reste à la relire.',
   Visual: ZoteroVisual,
 };
 

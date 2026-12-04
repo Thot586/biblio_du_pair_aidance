@@ -13,3 +13,4 @@ Thumbs.db
 *.docx
 *.pptx
 !public/**/*.pdf
+videos-images/

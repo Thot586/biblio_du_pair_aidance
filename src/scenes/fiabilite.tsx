@@ -90,29 +90,26 @@ function ReliabilityVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'fiabilite',
-  title: 'Quatre questions à poser à un document',
+  title: 'Comment savoir si un document est fiable ?',
+  legend: 'À gauche, ce que l’on regarde dans le document. À droite, la question à se poser.',
   steps: [
     {
       caption: 'Vous avez trouvé un document. Avant de l’utiliser, posez-lui quatre questions.',
-      durationMs: 5000,
     },
     {
       caption: 'Qui l’a écrit ? L’auteur est-il nommé, et quelle est son expérience ?',
-      durationMs: 4000,
     },
     {
       caption: 'Quand a-t-il été écrit ? Le document est-il encore à jour ?',
-      durationMs: 4000,
     },
     {
       caption: 'Où a-t-il été publié ? Dans une revue, sur un site officiel, sur un blog ?',
-      durationMs: 4000,
     },
     {
       caption: 'Pourquoi a-t-il été écrit ? Pour informer, convaincre ou vendre ?',
-      durationMs: 4000,
     },
   ],
+  conclusion: 'Qui, quand, où, pourquoi : quatre questions avant d’utiliser un document.',
   Visual: ReliabilityVisual,
 };
 

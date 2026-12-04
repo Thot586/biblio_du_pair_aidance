@@ -124,25 +124,24 @@ function QuotesAsteriskVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'guillemets-asterisque',
-  title: 'Guillemets et astérisque',
+  title: 'À quoi servent les guillemets et l’astérisque ?',
+  legend: 'En haut, ce que l’on tape. En couleur, les mots trouvés dans le document.',
   steps: [
     {
       caption: 'Sans guillemets, l’outil peut trouver vos mots éparpillés dans le document.',
-      durationMs: 4000,
     },
     {
       caption: 'Avec des guillemets, il cherche ces mots collés, dans cet ordre.',
-      durationMs: 4000,
     },
     {
       caption: 'L’astérisque, lui, remplace la fin d’un mot.',
-      durationMs: 4000,
     },
     {
       caption: 'Ainsi, psychiatr* trouve psychiatre, psychiatrie et psychiatrique.',
-      durationMs: 4000,
     },
   ],
+  conclusion:
+    'Les guillemets gardent les mots ensemble. L’astérisque trouve toutes les fins d’un mot.',
   Visual: QuotesAsteriskVisual,
 };
 

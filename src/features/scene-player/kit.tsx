@@ -3,7 +3,8 @@ import type { SceneFrame } from './types';
 
 /**
  * Boîte à outils pour dessiner les animations.
- * La scène fait 640 × 440 : sur un téléphone de 360 px, un texte de taille 26 reste lisible.
+ * La scène fait 640 × 440. Sur un téléphone de 360 px, elle prend toute la largeur : un texte de
+ * taille 22 y mesure 12 px, le minimum lisible. Un test refuse tout texte plus petit.
  * Tout dépend uniquement de la position (`frame`), jamais de CSS animé : lecture, pause et
  * retour arrière donnent donc toujours la même image.
  */
@@ -288,8 +289,8 @@ export function Browser({
         fill="var(--scene-line)"
         opacity={0.45}
       />
-      <rect x={x + 16} y={y + 9} width={width - 32} height={23} rx={11} fill="var(--scene-paper)" />
-      <Label x={x + 30} y={y + 26} size={15} weight={500} color="muted">
+      <rect x={x + 14} y={y + 6} width={width - 28} height={29} rx={14} fill="var(--scene-paper)" />
+      <Label x={x + 28} y={y + 28} size={22} weight={500} color="muted">
         {address}
       </Label>
       {children}
@@ -304,7 +305,7 @@ export function SearchField({
   width,
   height = 44,
   text,
-  size = 20,
+  size = 22,
 }: {
   x: number;
   y: number;

@@ -133,27 +133,28 @@ function ReferenceTrailVisual(frame: SceneFrame) {
 const scene: SceneDefinition = {
   id: 'reference-piste',
   title: 'À quoi sert une référence ?',
+  legend:
+    'À gauche, une page du mémoire de Sam. Flèches : le chemin d’un lecteur, de la citation jusqu’à l’article.',
+  note: 'Sam : cas fictif.',
   steps: [
     {
       caption: 'Dans son mémoire, Sam présente une idée, et ajoute (Castro, 2020) juste après.',
-      durationMs: 4000,
     },
     {
       caption:
         'À la fin du mémoire, la [[bibliographie|bibliographie]] donne la référence complète de ce document.',
-      durationMs: 5000,
     },
     {
       caption:
         'Grâce à cette référence, un lecteur peut retrouver l’article et le lire à son tour.',
-      durationMs: 5000,
     },
     {
       caption:
         'C’est tout l’intérêt d’une référence : laisser une piste que d’autres peuvent suivre.',
-      durationMs: 5000,
     },
   ],
+  conclusion:
+    'Une référence laisse une piste : de la citation à la bibliographie, puis au document.',
   Visual: ReferenceTrailVisual,
 };
 

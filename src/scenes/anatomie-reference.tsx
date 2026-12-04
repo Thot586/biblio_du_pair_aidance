@@ -156,29 +156,26 @@ function ReferenceAnatomyVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'anatomie-reference',
-  title: 'Les morceaux d’une référence',
+  title: 'De quoi se compose une référence ?',
+  legend: 'Une ligne par morceau de la référence, avec la question à laquelle il répond.',
   steps: [
     {
       caption: 'Une référence répond toujours aux mêmes questions. D’abord : qui a écrit ?',
-      durationMs: 5000,
     },
     {
       caption: 'Quand ? L’année vient juste après, entre parenthèses.',
-      durationMs: 4000,
     },
     {
       caption: 'Quoi ? C’est le titre du document.',
-      durationMs: 4000,
     },
     {
       caption: 'Où ? C’est là que le texte est paru : ici, une revue, son numéro et ses pages.',
-      durationMs: 5000,
     },
     {
       caption: 'Enfin, le lien permet de le retrouver en un clic.',
-      durationMs: 4000,
     },
   ],
+  conclusion: 'Une référence dit qui, quand, quoi et où, avec un lien pour retrouver le document.',
   Visual: ReferenceAnatomyVisual,
 };
 

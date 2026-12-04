@@ -97,33 +97,30 @@ function ArticlePlanVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'imrad',
-  title: 'Le plan d’un article',
+  title: 'Comment est construit un article ?',
+  legend:
+    'Les quatre parties d’un article, sous son résumé. Numéros rouges : l’ordre de lecture conseillé.',
   steps: [
     {
       caption: 'La plupart des articles suivent le même plan, en quatre parties.',
-      durationMs: 4000,
     },
     {
       caption: 'L’introduction explique pourquoi cette recherche a été faite.',
-      durationMs: 4000,
     },
     {
       caption: 'La méthode dit comment : avec qui, où, de quelle façon.',
-      durationMs: 4000,
     },
     {
       caption: 'Les résultats présentent ce qui a été trouvé.',
-      durationMs: 4000,
     },
     {
       caption: 'La discussion dit ce qu’il faut en retenir, et quelles sont les limites.',
-      durationMs: 4000,
     },
     {
       caption: 'Pour aller à l’essentiel : le résumé, puis la discussion, puis la méthode.',
-      durationMs: 5000,
     },
   ],
+  conclusion: 'Pour aller à l’essentiel : le résumé, puis la discussion, puis la méthode.',
   Visual: ArticlePlanVisual,
 };
 

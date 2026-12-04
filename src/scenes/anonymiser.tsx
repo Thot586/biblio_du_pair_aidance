@@ -72,7 +72,7 @@ function AnonymizeVisual(frame: SceneFrame) {
   return (
     <Stage>
       <Card x={30} y={24} width={580} height={276} stroke="line" opacity={appear(frame, 0)}>
-        <Label x={NOTE_LEFT} y={60} size={20} weight={500} color="muted">
+        <Label x={NOTE_LEFT} y={60} size={22} weight={500} color="muted">
           Note fictive
         </Label>
         {replacements.map((item) => (
@@ -98,34 +98,31 @@ function AnonymizeVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'anonymiser',
-  title: 'Anonymiser avant d’écrire',
+  title: 'Comment anonymiser une note avant de la confier à une IA ?',
+  legend: 'En couleur : les informations remplacées par des termes plus généraux.',
+  note: 'Sam et la note : cas fictif.',
   steps: [
     {
       caption: 'Voici une note fictive. Sam aimerait l’aide d’une IA, mais pas dans cet état.',
-      durationMs: 5000,
     },
     {
       caption: 'D’abord, le nom. Même une initiale peut suffire à reconnaître quelqu’un.',
-      durationMs: 4000,
     },
     {
       caption: 'L’âge exact devient une tranche d’âge.',
-      durationMs: 4000,
     },
     {
       caption: 'Le lieu et la date deviennent généraux.',
-      durationMs: 4000,
     },
     {
       caption: 'Le métier rare disparaît, car il rend la personne reconnaissable.',
-      durationMs: 4000,
     },
     {
       caption:
         'Dernière question : quelqu’un qui la connaît pourrait-il la reconnaître ? Si le doute reste, on n’envoie rien.',
-      durationMs: 5000,
     },
   ],
+  conclusion: 'Si quelqu’un pourrait reconnaître la personne, on n’envoie rien.',
   Visual: AnonymizeVisual,
 };
 

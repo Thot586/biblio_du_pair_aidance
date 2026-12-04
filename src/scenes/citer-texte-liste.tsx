@@ -4,7 +4,6 @@ import {
   Card,
   Label,
   Lines,
-  Marker,
   sceneColor,
   Stage,
 } from '@/features/scene-player/kit';
@@ -53,13 +52,13 @@ function CitationListVisual(frame: SceneFrame) {
             fill={sceneColor('line')}
           />
         ))}
-        <Label x={144} y={rowY(2) + 7} size={20} weight={700} color="accent">
+        <Label x={144} y={rowY(2) + 7} size={22} weight={700} color="accent">
           (Castro, 2020)
         </Label>
-        <Label x={PARAGRAPH_LEFT} y={rowY(4) + 7} size={20} weight={700} color="accent">
+        <Label x={PARAGRAPH_LEFT} y={rowY(4) + 7} size={22} weight={700} color="accent">
           (Franck & Cellard, 2020 ;
         </Label>
-        <Label x={PARAGRAPH_LEFT} y={rowY(5) + 7} size={20} weight={700} color="accent">
+        <Label x={PARAGRAPH_LEFT} y={rowY(5) + 7} size={22} weight={700} color="accent">
           Le Cardinal et al., 2013)
         </Label>
       </Card>
@@ -72,7 +71,7 @@ function CitationListVisual(frame: SceneFrame) {
             key={reference.y}
             x={404}
             y={reference.y}
-            size={20}
+            size={22}
             lineHeight={1.3}
             lines={reference.lines}
           />
@@ -85,13 +84,16 @@ function CitationListVisual(frame: SceneFrame) {
             to={[396, reference.arrowY]}
             progress={appear(frame, 1, 0.2 + index * 0.2, 0.5 + index * 0.2)}
           />
-          <Marker
-            x={400}
-            y={reference.y - 22}
-            width={24}
-            height={30}
-            progress={appear(frame, 2, index * 0.25, 0.3 + index * 0.25)}
-          />
+          <Label
+            x={404}
+            y={reference.y}
+            size={22}
+            weight={800}
+            color="warm"
+            opacity={appear(frame, 2, index * 0.25, 0.3 + index * 0.25)}
+          >
+            {reference.lines[0]?.charAt(0) ?? ''}
+          </Label>
         </g>
       ))}
       <Card x={40} y={372} width={560} height={56} fill="accent" corner={14} opacity={rule}>
@@ -110,25 +112,25 @@ function CitationListVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'citer-texte-liste',
-  title: 'Du texte à la liste',
+  title: 'Comment relier une citation et sa référence ?',
+  legend:
+    'À gauche, le texte et ses citations. À droite, la bibliographie. En rouge : la première lettre, qui donne l’ordre de la liste.',
   steps: [
     {
       caption: 'Dans votre texte, chaque idée empruntée porte une citation : le nom et l’année.',
-      durationMs: 5000,
     },
     {
       caption: 'Cette citation renvoie à une ligne de votre [[bibliographie|bibliographie]].',
-      durationMs: 4000,
     },
     {
       caption: 'La liste est rangée par ordre alphabétique, selon le premier auteur.',
-      durationMs: 4000,
     },
     {
       caption: 'Retenez la règle : à chaque citation sa référence, à chaque référence sa citation.',
-      durationMs: 5000,
     },
   ],
+  conclusion:
+    'Chaque citation du texte a sa ligne dans la bibliographie, rangée par ordre alphabétique.',
   Visual: CitationListVisual,
 };
 

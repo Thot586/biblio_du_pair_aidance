@@ -65,19 +65,19 @@ function SemanticVisual(frame: SceneFrame) {
           corner={10}
           opacity={summary}
         >
-          <Label x={74} y={318} size={20} weight={700} color="accent">
+          <Label x={74} y={318} size={22} weight={700} color="accent">
             TLDR
           </Label>
-          <Label x={166} y={318} size={20} weight={500}>
+          <Label x={166} y={318} size={22} weight={500}>
             Un résumé en une ligne
           </Label>
         </Card>
         <Card x={60} y={344} width={96} height={42} fill="accent" corner={10} opacity={cite}>
-          <Label x={108} y={372} anchor="middle" size={20} weight={700} color="paper">
+          <Label x={108} y={372} anchor="middle" size={22} weight={700} color="paper">
             Cite
           </Label>
         </Card>
-        <Label x={172} y={372} size={20} weight={500} opacity={reference}>
+        <Label x={172} y={372} size={22} weight={500} opacity={reference}>
           Référence APA
         </Label>
         <Arrow from={[384, 365]} to={[446, 365]} progress={appear(frame, 3, 0.6, 0.9)} />
@@ -91,7 +91,7 @@ function SemanticVisual(frame: SceneFrame) {
           corner={10}
           opacity={appear(frame, 3, 0.75, 1)}
         >
-          <Label x={519} y={372} anchor="middle" size={20} weight={700}>
+          <Label x={519} y={372} anchor="middle" size={22} weight={700}>
             L’article
           </Label>
         </Card>
@@ -103,20 +103,22 @@ function SemanticVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'semantic-scholar',
-  title: 'Explorer avec Semantic Scholar',
+  title: 'Comment explorer un sujet avec Semantic Scholar ?',
+  legend: 'Écran de Semantic Scholar. Encadrés rouges : ce que Sam regarde.',
+  note: 'Sam : cas fictif. Écran redessiné et simplifié, chiffres illustratifs.',
   steps: [
-    { caption: 'Sam tape sa recherche en anglais, avec des guillemets.', durationMs: 4000 },
-    { caption: 'Chaque résultat indique combien de fois il a été cité.', durationMs: 4000 },
+    { caption: 'Sam tape sa recherche en anglais, avec des guillemets.' },
+    { caption: 'Chaque résultat indique combien de fois il a été cité.' },
     {
-      caption: 'Dans certains domaines, un résumé très court aide à voir de quoi parle l’article.',
-      durationMs: 5000,
+      caption:
+        'Dans certains domaines, un résumé en une ligne, noté TLDR, aide à voir de quoi parle l’article.',
     },
     {
       caption:
         'Le bouton Cite donne la référence en [[apa|APA]]. Reste à ouvrir l’article pour le vérifier.',
-      durationMs: 5000,
     },
   ],
+  conclusion: 'Le nombre de citations et le résumé court aident à choisir. L’article reste à lire.',
   Visual: SemanticVisual,
 };
 

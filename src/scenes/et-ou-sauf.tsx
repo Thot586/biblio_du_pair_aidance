@@ -101,28 +101,27 @@ function VennVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'et-ou-sauf',
-  title: 'ET, OU, SAUF',
+  title: 'Que changent ET, OU et SAUF ?',
+  legend:
+    'Chaque cercle : les documents qui contiennent un mot. En couleur : les documents gardés.',
   steps: [
     {
       caption:
         'Imaginons deux tas de documents : ceux sur la pair-aidance, et ceux sur l’addictologie.',
-      durationMs: 5000,
     },
     {
       caption:
         'Avec ET, vous gardez seulement les documents qui parlent des deux. La recherche se resserre.',
-      durationMs: 5000,
     },
     {
       caption:
         'Avec OU, vous gardez tout ce qui parle de l’un ou de l’autre. La recherche s’élargit.',
-      durationMs: 5000,
     },
     {
       caption: 'Avec SAUF, vous retirez les documents qui parlent du second mot.',
-      durationMs: 4000,
     },
   ],
+  conclusion: 'ET resserre la recherche, OU l’élargit, SAUF retire un mot.',
   Visual: VennVisual,
 };
 
