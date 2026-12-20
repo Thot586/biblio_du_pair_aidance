@@ -23,6 +23,7 @@ export function PagerLink({ to, direction, label, title, primary, onClick }: Pag
       className={`${buttonStyles.button} ${styles.pager}`}
       data-variant={primary ? 'primary' : 'secondary'}
       data-direction={direction}
+      data-pager
       onClick={onClick}
     >
       <span className={styles.label}>

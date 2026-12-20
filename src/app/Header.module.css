@@ -9,7 +9,7 @@
   position: sticky;
   top: calc(-1 * (var(--space-2) + var(--header-top-row) + var(--space-1)));
   z-index: 20;
-  background: var(--aubergine);
+  background: var(--aubergine) var(--grain) 0 0 / 140px 140px;
   color: #fff;
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.16);
 }

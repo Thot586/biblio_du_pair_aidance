@@ -114,6 +114,35 @@ tapent ailleurs reste cherchable, grâce à `aliases` dans `features/tools/catal
 - Un cinquième lien dans le menu, ou un libellé plus long, change les cas où le menu tient sur une
   rangée. Rien à régler : `useMenuFit` le mesure, et l'en-tête défile si le menu passe à la ligne.
 
+## Lecture écran par écran, relief et grain (20 décembre 2026)
+
+Repris des sites « Comprendre ses schémas » et « Négociation et leadership », sans changer le style du site.
+
+- **Écran suivant.** Sur une page plus longue que l'écran, Entrée, Espace, → ou Page suivante descendent d'un écran ;
+  Maj + Espace, ← ou Page précédente remontent. Le saut s'arrête au début d'un bloc, sous la barre collée : aucune
+  ligne n'est sautée. Les touches restent aux champs, aux listes, au lecteur d'animation et aux fenêtres ; Entrée et
+  Espace restent aux liens et aux boutons. Logique : `shared/lib/paging.ts`, testée par `paging.test.ts`.
+- **Le bouton « Écran suivant »** flotte en bas à droite, en bouton secondaire : l'action principale de l'écran reste
+  celle du contenu. Il s'efface dès que les boutons de page (`PagerLink`, marqués `data-pager`) sont à l'écran, et
+  sur l'accueil. Ce n'est pas une barre : 44 px de haut, 46 % de la largeur à 390 px. Au doigt, le bouton qui
+  remonte est retiré : on remonte en faisant glisser la page.
+- **La ligne de lecture** montre la part lue de la page. Elle est posée sur le bord bas de la barre collée : elle ne
+  prend rien au contenu.
+- **Relief en 3 hauteurs** (`--relief-pose`, `--relief-souleve`, `--relief-flottant`, et `--relief-enfonce` pour
+  l'appui), teintées d'aubergine, plus denses en sombre. Les lignes et le bouton plein sont posés, se soulèvent au
+  survol de la souris et s'enfoncent à l'appui. Le survol vit dans `@media (hover: hover)` : au doigt, il restait collé.
+- **Grain de papier** très léger sur le fond et le bandeau seulement ; retiré en sombre, en contraste renforcé et à
+  l'impression. Les cartes restent lisses.
+- **Écarté :** le trait de feutre sous les titres et les lavis colorés des 2 autres sites. Ils mêleraient un second
+  style à la mosaïque de la charte.
+
+| Leçon « Comment combiner mes mots ? », en cours de lecture | En-tête en haut de page | Barre collée    | Hauteur laissée au contenu | Bouton flottant                 |
+| ---------------------------------------------------------- | ----------------------- | --------------- | -------------------------- | ------------------------------- |
+| Téléphone 390 × 844                                        | 108 px, inchangé        | 45 px, inchangé | 799 px, inchangée          | 180 × 44 px, 46 % de la largeur |
+| Téléphone 360 × 640                                        | 108 px, inchangé        | 45 px, inchangé | 595 px, inchangée          | 180 × 44 px, 50 %               |
+| Tablette 820 × 1180                                        | 113 px, inchangé        | 50 px, inchangé | 1 131 px, inchangée        | 180 × 44 px, 22 %               |
+| Bureau 1440 × 900                                          | 72 px, inchangé         | 72 px, inchangé | 828 px, inchangée          | 233 × 44 px, 16 %               |
+
 ## Ce qui a été choisi, et écarté
 
 - **Pas de barre fixe en bas de l'écran sur téléphone.** Elle s'empilerait sur la barre de Safari,

@@ -19,11 +19,29 @@
   border-radius: var(--corner);
   color: var(--color-text);
   text-decoration: none;
+  box-shadow: var(--relief-pose);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.row:hover {
+/* Le survol vit avec la souris : au doigt, il resterait collé. */
+@media (hover: hover) {
+  .row:hover {
+    background: var(--color-surface-soft);
+    border-color: var(--color-link);
+    transform: translateY(-1px);
+    box-shadow: var(--relief-souleve);
+  }
+}
+
+.row:active {
+  transform: translateY(1px);
+  box-shadow: var(--relief-enfonce);
   background: var(--color-surface-soft);
-  border-color: var(--color-link);
 }
 
 .lead {
@@ -45,10 +63,12 @@
   line-height: 1.25;
 }
 
-.row:hover .title {
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
+@media (hover: hover) {
+  .row:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
 }
 
 .detail {

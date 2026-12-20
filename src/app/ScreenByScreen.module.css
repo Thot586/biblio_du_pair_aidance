@@ -1,0 +1,115 @@
+/*
+ * Ligne de lecture : posée sur le bord bas de la barre du haut, elle montre la part lue de la page.
+ * Bouton « Écran suivant » : en bas à droite, au-dessus du texte, dans la zone du pouce.
+ */
+.readLine {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 21;
+  height: 3px;
+  pointer-events: none;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.readLine span {
+  display: block;
+  height: 100%;
+  background: var(--sarcelle);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.group {
+  position: fixed;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  z-index: 18;
+  display: flex;
+  gap: var(--space-2);
+  animation: arrive 200ms ease-out both;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* Secondaire serré : 44 px de haut, la cible tactile minimale, et presque rien autour. */
+  min-height: 44px;
+  padding: 2px var(--space-3) 2px var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: 0 0.9rem 0 0;
+  /* Bouton secondaire : l'action principale de l'écran reste celle du contenu (docs/PARCOURS.md). */
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--relief-flottant);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.up {
+  min-width: 44px;
+  padding: 2px;
+  justify-content: center;
+}
+
+/* Au doigt, on remonte en faisant glisser la page : le bouton qui remonte laisserait moins de place au texte. */
+@media (pointer: coarse) {
+  .up {
+    display: none;
+  }
+}
+
+.iconDown,
+.iconUp {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.iconDown {
+  transform: rotate(90deg);
+}
+
+.iconUp {
+  transform: rotate(-90deg);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-1px);
+    background: var(--color-surface-soft);
+    border-color: var(--color-accent);
+  }
+}
+
+.button:active {
+  transform: translateY(1px);
+  box-shadow: var(--relief-pose);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media print {
+  .readLine,
+  .group {
+    display: none;
+  }
+}

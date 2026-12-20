@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { ScreenByScreen } from './ScreenByScreen';
 import styles from './RootLayout.module.css';
 
 export function RootLayout() {
@@ -34,6 +35,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
+      <ScreenByScreen />
       <ScrollRestoration />
     </div>
   );

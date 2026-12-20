@@ -81,6 +81,19 @@
 
   /* Un seul coin arrondi : l'écho des quarts de cercle de la mosaïque. */
   --corner: 0 1.25rem 0 0;
+
+  /*
+   * Relief, en 3 hauteurs : posé (lignes et boutons au repos), soulevé (survol), flottant (bouton
+   * « Écran suivant »). Chaque hauteur : une ombre de contact nette et une ombre d'ambiance large,
+   * teintées d'aubergine pour rester dans la charte. Enfoncé : l'appui.
+   */
+  --relief-pose: 0 1px 1px rgb(56 32 81 / 0.1), 0 2px 6px -2px rgb(56 32 81 / 0.14);
+  --relief-souleve: 0 2px 3px rgb(56 32 81 / 0.12), 0 10px 20px -8px rgb(56 32 81 / 0.26);
+  --relief-flottant: 0 3px 6px rgb(56 32 81 / 0.18), 0 16px 32px -10px rgb(56 32 81 / 0.36);
+  --relief-enfonce: inset 0 2px 4px rgb(56 32 81 / 0.2);
+
+  /* Grain de papier très léger, sur le fond et le bandeau seulement (voir base.css). */
+  --grain: url('./grain.png');
 }
 
 @media (min-width: 40rem) {
@@ -143,4 +156,11 @@ html[data-menu-wrapped] {
   --scene-soft: #5a2f4e;
   --scene-line: #6a5580;
   --scene-paper: #3a2849;
+
+  /* Sur fond sombre, l'ombre se voit peu : plus dense, et le grain disparaît. */
+  --relief-pose: 0 1px 2px rgb(0 0 0 / 0.4);
+  --relief-souleve: 0 2px 4px rgb(0 0 0 / 0.45), 0 10px 22px -8px rgb(0 0 0 / 0.6);
+  --relief-flottant: 0 4px 8px rgb(0 0 0 / 0.5), 0 18px 36px -10px rgb(0 0 0 / 0.7);
+  --relief-enfonce: inset 0 2px 5px rgb(0 0 0 / 0.5);
+  --grain: none;
 }

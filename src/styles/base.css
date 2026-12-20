@@ -29,7 +29,7 @@ html[data-reading-font='dyslexic'] {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: var(--color-bg) var(--grain) 0 0 / 140px 140px;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -99,6 +99,13 @@ svg {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Le grain s'efface quand le système demande plus de contraste, et à l'impression. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --grain: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

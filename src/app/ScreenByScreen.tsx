@@ -1,0 +1,119 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { usePrefersReducedMotion } from '@/features/preferences/usePrefersReducedMotion';
+import { describeTarget, pageDown, pageUp, pagingMove, readState } from '@/shared/lib/paging';
+import { ChevronIcon } from '@/shared/ui/icons';
+import styles from './ScreenByScreen.module.css';
+
+/** L'accueil a une seule action principale : rien n'y flotte. */
+const WITHOUT = new Set(['/']);
+
+/**
+ * Lecture écran par écran des pages longues, et ligne qui montre la part lue de la page.
+ * Le bouton « Écran suivant » descend d'un écran et s'arrête au début d'un bloc ; il disparaît en bas de page,
+ * où les boutons de page prennent le relais. Mêmes gestes au clavier : Entrée, Espace, → ou Page suivante ;
+ * Maj + Espace, ← ou Page précédente.
+ */
+export function ScreenByScreen() {
+  const { pathname } = useLocation();
+  const calm = usePrefersReducedMotion();
+  const [state, setState] = useState({ fits: true, top: true, end: false, pager: false });
+  const line = useRef<HTMLDivElement>(null);
+  const fill = useRef<HTMLSpanElement>(null);
+  const on = !WITHOUT.has(pathname);
+
+  useEffect(() => {
+    if (!on) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const r = readState();
+      // Les boutons de page sont à l'écran : ils deviennent l'action principale, le bouton flottant s'efface.
+      const pager = Array.from(document.querySelectorAll('#contenu [data-pager]')).some((el) => {
+        const box = el.getBoundingClientRect();
+        return box.height > 0 && box.top < window.innerHeight && box.bottom > 0;
+      });
+      const head = document.querySelector('[data-site-header]')?.getBoundingClientRect();
+      // posée sur le bord bas de la barre : elle ne prend rien au contenu
+      if (line.current) line.current.style.top = `${Math.max(0, (head?.bottom ?? 0) - 3)}px`;
+      if (fill.current) fill.current.style.transform = `scaleX(${r.ratio})`;
+      setState((p) =>
+        p.fits === r.fits && p.top === r.top && p.end === r.end && p.pager === pager
+          ? p
+          : { fits: r.fits, top: r.top, end: r.end, pager },
+      );
+    };
+    const ask = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    // Le contenu change de hauteur sans défiler : un bloc qui s'ouvre, une image qui arrive.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(ask);
+    const main = document.getElementById('contenu');
+    if (main) observer?.observe(main);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', ask);
+      window.removeEventListener('resize', ask);
+      observer?.disconnect();
+    };
+  }, [pathname, on]);
+
+  const down = useCallback(() => pageDown(calm), [calm]);
+  const up = useCallback(() => pageUp(calm), [calm]);
+
+  useEffect(() => {
+    if (!on) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      const move = pagingMove(
+        event.key,
+        { shift: event.shiftKey, alt: event.altKey, ctrl: event.ctrlKey, meta: event.metaKey },
+        describeTarget(event.target),
+      );
+      if (!move) return;
+      event.preventDefault();
+      if (move === 'down') down();
+      else up();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [on, down, up]);
+
+  if (!on || state.fits) return null;
+  return (
+    <>
+      <div ref={line} className={styles.readLine} aria-hidden="true" data-print="hide">
+        <span ref={fill} />
+      </div>
+      {!state.pager && (
+        <div
+          className={styles.group}
+          role="group"
+          aria-label="Lecture écran par écran"
+          data-screen-next
+          data-print="hide"
+        >
+          {!state.top && (
+            <button
+              type="button"
+              className={`${styles.button} ${styles.up}`}
+              onClick={up}
+              aria-label="Écran précédent"
+            >
+              <ChevronIcon className={styles.iconUp} />
+            </button>
+          )}
+          {!state.end && (
+            <button type="button" className={styles.button} onClick={down}>
+              <span>Écran suivant</span>
+              <ChevronIcon className={styles.iconDown} />
+            </button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

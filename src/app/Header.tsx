@@ -38,7 +38,7 @@ export function Header() {
   );
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-site-header>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
           <svg viewBox="0 0 32 32" className={styles.logo} aria-hidden="true" focusable="false">

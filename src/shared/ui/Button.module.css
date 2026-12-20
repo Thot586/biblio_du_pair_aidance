@@ -12,11 +12,18 @@
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .button[data-variant='primary'] {
   background: var(--color-primary);
   color: var(--color-primary-contrast);
+  box-shadow: var(--relief-pose);
 }
 
 .button[data-variant='secondary'] {
@@ -24,13 +31,26 @@
   color: var(--color-primary);
 }
 
-.button:hover {
-  border-color: var(--color-accent);
+/* Le survol vit avec la souris : au doigt, il resterait collé. */
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--color-accent);
+  }
+
+  .button[data-variant='primary']:hover {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    transform: translateY(-1px);
+    box-shadow: var(--relief-souleve);
+  }
 }
 
-.button[data-variant='primary']:hover {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button[data-variant='primary']:active:not(:disabled) {
+  box-shadow: var(--relief-enfonce);
 }
 
 .button:disabled {
