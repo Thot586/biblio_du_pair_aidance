@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Card,
@@ -94,31 +95,7 @@ function ActifVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'actif',
-  title: 'Comment formuler une demande claire à une IA ?',
-  legend:
-    'Une lettre par partie de la demande : Action, Contexte, Tonalité, Identité, Format. À droite, l’exemple de Sam.',
-  note: 'Sam : cas fictif.',
-  steps: [
-    {
-      caption: 'A comme Action : que voulez-vous obtenir ? Par exemple, des [[mot-cle|mots-clés]].',
-    },
-    {
-      caption: 'C comme Contexte : parlez de votre mémoire et de votre question.',
-    },
-    {
-      caption: 'T comme Tonalité : demandez un langage simple, par exemple.',
-    },
-    {
-      caption: 'I comme Identité : donnez un rôle à l’IA, comme celui de documentaliste.',
-    },
-    {
-      caption: 'F comme Format : précisez la forme attendue, par exemple un tableau.',
-    },
-    {
-      caption: 'Votre demande est prête. Vérifiez qu’elle ne contient aucune donnée sensible.',
-    },
-  ],
-  conclusion: 'Une demande en cinq parties, sans aucune donnée sensible.',
+  ...editorial.scenes['actif'],
   Visual: ActifVisual,
 };
 

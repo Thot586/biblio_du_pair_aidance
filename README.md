@@ -20,10 +20,19 @@ Aucun compte, aucune mesure d'audience : la progression reste dans le navigateur
 
 ## Modifier le contenu
 
-Le contenu est dans `src/content/`, séparé du code. Pour corriger une phrase, modifiez le fichier de
-la section dans `src/content/sections/`. Les règles de rédaction sont dans `docs/PLAN.md`, le
-parcours et la navigation dans `docs/PARCOURS.md`, les scénarios des animations dans
-`docs/SCENES.md`.
+Le fichier `src/content/editorial.json` contient le contenu éditorial versionné : parcours, leçons,
+quiz, glossaire, sources, contacts, pages d’information et textes des animations. Le tableau
+`sections` fixe l’ordre du parcours. Conservez les champs `id` et `slug` des sections et le
+`slug` des leçons déjà publiées, car les liens et la progression les utilisent.
+
+Le contrat est dans `src/content/editorial.schema.json`. Le site contrôle la forme, les adresses,
+les renvois vers le glossaire et la cohérence des blocs avant le build. Pour contrôler un export
+sans le recopier dans le site, lancez `npm run check:contenu -- chemin/vers/contenu.json`.
+Pour construire le site avec cet export, placez le JSON validé à la place du fichier éditorial.
+Les dessins des animations, le nombre de leurs étapes et les moteurs des outils relèvent du code.
+
+Les règles de rédaction sont dans `docs/PLAN.md`, le parcours et la navigation dans
+`docs/PARCOURS.md`, les scénarios des animations dans `docs/SCENES.md`.
 
 Dans les textes :
 

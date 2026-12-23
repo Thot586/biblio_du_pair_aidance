@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Arrow, Card, during, Label, Marker, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -82,33 +83,7 @@ function CycleVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'cycle-ia',
-  title: 'Où une IA peut-elle aider dans un mémoire ?',
-  legend: 'Autour, ce qu’une IA peut faire. Au centre, vous, qui décidez de ce que vous gardez.',
-  steps: [
-    {
-      caption: 'Vous pouvez vous faire aider pour trouver des idées.',
-    },
-    {
-      caption: 'L’IA peut vous aider à repérer des articles. Vérifiez qu’ils existent.',
-    },
-    {
-      caption: 'Elle peut résumer un texte. Lisez vous-même ceux qui comptent vraiment.',
-    },
-    {
-      caption: 'Elle peut proposer un plan. C’est vous qui décidez de votre fil conducteur.',
-    },
-    {
-      caption: 'Elle peut vous aider à reformuler. Le texte final doit rester le vôtre.',
-    },
-    {
-      caption: 'Elle peut corriger votre français. Vous acceptez ou refusez chaque correction.',
-    },
-    {
-      caption:
-        'À chaque étape, c’est vous qui vérifiez ce qu’elle propose, et qui décidez de ce que vous gardez.',
-    },
-  ],
-  conclusion: 'Une IA peut aider à chaque étape, mais c’est vous qui vérifiez et qui décidez.',
+  ...editorial.scenes['cycle-ia'],
   Visual: CycleVisual,
 };
 

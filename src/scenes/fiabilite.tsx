@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Arrow, Card, Label, Marker, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -90,26 +91,7 @@ function ReliabilityVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'fiabilite',
-  title: 'Comment savoir si un document est fiable ?',
-  legend: 'À gauche, ce que l’on regarde dans le document. À droite, la question à se poser.',
-  steps: [
-    {
-      caption: 'Vous avez trouvé un document. Avant de l’utiliser, posez-lui quatre questions.',
-    },
-    {
-      caption: 'Qui l’a écrit ? L’auteur est-il nommé, et quelle est son expérience ?',
-    },
-    {
-      caption: 'Quand a-t-il été écrit ? Le document est-il encore à jour ?',
-    },
-    {
-      caption: 'Où a-t-il été publié ? Dans une revue, sur un site officiel, sur un blog ?',
-    },
-    {
-      caption: 'Pourquoi a-t-il été écrit ? Pour informer, convaincre ou vendre ?',
-    },
-  ],
-  conclusion: 'Qui, quand, où, pourquoi : quatre questions avant d’utiliser un document.',
+  ...editorial.scenes['fiabilite'],
   Visual: ReliabilityVisual,
 };
 

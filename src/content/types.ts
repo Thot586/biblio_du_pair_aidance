@@ -1,6 +1,6 @@
 /**
  * Modèle du contenu pédagogique. Le contenu est de la donnée pure : pour corriger un
- * texte, on édite les fichiers de `src/content/sections`, sans toucher aux composants.
+ * texte, on édite les champs de `src/content/editorial.json`, sans toucher aux composants.
  *
  * Mini-syntaxe des textes (`InlineText`) :
  *   **gras**   *italique*   [[doi]] ou [[doi|le DOI]] pour un terme du glossaire
@@ -8,9 +8,6 @@
  * Un terme ou un lien peut se trouver à l'intérieur d'un gras ou d'une italique.
  */
 export type InlineText = string;
-
-export type SectionId =
-  'commencer' | 'question' | 'mots' | 'ou-chercher' | 'trier' | 'citer' | 'ia';
 
 export type SceneId =
   | 'six-etapes'
@@ -173,7 +170,7 @@ export interface QuizQuestion {
 }
 
 export interface Section {
-  id: SectionId;
+  id: string;
   slug: string;
   question: string;
   /** Un ou deux mots : le fil d'Ariane ne doit jamais passer à la ligne. */

@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Arrow, Card, Label, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -100,34 +101,7 @@ function SixStepsVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'six-etapes',
-  title: 'Quelles sont les étapes d’une recherche ?',
-  legend: 'Une case par étape, dans l’ordre. Flèche rouge : le retour en arrière.',
-  steps: [
-    {
-      caption: 'D’abord, votre question : que voulez-vous comprendre ?',
-    },
-    {
-      caption: 'Ensuite, vous choisissez les mots qui décrivent votre question.',
-    },
-    {
-      caption:
-        'Puis vous décidez où chercher : une bibliothèque, une [[base-de-donnees|base de données]], un [[moteur-de-recherche|moteur de recherche]].',
-    },
-    {
-      caption: 'Vous repérez les documents utiles, et vous obtenez le texte complet.',
-    },
-    {
-      caption: 'Vous les triez : sont-ils fiables ? Répondent-ils à votre question ?',
-    },
-    {
-      caption: 'Enfin, vous citez dans votre mémoire ce que vous avez utilisé.',
-    },
-    {
-      caption:
-        'Souvent, on revient à une étape précédente, pour reformuler la question ou changer de mots.',
-    },
-  ],
-  conclusion: 'Une recherche suit six étapes, et l’on revient souvent en arrière pour ajuster.',
+  ...editorial.scenes['six-etapes'],
   Visual: SixStepsVisual,
 };
 

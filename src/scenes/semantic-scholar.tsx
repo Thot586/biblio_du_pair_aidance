@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Arrow,
@@ -103,22 +104,7 @@ function SemanticVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'semantic-scholar',
-  title: 'Comment explorer un sujet avec Semantic Scholar ?',
-  legend: 'Écran de Semantic Scholar. Encadrés rouges : ce que Sam regarde.',
-  note: 'Sam : cas fictif. Écran redessiné et simplifié, chiffres illustratifs.',
-  steps: [
-    { caption: 'Sam tape sa recherche en anglais, avec des guillemets.' },
-    { caption: 'Chaque résultat indique combien de fois il a été cité.' },
-    {
-      caption:
-        'Dans certains domaines, un résumé en une ligne, noté TLDR, aide à voir de quoi parle l’article.',
-    },
-    {
-      caption:
-        'Le bouton Cite donne la référence en [[apa|APA]]. Reste à ouvrir l’article pour le vérifier.',
-    },
-  ],
-  conclusion: 'Le nombre de citations et le résumé court aident à choisir. L’article reste à lire.',
+  ...editorial.scenes['semantic-scholar'],
   Visual: SemanticVisual,
 };
 

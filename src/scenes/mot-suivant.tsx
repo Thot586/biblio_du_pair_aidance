@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Card, Label, lerp, Marker, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -130,25 +131,7 @@ function NextWordVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'mot-suivant',
-  title: 'Comment une IA écrit-elle ?',
-  legend:
-    'En haut, la phrase qui s’écrit. Barres : les mots possibles ensuite ; plus la barre est longue, plus le mot est probable.',
-  steps: [
-    {
-      caption: 'Une IA reçoit le début d’une phrase.',
-    },
-    {
-      caption:
-        'Elle calcule quels mots pourraient venir ensuite, d’après tous les textes qu’elle a vus.',
-    },
-    {
-      caption: 'Elle choisit un mot probable, l’ajoute, et recommence.',
-    },
-    {
-      caption: 'Mot après mot, le texte s’écrit. À aucun moment, elle ne vérifie si c’est vrai.',
-    },
-  ],
-  conclusion: 'Une IA choisit des mots probables. Elle ne vérifie jamais si c’est vrai.',
+  ...editorial.scenes['mot-suivant'],
   Visual: NextWordVisual,
 };
 

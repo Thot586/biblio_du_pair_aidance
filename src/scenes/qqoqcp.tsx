@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Card, during, Label, Lines, lerp, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -95,36 +96,7 @@ function QuestionsVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'qqoqcp',
-  title: 'Quelles questions poser à son sujet ?',
-  legend: 'Autour, les six questions. Au centre, la réponse de Sam à chacune.',
-  note: 'Sam : cas fictif.',
-  steps: [
-    {
-      caption:
-        'Sam part de son sujet, et lui pose une première question : quoi ? Ici, la place de la pair-aidance.',
-    },
-    {
-      caption: 'Qui est concerné ? Une personne pair-aidante, et l’équipe soignante.',
-    },
-    {
-      caption: 'Où cela se passe-t-il ? Dans un service d’addictologie.',
-    },
-    {
-      caption: 'Quand ? Dans les premiers mois, après l’arrivée dans l’équipe.',
-    },
-    {
-      caption: 'Comment l’aborder ? À partir de ce que vivent les personnes.',
-    },
-    {
-      caption:
-        'Pourquoi est-ce important ? Pour aider les équipes à mieux accueillir les pair-aidants.',
-    },
-    {
-      caption: 'Avec ces six réponses, le sujet de Sam est déjà beaucoup plus précis.',
-    },
-  ],
-  conclusion:
-    'Quoi, qui, où, quand, comment, pourquoi : six réponses suffisent pour préciser un sujet.',
+  ...editorial.scenes['qqoqcp'],
   Visual: QuestionsVisual,
 };
 

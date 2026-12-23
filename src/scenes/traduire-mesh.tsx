@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Arrow,
@@ -77,22 +78,7 @@ function TranslateVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'traduire-mesh',
-  title: 'Comment trouver le terme anglais exact ?',
-  legend: 'Écran de HeTOP. Encadré rouge : le terme anglais que Sam reprend.',
-  note: 'Sam : cas fictif. Écran redessiné et simplifié.',
-  steps: [
-    {
-      caption:
-        'Sam ouvre HeTOP, un dictionnaire médical en plusieurs langues, et tape : stigmatisation.',
-    },
-    { caption: 'Le site propose le terme officiel.' },
-    {
-      caption: 'Juste en dessous, Sam trouve sa version anglaise : Social Stigma.',
-    },
-    { caption: 'Sam peut maintenant utiliser ce terme dans PubMed.' },
-  ],
-  conclusion:
-    'HeTOP donne le terme officiel en français et sa traduction anglaise, à utiliser dans PubMed.',
+  ...editorial.scenes['traduire-mesh'],
   Visual: TranslateVisual,
 };
 

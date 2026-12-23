@@ -1,0 +1,4085 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "title": "Recherche documentaire et IA, pas à pas",
+    "subtitle": "Support pédagogique du DU de pair-aidance",
+    "fullTitle": "Support pédagogique pour la recherche bibliographique et l’utilisation de l’IA dans le cadre du DU de pair aidance",
+    "shortTitle": "Recherche documentaire et IA, DU de pair-aidance",
+    "authors": ["Dr FENOHASINA T.J. Félicien", "Mme LONG Aude"],
+    "lastChecked": "31 octobre 2026"
+  },
+  "sections": [
+    {
+      "id": "commencer",
+      "slug": "commencer",
+      "question": "Par où commencer ?",
+      "shortTitle": "Commencer",
+      "promise": "Une recherche documentaire sert à appuyer votre mémoire sur ce que d’autres ont écrit. Elle suit six étapes, avec trois mots à connaître : source, référence et bibliographie.",
+      "lessons": [
+        {
+          "slug": "pourquoi-chercher",
+          "question": "Pourquoi chercher ce que d’autres ont écrit ?",
+          "minutes": 4,
+          "summary": "Votre mémoire s’appuie sur votre expérience, et sur ce que d’autres ont déjà écrit sur le sujet. Les lectures vous aident à prendre du recul sur ce que vous avez vécu et à appuyer ce que vous avancez.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Vous vous demandez peut-être à quoi servent tous ces articles, alors que vous connaissez le sujet de l’intérieur. Le DU vous demande justement de mobiliser votre [[savoir-experientiel|savoir expérientiel]]."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Seulement, un mémoire s’adresse à des personnes qui n’ont pas vécu ce que vous avez vécu. Pour les convaincre, vous montrez que votre réflexion rejoint, complète ou discute ce que d’autres ont observé."
+            },
+            {
+              "kind": "callout",
+              "tone": "example",
+              "title": "L’exemple de Sam",
+              "text": "Sam a remarqué que son arrivée dans l’équipe a été difficile. En lisant, Sam découvre que d’autres personnes pair-aidantes décrivent la même chose. Son impression devient alors un argument : « Mon expérience rejoint ce que décrivent d’autres travaux »."
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "Ce que le DU demande",
+              "text": [
+                "Votre mémoire comporte **entre 5 et 25 [[reference|références]]**, avec une tolérance jusqu’à 30. Elles sont présentées selon la norme [[apa|APA]].",
+                "Le jury regarde aussi leur variété : articles scientifiques, ouvrages de référence, témoignages."
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Dois-je tout lire sur mon sujet ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Non, et c’est même impossible. On vous demande de lire quelques textes bien choisis, puis de montrer ce qu’ils vous apprennent."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Votre expérience reste au cœur du mémoire : les lectures viennent la nourrir et l’appuyer.",
+            "Le DU attend entre 5 et 25 références, jusqu’à 30 au maximum, de types variés.",
+            "Lisez quelques textes bien choisis, et montrez ce qu’ils vous apprennent."
+          ]
+        },
+        {
+          "slug": "vocabulaire",
+          "question": "Que veulent dire source, référence et bibliographie ?",
+          "minutes": 4,
+          "summary": "Une **source** est le document que vous avez lu. Sa **référence** est sa carte d’identité. La **bibliographie** est la liste de toutes ces [[reference|références]], à la fin de votre mémoire.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Ces trois mots reviennent sans arrêt, et ils se ressemblent."
+            },
+            {
+              "kind": "scene",
+              "scene": "reference-piste"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Voici une vraie référence. Elle renvoie à un article sur la pair-aidance publié en 2020. Avec ces informations, n’importe qui peut retrouver le texte que vous avez lu."
+            },
+            {
+              "kind": "reference",
+              "label": "Une référence",
+              "reference": "Castro, D. (2020). Une brève synthèse de la littérature sur la notion de pair-aidance. *Le Journal des psychologues*, (374), 18-23. https://doi.org/10.3917/jdp.374.0018"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans votre texte, vous n’allez pas recopier tout cela à chaque fois. Vous écrirez simplement (Castro, 2020) : c’est la [[citation|citation dans le texte]]. Votre lecteur retrouvera ensuite la référence complète dans la [[bibliographie]]."
+            },
+            {
+              "kind": "more",
+              "title": "Et le mot « sources » dans les consignes ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Dans les consignes du DU, « les [[source|sources]] » désigne tous les documents que vous utilisez. Un article, un livre, un rapport, une loi ou une vidéo peuvent être des sources. Une réponse d’IA n’en est pas une : nous verrons pourquoi dans la section sur l’IA."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "La source est le document, la référence est sa carte d’identité.",
+            "Dans le texte, on écrit (Nom, année). La référence complète va dans la bibliographie.",
+            "Une référence permet à votre lecteur de retrouver le document."
+          ]
+        },
+        {
+          "slug": "etapes",
+          "question": "Quelles sont les grandes étapes d’une recherche ?",
+          "minutes": 3,
+          "summary": "Une recherche documentaire se fait en six étapes : préciser sa question, choisir ses mots, choisir ses outils, trouver les documents, les évaluer, puis les citer. On fait souvent des allers-retours entre ces étapes.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Chaque étape correspond à une section de ce site : vous pouvez les suivre dans l’ordre, ou revenir à l’une d’elles quand vous en avez besoin."
+            },
+            {
+              "kind": "scene",
+              "scene": "six-etapes"
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Les retours en arrière",
+              "text": "Une lecture peut vous faire changer de mots, ou même reformuler votre question. Vous reprenez alors l’étape concernée, puis vous continuez."
+            }
+          ],
+          "takeaways": [
+            "Six étapes : question, mots, outils, documents, évaluation, citation.",
+            "On revient souvent à une étape précédente."
+          ]
+        },
+        {
+          "slug": "organiser",
+          "question": "Comment m’organiser pour ne pas me perdre ?",
+          "minutes": 4,
+          "summary": "Tenez un journal de bord dès votre première recherche. Vous y notez ce que vous avez cherché, où, et ce que vous avez trouvé, pour ne pas refaire deux fois la même recherche.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Trois semaines après une recherche, il devient difficile de retrouver un article lu en passant. Un simple tableau suffit à garder la trace de vos recherches."
+            },
+            {
+              "kind": "table",
+              "caption": "Un exemple de journal de bord, celui de Sam",
+              "headers": ["Date", "Où j’ai cherché", "Mots utilisés", "Ce que j’ai trouvé"],
+              "rows": [
+                [
+                  "12 nov.",
+                  "Cairn",
+                  "pair-aidance ET addictologie",
+                  "4 résultats, 1 article intéressant"
+                ],
+                ["12 nov.", "SantéPsy", "pair-aidance", "Beaucoup de résultats, à préciser"],
+                [
+                  "14 nov.",
+                  "PubMed",
+                  "\"peer support\" AND \"substance use\"",
+                  "Très nombreux, en anglais"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vous pouvez le tenir dans un cahier, dans un tableur ou dans un document Word. Notez vos recherches au fur et à mesure, et gardez la [[reference|référence]] de chaque document dès que vous le lisez."
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "N’attendez pas de bloquer pour demander de l’aide",
+              "text": "Conseiller les personnes en formation fait partie du travail des documentalistes. Vous trouverez leurs coordonnées sur la page [Qui peut m’aider ?](/aide)."
+            },
+            {
+              "kind": "more",
+              "title": "Combien de temps prévoir ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Cela dépend de votre sujet et de votre rythme. Commencez tôt, par petites séances régulières, sans attendre les dernières semaines avant de rendre votre mémoire."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Tenez un journal de bord dès votre première recherche.",
+            "Notez la référence d’un document dès que vous le lisez.",
+            "Demander de l’aide aux documentalistes fait partie du travail."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "pourquoi",
+          "prompt": "Pourquoi le DU vous demande-t-il de lire ce que d’autres ont écrit ?",
+          "choices": [
+            {
+              "text": "Pour remplacer votre expérience par des connaissances universitaires.",
+              "correct": false,
+              "feedback": "Votre expérience garde toute sa place. Les lectures viennent l’éclairer et l’appuyer."
+            },
+            {
+              "text": "Pour prendre du recul et appuyer ce que vous avancez.",
+              "correct": true,
+              "feedback": "C’est bien cela. Vos lectures et votre expérience se répondent."
+            }
+          ]
+        },
+        {
+          "id": "combien",
+          "prompt": "Combien de références le DU attend-il dans votre mémoire ?",
+          "choices": [
+            {
+              "text": "Entre 5 et 25, avec une tolérance jusqu’à 30.",
+              "correct": true,
+              "feedback": "Oui, et le jury regarde aussi leur variété."
+            },
+            {
+              "text": "Au moins 50.",
+              "correct": false,
+              "feedback": "C’est trop : le DU attend entre 5 et 25 références, et 30 au plus."
+            }
+          ]
+        },
+        {
+          "id": "vocabulaire",
+          "prompt": "Dans votre texte, que signifie (Castro, 2020) ?",
+          "choices": [
+            {
+              "text": "C’est une citation qui renvoie à la référence complète, dans la bibliographie.",
+              "correct": true,
+              "feedback": "Exactement. Votre lecteur sait où retrouver le document."
+            },
+            {
+              "text": "C’est une note de bas de page.",
+              "correct": false,
+              "feedback": "La norme APA n’utilise pas de notes de bas de page pour citer ses sources."
+            }
+          ]
+        },
+        {
+          "id": "journal",
+          "prompt": "À quoi sert un journal de bord ?",
+          "multiple": true,
+          "choices": [
+            {
+              "text": "À retrouver ce que vous avez déjà cherché.",
+              "correct": true,
+              "feedback": "Oui, et à ne pas refaire deux fois la même recherche."
+            },
+            {
+              "text": "À noter les mots que vous avez utilisés.",
+              "correct": true,
+              "feedback": "Oui, vous pourrez les réutiliser ou les ajuster."
+            },
+            {
+              "text": "À remplacer votre bibliographie.",
+              "correct": false,
+              "feedback": "Il reste un outil personnel : la bibliographie, elle, figure dans le mémoire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "slug": "question",
+      "question": "Comment trouver ma question de recherche ?",
+      "shortTitle": "Ma question",
+      "promise": "Votre mémoire répond à une question précise. Elle se construit à partir d’un thème qui vous tient à cœur, en précisant qui est concerné, où, et ce que vous voulez comprendre.",
+      "lessons": [
+        {
+          "slug": "sujet-ou-question",
+          "question": "Quelle différence entre un sujet et une question ?",
+          "minutes": 4,
+          "summary": "Un **sujet** est un thème large, comme « la pair-aidance ». Une **question de recherche** dit précisément ce que vous voulez comprendre sur ce thème. C’est elle qui guidera vos lectures, puis votre écriture.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Beaucoup de personnes commencent avec un sujet et se lancent directement dans les lectures. Elles se sentent alors vite submergées, parce que tout semble intéressant. Votre mémoire fait 25 à 30 pages : vous ne pourrez pas tout dire sur la pair-aidance, et personne ne vous le demande. Vous choisirez donc un angle."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sam, une personne imaginaire de la promotion, travaille en addictologie. Voici son sujet, puis sa question. On retrouve Sam dans les autres sections du site."
+            },
+            {
+              "kind": "scene",
+              "scene": "entonnoir"
+            },
+            {
+              "kind": "compare",
+              "before": {
+                "label": "Le sujet de Sam",
+                "text": "La pair-aidance en addictologie."
+              },
+              "after": {
+                "label": "Sa question de recherche",
+                "text": "Comment une personne pair-aidante trouve-t-elle sa place dans une équipe d’addictologie ?"
+              },
+              "why": "Avec la question, Sam sait de qui on parle, où cela se passe et ce qu’il faut comprendre. Sam sait donc aussi ce qu’il faut lire, et ce qu’on peut laisser de côté."
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "Ce que le DU attend de vous",
+              "text": "Votre mémoire doit avoir un lien clair avec la pair-aidance. Il doit aussi montrer comment vous reliez votre expérience à votre travail, sans pour autant devenir une biographie."
+            },
+            {
+              "kind": "more",
+              "title": "On m’a parlé de « problématique » : est-ce la même chose ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Presque. Les consignes du DU parlent de [[problematique|problématique]] : c’est la question qui oriente tout le mémoire, et votre réponse devient l’idée que vous allez défendre avec des arguments et des exemples."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Pour l’instant, pensez simplement « ma question ». Vous lui donnerez sa forme définitive après vos lectures."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Le sujet, c’est le thème. La question, c’est ce que vous voulez comprendre sur ce thème.",
+            "Une bonne question vous évite de tout lire : elle vous dit quoi garder et quoi laisser.",
+            "Votre question changera sans doute pendant vos lectures."
+          ]
+        },
+        {
+          "slug": "preciser",
+          "question": "Comment préciser mon sujet ?",
+          "minutes": 5,
+          "summary": "Posez six questions à votre sujet : Quoi ? Qui ? Où ? Quand ? Comment ? Pourquoi ? Les réponses font apparaître un angle plus précis.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "À ce stade, un sujet est souvent encore flou. Voici les réponses de Sam aux six questions."
+            },
+            {
+              "kind": "scene",
+              "scene": "qqoqcp"
+            },
+            {
+              "kind": "table",
+              "caption": "Les réponses de Sam",
+              "headers": ["Question", "Ce qu’elle vous demande", "La réponse de Sam"],
+              "rows": [
+                ["Quoi ?", "Quel est votre thème ?", "La place de la pair-aidance en addictologie"],
+                [
+                  "Qui ?",
+                  "Quelles personnes sont concernées ?",
+                  "Une personne pair-aidante et l’équipe soignante"
+                ],
+                ["Où ?", "Dans quel lieu ?", "Un service d’addictologie, en France"],
+                ["Quand ?", "À quel moment ?", "Les premiers mois après l’arrivée dans l’équipe"],
+                ["Comment ?", "Sous quel angle ?", "À partir de ce que vivent les personnes"],
+                [
+                  "Pourquoi ?",
+                  "Pourquoi est-ce important ?",
+                  "Pour aider les équipes à mieux accueillir les pair-aidants"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Et si je n’ai pas toutes les réponses ?",
+              "text": "Une réponse qui vous manque est souvent une piste de lecture : notez la question, et passez à la suivante."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L’atelier ci-dessous vous pose ces six questions, puis vous aide à en tirer une première question de recherche. Vous pouvez y revenir autant de fois que vous voulez."
+            },
+            {
+              "kind": "tool",
+              "tool": "atelier-question"
+            },
+            {
+              "kind": "more",
+              "title": "D’où vient cette méthode ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "On l’appelle souvent **QQOQCP**, d’après les premières lettres des six questions. Les documentalistes du Centre ressource de réhabilitation l’utilisent dans leur atelier de recherche documentaire avec les promotions du DU."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Six questions simples suffisent à préciser un sujet : Quoi, Qui, Où, Quand, Comment, Pourquoi.",
+            "Une réponse qui vous manque devient une piste de lecture.",
+            "L’atelier du site vous aide à passer de vos réponses à une première question."
+          ]
+        },
+        {
+          "slug": "bonne-question",
+          "question": "À quoi ressemble une bonne question ?",
+          "minutes": 6,
+          "summary": "Une bonne question est ouverte, précise et neutre, et vous pouvez y répondre dans le temps dont vous disposez. Elle commence souvent par « Comment » ou « En quoi ».",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Une fois la première version écrite, vérifiez vous-même ces cinq points."
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "**Elle est ouverte** : on ne peut pas y répondre simplement par oui ou par non.",
+                "**Elle est précise** : on comprend de qui et de quoi vous parlez.",
+                "**Elle est neutre** : elle ne contient pas déjà votre réponse.",
+                "**Elle est faisable** : vous trouverez assez de documents dans le temps que vous avez.",
+                "**Elle parle de pair-aidance** : le lien avec votre expérience ou vos observations est clair."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Voici trois questions qui posent problème, chacune suivie d’une version retravaillée."
+            },
+            {
+              "kind": "compare",
+              "before": {
+                "label": "Trop large",
+                "text": "Quel est le rôle des pair-aidants ?"
+              },
+              "after": {
+                "label": "Plus précise",
+                "text": "Quel rôle une personne pair-aidante joue-t-elle à la sortie d’une hospitalisation en psychiatrie ?"
+              },
+              "why": "La première version pourrait occuper un livre entier. La seconde choisit un moment précis du parcours."
+            },
+            {
+              "kind": "compare",
+              "before": {
+                "label": "Fermée",
+                "text": "La pair-aidance est-elle utile en addictologie ?"
+              },
+              "after": {
+                "label": "Ouverte",
+                "text": "En quoi une personne pair-aidante change-t-elle le parcours de soins en addictologie ?"
+              },
+              "why": "À la première, on pourrait répondre « oui » et s’arrêter là. La seconde invite à explorer et à argumenter."
+            },
+            {
+              "kind": "compare",
+              "before": {
+                "label": "La réponse est déjà dedans",
+                "text": "Pourquoi les soignants rejettent-ils les pair-aidants ?"
+              },
+              "after": {
+                "label": "Neutre",
+                "text": "Comment les soignants perçoivent-ils l’arrivée d’une personne pair-aidante dans leur équipe ?"
+              },
+              "why": "La première affirme que les soignants rejettent les pair-aidants. C’est peut-être ce que vous avez vécu, mais c’est ce que votre travail doit vérifier."
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Faire relire sa question",
+              "text": "Faites lire votre question à une personne de votre promotion, ou à un proche. Si elle la comprend sans explication, votre question est assez claire."
+            },
+            {
+              "kind": "tool",
+              "tool": "atelier-question"
+            }
+          ],
+          "takeaways": [
+            "Évitez les questions auxquelles on peut répondre par oui ou par non.",
+            "Dites de qui et de quoi vous parlez, le plus concrètement possible.",
+            "Gardez votre avis pour la fin du mémoire : la question doit rester neutre."
+          ]
+        },
+        {
+          "slug": "carte-mentale",
+          "question": "Comment explorer mon sujet avec une carte mentale ?",
+          "minutes": 5,
+          "summary": "Une [[carte-mentale|carte mentale]] est un dessin de vos idées : votre sujet au centre, et tout ce qui s’y rattache sur des branches. Les mots notés sur les branches deviennent ensuite vos [[mot-cle|mots-clés]].",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Certaines personnes réfléchissent mieux avec un dessin qu’avec une liste. Si c’est votre cas, ou si la page blanche vous bloque, essayez la carte mentale. Les promotions du DU la pratiquent en atelier."
+            },
+            {
+              "kind": "scene",
+              "scene": "carte-mentale"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Comptez dix minutes environ."
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "Écrivez votre sujet au milieu d’une feuille.",
+                "Tracez quatre branches : ce qui vous intéresse, les personnes concernées, les outils, le contexte de travail.",
+                "Ajoutez des mots sur chaque branche, comme ils viennent, sans les trier.",
+                "Relisez, puis entourez ce qui vous attire le plus."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "example",
+              "title": "Ce que la carte a apporté à Sam",
+              "text": "En dessinant sa carte, Sam a noté « accueil », « secret partagé » et « place dans les réunions ». Sam n’y avait pas pensé au départ. Ces trois mots sont devenus des pistes de lecture."
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Faut-il un logiciel ?",
+              "text": "Non, une feuille et un crayon suffisent largement. Prenez simplement votre carte en photo pour la garder avec vos notes."
+            }
+          ],
+          "takeaways": [
+            "Écrivez d’abord sans trier : le tri viendra ensuite.",
+            "Les mots de vos branches vous serviront directement pour vos recherches."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "sujet",
+          "prompt": "Parmi ces trois propositions, laquelle est une question de recherche ?",
+          "choices": [
+            {
+              "text": "La stigmatisation en santé mentale.",
+              "correct": false,
+              "feedback": "C’est un sujet : on ne sait pas encore ce que vous voulez comprendre."
+            },
+            {
+              "text": "Comment des personnes pair-aidantes vivent-elles leur première année en équipe mobile ?",
+              "correct": true,
+              "feedback": "On sait de qui on parle, où cela se passe et ce qu’on cherche à comprendre."
+            },
+            {
+              "text": "Les pair-aidants sont-ils utiles ?",
+              "correct": false,
+              "feedback": "Celle-ci est trop large, et on pourrait y répondre par oui ou par non. Comment la préciseriez-vous ?"
+            }
+          ]
+        },
+        {
+          "id": "fermee",
+          "prompt": "Pourquoi vaut-il mieux éviter une question à laquelle on répond par oui ou par non ?",
+          "choices": [
+            {
+              "text": "Parce qu’elle laisse peu de place pour développer votre réflexion.",
+              "correct": true,
+              "feedback": "C’est bien cela. Une question ouverte vous laisse de la place pour explorer et argumenter."
+            },
+            {
+              "text": "Parce que ce type de question est interdit dans le DU.",
+              "correct": false,
+              "feedback": "Rien ne l’interdit, c’est un conseil de méthode. Une question ouverte vous aidera simplement à aller plus loin."
+            }
+          ]
+        },
+        {
+          "id": "neutre",
+          "prompt": "Laquelle de ces deux questions contient déjà sa réponse ?",
+          "choices": [
+            {
+              "text": "Comment les familles perçoivent-elles la pair-aidance ?",
+              "correct": false,
+              "feedback": "Celle-ci est neutre : elle ne dit pas à l’avance ce que pensent les familles."
+            },
+            {
+              "text": "Pourquoi les hôpitaux refusent-ils de recruter des pair-aidants ?",
+              "correct": true,
+              "feedback": "Elle part du principe que les hôpitaux refusent. C’est peut-être vrai, mais c’est ce que votre travail doit vérifier."
+            }
+          ]
+        },
+        {
+          "id": "qqoqcp",
+          "prompt": "Vous ne savez pas quoi répondre à la question « Où ? ». Que faites-vous ?",
+          "choices": [
+            {
+              "text": "Vous changez de sujet.",
+              "correct": false,
+              "feedback": "Non : au début, il manque souvent des réponses. Gardez votre sujet, et notez la question comme piste de lecture."
+            },
+            {
+              "text": "Vous le notez : c’est une piste de lecture.",
+              "correct": true,
+              "feedback": "Exactement. Vos lectures vous aideront à y répondre."
+            }
+          ]
+        },
+        {
+          "id": "carte",
+          "prompt": "À quoi peut vous servir une carte mentale ?",
+          "multiple": true,
+          "choices": [
+            {
+              "text": "À voir d’un coup d’œil tout ce qui touche à votre sujet.",
+              "correct": true,
+              "feedback": "Oui, tout tient sur une seule page."
+            },
+            {
+              "text": "À trouver des mots-clés pour vos recherches.",
+              "correct": true,
+              "feedback": "Oui, les mots de vos branches deviendront vos mots de recherche."
+            },
+            {
+              "text": "À rédiger directement votre mémoire.",
+              "correct": false,
+              "feedback": "Elle prépare votre réflexion, mais la rédaction viendra plus tard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mots",
+      "slug": "mots",
+      "question": "Quels mots utiliser pour chercher ?",
+      "shortTitle": "Mes mots",
+      "promise": "Une fois votre question posée, il reste à la traduire en mots qu’un outil de recherche comprend : trouver vos mots, les passer en anglais si besoin, puis les combiner.",
+      "lessons": [
+        {
+          "slug": "trouver-mes-mots",
+          "question": "Comment trouver mes mots-clés ?",
+          "minutes": 5,
+          "summary": "Repartez de votre question et soulignez les deux ou trois idées importantes. Pour chacune, notez les synonymes et les mots proches. Chaque synonyme peut faire apparaître d’autres documents.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Un outil de recherche ne comprend pas vraiment votre question : il cherche des mots dans des documents. Si vous tapez votre question entière, il risque de vous répondre n’importe quoi. Il faut donc en extraire les [[mot-cle|mots-clés]]."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans la question de Sam, « Comment une personne pair-aidante trouve-t-elle sa place dans une équipe d’addictologie ? », trois idées ressortent : la pair-aidance, l’addictologie et la place dans l’équipe."
+            },
+            {
+              "kind": "table",
+              "caption": "Les idées de Sam, et les mots qui vont avec",
+              "headers": ["L’idée", "Les mots possibles"],
+              "rows": [
+                [
+                  "La pair-aidance",
+                  "pair-aidant, pair-aidance, médiateur de santé pair, travailleur pair"
+                ],
+                ["L’addictologie", "addictologie, addiction, conduites addictives"],
+                [
+                  "La place dans l’équipe",
+                  "intégration, équipe de soins, rôle, identité professionnelle"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Où trouver des synonymes ?",
+              "text": "Regardez d’abord votre [[carte-mentale|carte mentale]]. Ensuite, le [CNRTL](https://www.cnrtl.fr/) propose des définitions et des synonymes. Et lors de vos premières lectures, notez les mots qu’emploient les auteurs : ce sont souvent les bons."
+            },
+            {
+              "kind": "more",
+              "title": "Pourquoi ne pas taper ma question telle quelle ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Les mots « comment », « une », « dans » n’apportent rien à la recherche, et ils peuvent même la brouiller. Un outil d’IA peut comprendre une phrase entière, mais PubMed ou une [[base-de-donnees|base de données]] cherchent surtout des mots précis."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Partez de votre question, et gardez deux ou trois idées principales.",
+            "Pour chaque idée, notez plusieurs mots : synonymes, sigles, mots proches.",
+            "Vos premières lectures vous donneront de nouveaux mots."
+          ]
+        },
+        {
+          "slug": "anglais",
+          "question": "Dois-je chercher en anglais ?",
+          "minutes": 6,
+          "summary": "Vous pouvez faire un très bon mémoire avec des [[source|sources]] en français. L’anglais ouvre cependant l’accès à beaucoup plus de recherches, notamment sur PubMed. Quelques mots suffisent, et des outils vous aident à les trouver.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Personne ne vous demande de lire des articles entiers en anglais sans aide. Quelques mots suffisent pour chercher, puis le résumé ou une traduction vous aident à lire."
+            },
+            {
+              "kind": "table",
+              "caption": "Quelques mots utiles, vérifiés dans PubMed",
+              "headers": ["En français", "En anglais", "Mot-clé officiel de PubMed ?"],
+              "rows": [
+                ["pair-aidance", "peer support", "Non, à chercher en texte libre"],
+                ["groupe de pairs", "peer group", "Oui : Peer Group"],
+                ["rétablissement", "mental health recovery", "Oui : Mental Health Recovery"],
+                ["santé mentale", "mental health", "Oui : Mental Health"],
+                ["stigmatisation", "social stigma", "Oui : Social Stigma"],
+                ["pouvoir d’agir", "empowerment", "Oui : Empowerment"],
+                ["addictions", "substance-related disorders", "Oui : Substance-Related Disorders"],
+                ["schizophrénie", "schizophrenia", "Oui : Schizophrenia"],
+                ["autisme", "autism spectrum disorder", "Oui : Autism Spectrum Disorder"],
+                ["équipe soignante", "patient care team", "Oui : Patient Care Team"]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Et pour un mot qui n’est pas dans ce tableau ? PubMed utilise sa propre liste de [[mot-cle|mots-clés]], le [[mesh|MeSH]]. Le site HeTOP permet de la consulter en français."
+            },
+            {
+              "kind": "scene",
+              "scene": "traduire-mesh"
+            },
+            {
+              "kind": "links",
+              "title": "Les deux outils à connaître",
+              "links": [
+                {
+                  "label": "HeTOP",
+                  "url": "https://www.hetop.eu/hetop/",
+                  "description": "pour trouver le terme exact en plusieurs langues"
+                },
+                {
+                  "label": "MeSH bilingue",
+                  "url": "https://mesh.inserm.fr/FrenchMesh/",
+                  "description": "le MeSH en français, proposé par l’Inserm"
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Repérer les mots des chercheurs",
+              "text": "Faites d’abord une recherche en anglais sur Google Scholar. Les titres des résultats vous montreront les mots que les chercheurs utilisent vraiment."
+            }
+          ],
+          "takeaways": [
+            "L’anglais n’est pas obligatoire, mais il donne accès à beaucoup plus d’études.",
+            "Quelques mots suffisent pour chercher.",
+            "HeTOP vous aide à trouver le terme anglais exact."
+          ]
+        },
+        {
+          "slug": "combiner",
+          "question": "Comment combiner mes mots ?",
+          "minutes": 6,
+          "summary": "Trois mots combinent vos recherches : **ET** resserre la recherche, **OU** l’élargit, **SAUF** retire un mot. On les appelle les [[operateurs|opérateurs]]. Avec eux, vous construisez votre [[equation|équation de recherche]].",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Malgré son nom, une équation de recherche ne demande aucun calcul : c’est une façon claire d’écrire ce que vous cherchez."
+            },
+            {
+              "kind": "scene",
+              "scene": "et-ou-sauf"
+            },
+            {
+              "kind": "table",
+              "caption": "Que choisir ?",
+              "headers": ["Je veux…", "J’utilise", "Exemple"],
+              "rows": [
+                ["Des documents qui parlent des deux idées", "ET", "pair-aidance ET addictologie"],
+                [
+                  "Des documents avec l’un ou l’autre mot",
+                  "OU",
+                  "pair-aidance OU médiateur de santé pair"
+                ],
+                ["Écarter un sujet qui revient trop", "SAUF", "pair-aidance SAUF cancer"]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "La plupart du temps, on combine les deux premiers. Les synonymes vont ensemble avec OU, entre parenthèses, et les idées différentes se relient avec ET. Voici l’équation de Sam :"
+            },
+            {
+              "kind": "callout",
+              "tone": "example",
+              "title": "L’équation de Sam",
+              "text": "(pair-aidance OU « médiateur de santé pair ») ET (addictologie OU addiction)"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Inutile de l’écrire à la main : l’outil ci-dessous la construit à partir de vos mots."
+            },
+            {
+              "kind": "tool",
+              "tool": "constructeur-equation"
+            },
+            {
+              "kind": "more",
+              "title": "ET, AND ou un espace ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Cela dépend de l’outil. Les outils français acceptent en général ET, OU, SAUF. PubMed attend AND, OR, NOT, en majuscules. Sur Google et Google Scholar, un simple espace vaut ET, et le signe moins remplace SAUF."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Semantic Scholar, lui, ne comprend aucun de ces opérateurs. Dans le doute, cherchez le lien « Recherche avancée » de l’outil : il propose souvent des cases à remplir."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "ET resserre, OU élargit, SAUF retire.",
+            "Les synonymes vont avec OU entre parenthèses, les idées se relient avec ET.",
+            "Chaque outil a sa propre façon d’écrire ces opérateurs."
+          ]
+        },
+        {
+          "slug": "guillemets-asterisque",
+          "question": "À quoi servent les guillemets et l’astérisque ?",
+          "minutes": 4,
+          "summary": "Les **guillemets** demandent une expression exacte. L’**astérisque** remplace la fin d’un mot : c’est la [[troncature|troncature]].",
+          "blocks": [
+            {
+              "kind": "scene",
+              "scene": "guillemets-asterisque"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Si vous tapez *médiateur de santé pair* sans guillemets, l’outil peut trouver des documents où ces mots sont éparpillés. Avec des guillemets, il cherche ces mots collés, dans cet ordre."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L’astérisque, lui, évite d’écrire toutes les variantes d’un mot. En tapant psychiatr*, vous trouverez psychiatre, psychiatrie, psychiatrique et même psychiatres."
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Tous les outils n’acceptent pas l’astérisque",
+              "text": "PubMed demande au moins quatre lettres avant l’astérisque. Google Scholar et Semantic Scholar ne s’en servent pas pour trouver les fins de mots. En cas de doute, écrivez les variantes avec OU."
+            }
+          ],
+          "takeaways": [
+            "Les guillemets servent à chercher une expression exacte.",
+            "L’astérisque remplace la fin d’un mot.",
+            "Vérifiez ce que chaque outil accepte."
+          ]
+        },
+        {
+          "slug": "mots-de-chaque-base",
+          "question": "Pourquoi chaque base a-t-elle ses propres mots ?",
+          "minutes": 4,
+          "summary": "Vous pouvez chercher avec vos propres mots, c’est le langage libre. Beaucoup de bases utilisent aussi une liste de [[mot-cle|mots-clés]] choisis par des spécialistes, le [[thesaurus|thésaurus]]. Utiliser ces mots rend la recherche plus précise.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Imaginez une bibliothèque où chaque livre porte des étiquettes posées par des bibliothécaires. Vous pouvez chercher un mot dans les titres, ou directement consulter une étiquette. Les deux méthodes sont utiles."
+            },
+            {
+              "kind": "table",
+              "caption": "Deux façons de chercher",
+              "headers": ["En pratique", "Le langage libre", "Les mots-clés d’un thésaurus"],
+              "rows": [
+                [
+                  "Comment ?",
+                  "Vous tapez vos propres mots",
+                  "Vous choisissez dans la liste de la base"
+                ],
+                [
+                  "Avantage",
+                  "C’est simple, et on trouve beaucoup",
+                  "C’est précis, avec moins de résultats hors sujet"
+                ],
+                [
+                  "Limite",
+                  "Il faut penser à tous les synonymes",
+                  "Il faut connaître les mots de la base"
+                ],
+                ["Quand ?", "Pour commencer et explorer", "Pour affiner une recherche"]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Une recherche ne se copie pas d’une base à l’autre",
+              "text": "Chaque base a son propre langage. Une équation qui marche dans SantéPsy devra être adaptée pour PubMed."
+            }
+          ],
+          "takeaways": [
+            "Commencez avec vos mots, en langage libre.",
+            "Regardez ensuite les mots-clés de la base pour affiner.",
+            "Adaptez votre recherche à chaque outil."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "idees",
+          "prompt": "Vous cherchez des documents sur la pair-aidance en équipe mobile. Quelle recherche est la mieux construite ?",
+          "choices": [
+            {
+              "text": "pair-aidance ET « équipe mobile »",
+              "correct": true,
+              "feedback": "Oui : deux idées reliées par ET, et une expression entre guillemets."
+            },
+            {
+              "text": "Quel est le rôle des pair-aidants dans les équipes mobiles ?",
+              "correct": false,
+              "feedback": "Une phrase entière brouille souvent la recherche. Gardez les mots importants."
+            }
+          ]
+        },
+        {
+          "id": "ou",
+          "prompt": "Vous avez trop peu de résultats. Quel opérateur vous aide à en trouver plus ?",
+          "choices": [
+            {
+              "text": "OU",
+              "correct": true,
+              "feedback": "Oui, OU ajoute des synonymes et élargit la recherche."
+            },
+            {
+              "text": "ET",
+              "correct": false,
+              "feedback": "ET fait l’inverse : il exige que tous les mots soient présents."
+            },
+            {
+              "text": "SAUF",
+              "correct": false,
+              "feedback": "SAUF retire des résultats. Vous en auriez encore moins."
+            }
+          ]
+        },
+        {
+          "id": "guillemets",
+          "prompt": "Pourquoi mettre « médiateur de santé pair » entre guillemets ?",
+          "choices": [
+            {
+              "text": "Pour chercher cette expression exacte.",
+              "correct": true,
+              "feedback": "Oui, les mots doivent être côte à côte, dans cet ordre."
+            },
+            {
+              "text": "Pour montrer que c’est une citation.",
+              "correct": false,
+              "feedback": "Dans un outil de recherche, les guillemets servent à figer une expression."
+            }
+          ]
+        },
+        {
+          "id": "astérisque",
+          "prompt": "Que trouvera la recherche psychiatr* ?",
+          "choices": [
+            {
+              "text": "Les mots qui commencent par psychiatr : psychiatrie, psychiatre, psychiatrique.",
+              "correct": true,
+              "feedback": "Exactement. Attention : tous les outils ne l’acceptent pas."
+            },
+            {
+              "text": "Uniquement le mot psychiatr, avec une étoile.",
+              "correct": false,
+              "feedback": "L’astérisque remplace la fin du mot, il ne se cherche pas lui-même."
+            }
+          ]
+        },
+        {
+          "id": "copier",
+          "prompt": "Votre recherche marche très bien dans SantéPsy. Que faites-vous pour PubMed ?",
+          "choices": [
+            {
+              "text": "Vous l’adaptez : anglais, AND et OR, mots de PubMed.",
+              "correct": true,
+              "feedback": "Oui, chaque outil a son propre langage."
+            },
+            {
+              "text": "Vous la copiez telle quelle.",
+              "correct": false,
+              "feedback": "Elle risque de ne rien donner : PubMed attend de l’anglais et ses propres mots."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ou-chercher",
+      "slug": "ou-chercher",
+      "question": "Où chercher : quel outil choisir ?",
+      "shortTitle": "Où chercher",
+      "promise": "Il existe beaucoup d’outils, mais trois ou quatre suffisent pour un mémoire. Voici lesquels choisir, et comment vous en servir.",
+      "lessons": [
+        {
+          "slug": "quel-outil",
+          "question": "Quel outil pour quel besoin ?",
+          "minutes": 5,
+          "summary": "Commencez par des outils en français, comme la bibliothèque du CRR, Cairn et SantéPsy. Élargissez ensuite avec Google Scholar. Passez à PubMed quand vous cherchez des études internationales en santé.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "L’outil dépend de ce que vous cherchez : une définition, un témoignage, une étude ou un texte de loi ne se trouvent pas au même endroit."
+            },
+            {
+              "kind": "tool",
+              "tool": "choisir-outil"
+            },
+            {
+              "kind": "table",
+              "caption": "Les outils les plus utiles pour votre mémoire",
+              "headers": ["Outil", "Idéal pour", "Langue"],
+              "rows": [
+                [
+                  "Bibliothèque du CRR",
+                  "Pair-aidance, réhabilitation, mémoires des promotions passées",
+                  "Français"
+                ],
+                ["SantéPsy", "La documentation française en santé mentale", "Français"],
+                ["Cairn", "Les revues et livres français de sciences humaines", "Français"],
+                ["Google Scholar", "Un premier tour large", "Français et anglais"],
+                ["PubMed", "Les études internationales en santé", "Anglais"],
+                ["Semantic Scholar", "Comprendre vite un article en anglais", "Anglais"],
+                ["[[sudoc|Sudoc]]", "Trouver où se trouve un livre ou une thèse", "Français"]
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Moteur de recherche ou base de données : quelle différence ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Un [[moteur-de-recherche|moteur de recherche]] comme Google Scholar ratisse très large, sans que personne ne trie à l’avance. Une [[base-de-donnees|base de données]] comme PubMed ou SantéPsy est constituée par des spécialistes, qui décrivent chaque document."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Un moteur trouve donc plus de documents, mais le tri vous revient. Une base en trouve moins, et ils sont souvent plus fiables."
+                }
+              ]
+            },
+            {
+              "kind": "links",
+              "title": "Pour aller plus loin",
+              "links": [
+                {
+                  "label": "Allo la doc ?",
+                  "url": "https://www.ascodocpsy.org/allo-la-doc/",
+                  "description": "des guides courts du réseau Ascodocpsy"
+                },
+                {
+                  "label": "DocToBib",
+                  "url": "https://www.youtube.com/@DocToBib",
+                  "description": "des tutoriels vidéo sur la recherche en santé"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Partez de ce que vous cherchez, puis choisissez l’outil.",
+            "Commencez en français, puis élargissez.",
+            "Trois ou quatre outils suffisent pour un mémoire."
+          ]
+        },
+        {
+          "slug": "en-francais",
+          "question": "Comment chercher en français ?",
+          "minutes": 7,
+          "summary": "Vous avez trois points d’entrée : la bibliothèque du CRR pour la pair-aidance, Cairn pour les revues et les livres, SantéPsy pour la santé mentale. Votre compte Lyon 1, si vous en avez un, ouvre l’accès à beaucoup de textes complets.",
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "La bibliothèque du Centre ressource de réhabilitation"
+            },
+            {
+              "kind": "paragraph",
+              "text": "C’est votre premier contact pour le mémoire. Elle est spécialisée en réhabilitation et en pair-aidance, et elle conserve une sélection de mémoires des promotions passées. Consulter ces mémoires est très utile pour voir ce qu’on attend de vous."
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Le catalogue en ligne est annoncé indisponible",
+              "text": "Fin octobre 2026, le site du CRR indique que son catalogue est temporairement fermé. En attendant, écrivez à [bibliotheque-crr@ch-le-vinatier.fr](mailto:bibliotheque-crr@ch-le-vinatier.fr), en précisant votre sujet : l’équipe vous répondra."
+            },
+            {
+              "kind": "heading",
+              "text": "Cairn, avec votre accès Lyon 1"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cairn rassemble des revues et des livres français en sciences humaines. Sans vous identifier, vous pouvez déjà lire les [[abstract|résumés]] et une partie des articles. Avec un accès Lyon 1, vous accédez à beaucoup plus de [[texte-integral|textes complets]]."
+            },
+            {
+              "kind": "scene",
+              "scene": "cairn-lyon1"
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Un doute sur vos accès ?",
+              "text": "Les droits d’accès dépendent de votre inscription. Si la connexion ne fonctionne pas, écrivez à la BU à [docelec@univ-lyon1.fr](mailto:docelec@univ-lyon1.fr), ou demandez conseil à votre documentaliste."
+            },
+            {
+              "kind": "heading",
+              "text": "SantéPsy"
+            },
+            {
+              "kind": "paragraph",
+              "text": "SantéPsy est la base du réseau Ascodocpsy, spécialisée en psychiatrie et en santé mentale. Elle est libre d’accès. Vous pouvez commencer par un mot simple, puis affiner avec les filtres : type de document, date, [[mot-cle|mots-clés]]."
+            },
+            {
+              "kind": "links",
+              "links": [
+                {
+                  "label": "Portail des bibliothèques de Lyon 1",
+                  "url": "https://portaildoc.univ-lyon1.fr/"
+                },
+                {
+                  "label": "Cairn, connexion par Lyon 1",
+                  "url": "https://docelec.univ-lyon1.fr/login?url=https://shs.cairn.info/"
+                },
+                {
+                  "label": "Cairn, sans connexion",
+                  "url": "https://shs.cairn.info/"
+                },
+                {
+                  "label": "SantéPsy",
+                  "url": "https://santepsy.ascodocpsy.org/"
+                },
+                {
+                  "label": "LiSSa",
+                  "url": "https://www.lissa.fr/dc/#env=lissa",
+                  "description": "la littérature de santé en français"
+                },
+                {
+                  "label": "Bibliothèque du CRR",
+                  "url": "https://centre-ressource-rehabilitation.org/nos-actions/la-bibliotheque/article/la-bibliotheque"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Commencez par la bibliothèque du CRR, spécialisée en pair-aidance.",
+            "Sur Cairn, connectez-vous par Lyon 1 pour lire plus de textes complets.",
+            "SantéPsy est gratuite et centrée sur la santé mentale."
+          ]
+        },
+        {
+          "slug": "google-scholar",
+          "question": "Comment utiliser Google Scholar ?",
+          "minutes": 6,
+          "summary": "Google Scholar est un Google réservé aux travaux académiques, en français comme en anglais. Sous chaque résultat, le lien « Cité par » mène aux travaux plus récents qui le citent.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Google Scholar s’utilise presque comme Google. Trois réglages le rendent plus utile pour un mémoire."
+            },
+            {
+              "kind": "scene",
+              "scene": "scholar"
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "**Reliez-le à Lyon 1.** Dans les paramètres, ouvrez « Liens vers des bibliothèques », puis ajoutez Lyon 1. Des liens d’accès apparaîtront à côté des résultats.",
+                "**Utilisez la recherche avancée.** Le menu vous propose des cases : tous les mots, expression exacte, au moins un des mots, aucun des mots, dans le titre.",
+                "**Suivez « Cité par ».** Sous chaque résultat, ce lien montre les travaux qui ont cité ce document, donc parus après lui."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Ce que Google Scholar ne fait pas",
+              "text": "Google Scholar ne trie pas pour vous : on y trouve le meilleur comme le moins bon. Son bouton « Citer » est pratique, mais il fait parfois des erreurs. Relisez toujours la [[reference|référence]]."
+            },
+            {
+              "kind": "more",
+              "title": "On m’a parlé de l’opérateur AROUND",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Vous verrez peut-être cet [[operateurs|opérateur]] dans d’anciens supports. Il ne figure pas dans l’aide de Google Scholar, et nos essais n’ont montré aucun effet clair. Préférez les guillemets, ou le champ « dans le titre » de la recherche avancée."
+                }
+              ]
+            },
+            {
+              "kind": "links",
+              "links": [
+                {
+                  "label": "Ouvrir Google Scholar",
+                  "url": "https://scholar.google.com/?hl=fr"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Reliez Google Scholar à Lyon 1 dans ses paramètres.",
+            "Le lien « Cité par » mène à des travaux plus récents.",
+            "Vérifiez toujours ce que vous trouvez, et relisez le bouton « Citer »."
+          ]
+        },
+        {
+          "slug": "pubmed",
+          "question": "Comment utiliser PubMed ?",
+          "minutes": 7,
+          "summary": "PubMed est la grande [[base-de-donnees|base de données]] internationale en santé, gratuite et en anglais. Elle est très utile pour trouver des études sur l’efficacité de la pair-aidance. Quelques filtres suffisent pour bien démarrer.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "L’interface est en anglais. Voici ce que fait Sam pour sa première recherche, puis les réglages les plus utiles."
+            },
+            {
+              "kind": "scene",
+              "scene": "pubmed"
+            },
+            {
+              "kind": "table",
+              "caption": "Les réglages les plus utiles",
+              "headers": ["Je veux…", "Je fais…"],
+              "rows": [
+                ["Chercher un mot dans le titre ou le résumé", "J’écris \"peer support\"[tiab]"],
+                ["Chercher avec un [[mot-cle|mot-clé]] officiel", "J’écris \"Peer Group\"[mh]"],
+                ["Lire des textes gratuits", "Je coche le filtre Free full text"],
+                ["Garder les travaux récents", "Je choisis une période dans le filtre de dates"],
+                [
+                  "Obtenir la [[reference|référence]]",
+                  "Je clique sur Cite, puis je choisis [[apa|APA]]"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "PubMed n’a pas de mot-clé « peer support »",
+              "text": "Aucun mot-clé officiel ne correspond exactement à la pair-aidance. Cherchez donc plutôt \"peer support\"[tiab], c’est-à-dire dans les titres et les résumés."
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "PubMed donne des références, pas toujours les textes",
+              "text": "Pour lire un article, il faut souvent passer par le lien de l’[[editeur|éditeur]]. La section sur le tri vous explique comment obtenir le [[texte-integral|texte complet]]."
+            },
+            {
+              "kind": "more",
+              "title": "Que veulent dire [tiab] et [mh] ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "[tiab] signifie « title/[[abstract|abstract]] » : le mot est cherché dans le titre et le résumé. [mh] signifie « MeSH heading » : on cherche un [[mesh|mot-clé officiel]]. [ti] limite la recherche au titre."
+                }
+              ]
+            },
+            {
+              "kind": "links",
+              "links": [
+                {
+                  "label": "Ouvrir PubMed",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/"
+                },
+                {
+                  "label": "La recherche avancée de PubMed",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/advanced/"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "PubMed est gratuite, en anglais, et centrée sur la santé.",
+            "Pour la pair-aidance, cherchez \"peer support\"[tiab].",
+            "Le bouton Cite propose le format APA, à relire."
+          ]
+        },
+        {
+          "slug": "semantic-scholar",
+          "question": "Comment utiliser Semantic Scholar ?",
+          "minutes": 4,
+          "summary": "Semantic Scholar est un [[moteur-de-recherche|moteur de recherche]] d’articles gratuit, qui s’appuie sur l’intelligence artificielle. Il est utile pour repérer vite les articles importants en anglais et, dans certains domaines, pour lire un résumé en une phrase.",
+          "blocks": [
+            {
+              "kind": "scene",
+              "scene": "semantic-scholar"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Il aide à voir rapidement de quoi parle un article, et lesquels sont les plus cités. Dans les domaines biomédical et informatique, il propose un résumé très court, le « TLDR »."
+            },
+            {
+              "kind": "table",
+              "caption": "Quand le choisir, ou pas",
+              "headers": ["Ce qu’il fait bien", "Ses limites"],
+              "rows": [
+                ["Trier par nombre de citations", "Il couvre surtout des travaux en anglais"],
+                [
+                  "Signaler les citations les plus influentes",
+                  "Pas de ET, OU, SAUF, ni d’astérisque"
+                ],
+                [
+                  "Suivre un sujet avec un compte gratuit",
+                  "Le résumé court ne couvre pas tous les domaines"
+                ]
+              ]
+            },
+            {
+              "kind": "links",
+              "links": [
+                {
+                  "label": "Ouvrir Semantic Scholar",
+                  "url": "https://www.semanticscholar.org/"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Utile pour explorer rapidement la recherche en anglais.",
+            "Pas d’[[operateurs|opérateurs]] ET, OU : seuls les guillemets fonctionnent.",
+            "Son résumé automatique se vérifie toujours en lisant l’article."
+          ]
+        },
+        {
+          "slug": "memoires-theses",
+          "question": "Où trouver des mémoires, des thèses et des rapports ?",
+          "minutes": 4,
+          "summary": "Pour la pair-aidance, ces documents sont très précieux, car la recherche y est encore jeune. On les appelle la [[litterature-grise|littérature grise]]. Le [[sudoc|Sudoc]], theses.fr, DUMAS et HAL vous aideront à les trouver.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Beaucoup de savoirs sur la pair-aidance se trouvent ailleurs que dans les revues : dans des guides d’association, des rapports d’expérimentation ou des mémoires. Voici où chercher."
+            },
+            {
+              "kind": "table",
+              "caption": "Où chercher quoi ?",
+              "headers": ["Outil", "Ce que vous y trouverez"],
+              "rows": [
+                [
+                  "[Sudoc](https://www.sudoc.abes.fr/cbs/)",
+                  "Le catalogue des bibliothèques universitaires : livres, thèses, mémoires"
+                ],
+                ["[theses.fr](https://theses.fr/)", "Les thèses soutenues en France depuis 1985"],
+                [
+                  "[DUMAS](https://dumas.ccsd.cnrs.fr/)",
+                  "Des mémoires et des thèses d’exercice en [[open-access|accès libre]]"
+                ],
+                ["[HAL](https://hal.science/)", "Une archive ouverte de travaux scientifiques"],
+                [
+                  "[BASE](https://www.base-search.net/)",
+                  "Un [[moteur-de-recherche|moteur de recherche]] d’archives ouvertes du monde entier"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Consultez aussi les supports du DU",
+              "text": "La [[bibliographie|bibliographie]] du guide du DU rassemble déjà des dossiers, des guides et des vidéos sur la pair-aidance."
+            }
+          ],
+          "takeaways": [
+            "Mémoires, rapports et guides sont très utiles en pair-aidance.",
+            "Le Sudoc localise les documents, DUMAS et HAL donnent accès aux textes.",
+            "Vérifiez toujours qui a écrit le document, et quand."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "choisir",
+          "prompt": "Vous cherchez des études internationales sur l’efficacité de la pair-aidance. Où allez-vous ?",
+          "choices": [
+            {
+              "text": "PubMed",
+              "correct": true,
+              "feedback": "Oui, c’est la grande base internationale en santé."
+            },
+            {
+              "text": "Le Sudoc",
+              "correct": false,
+              "feedback": "Le Sudoc est utile pour localiser un livre ou une thèse, moins pour des études."
+            }
+          ]
+        },
+        {
+          "id": "francais",
+          "prompt": "Vous cherchez un article de revue française en sciences humaines. Par quoi commencez-vous ?",
+          "choices": [
+            {
+              "text": "Cairn",
+              "correct": true,
+              "feedback": "Oui, Cairn rassemble ces revues."
+            },
+            {
+              "text": "PubMed",
+              "correct": false,
+              "feedback": "PubMed couvre surtout la recherche biomédicale internationale."
+            }
+          ]
+        },
+        {
+          "id": "scholar",
+          "prompt": "À quoi sert le lien « Cité par » de Google Scholar ?",
+          "choices": [
+            {
+              "text": "À trouver des travaux plus récents qui ont cité ce document.",
+              "correct": true,
+              "feedback": "Oui : ces travaux sont parus après le document, et le citent."
+            },
+            {
+              "text": "À copier la référence en APA.",
+              "correct": false,
+              "feedback": "Cela, c’est le bouton « Citer ». Pensez à relire le résultat."
+            }
+          ]
+        },
+        {
+          "id": "pubmed",
+          "prompt": "Sur PubMed, comment chercher la pair-aidance dans les titres et les résumés ?",
+          "choices": [
+            {
+              "text": "\"peer support\"[tiab]",
+              "correct": true,
+              "feedback": "Oui, c’est la bonne écriture."
+            },
+            {
+              "text": "pair-aidance",
+              "correct": false,
+              "feedback": "PubMed fonctionne en anglais : il vous faut le terme anglais."
+            }
+          ]
+        },
+        {
+          "id": "gris",
+          "prompt": "Qu’appelle-t-on la littérature grise ?",
+          "choices": [
+            {
+              "text": "Les rapports, guides et mémoires publiés hors édition classique.",
+              "correct": true,
+              "feedback": "Oui, et elle compte beaucoup en pair-aidance."
+            },
+            {
+              "text": "Les vieux livres qui ne sont plus édités.",
+              "correct": false,
+              "feedback": "Le mot « grise » veut dire qu’elle se trouve hors du circuit classique d’édition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trier",
+      "slug": "trier",
+      "question": "Comment trier ce que je trouve ?",
+      "shortTitle": "Trier",
+      "promise": "Une fois les premières recherches lancées, il faut trier : ajuster la recherche, juger chaque document, lire les articles retenus et obtenir leur texte complet.",
+      "lessons": [
+        {
+          "slug": "trop-ou-pas-assez",
+          "question": "J’ai trop de résultats, ou pas assez : que faire ?",
+          "minutes": 4,
+          "summary": "Trop de résultats ? C’est le [[bruit]] : resserrez avec ET, avec des guillemets ou par la date. Trop peu ? C’est le [[silence]] : élargissez avec des synonymes, en anglais ou dans un autre outil.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Une première recherche donne rarement le bon résultat du premier coup, même pour les documentalistes. Il faut souvent changer quelques mots, puis relancer."
+            },
+            {
+              "kind": "scene",
+              "scene": "bruit-silence"
+            },
+            {
+              "kind": "table",
+              "caption": "Que faire selon la situation",
+              "headers": ["Ce que vous constatez", "Ce que vous pouvez essayer"],
+              "rows": [
+                [
+                  "Des milliers de résultats",
+                  "Ajoutez une idée avec ET, ou filtrez par date et par type de document"
+                ],
+                [
+                  "Beaucoup de résultats hors sujet",
+                  "Mettez une expression entre guillemets, ou cherchez dans le titre"
+                ],
+                ["Très peu de résultats", "Ajoutez des synonymes avec OU, ou retirez une idée"],
+                ["Aucun résultat", "Vérifiez l’orthographe, essayez l’anglais ou un autre outil"]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Combien de résultats viser ?",
+              "text": "Il n’y a pas de bon chiffre. Regardez les dix premiers : s’ils sont en lien avec votre question, votre recherche est bonne. Notez aussi vos essais dans votre journal de bord."
+            }
+          ],
+          "takeaways": [
+            "Trop de résultats : resserrez. Trop peu : élargissez.",
+            "Une recherche se reprend souvent plusieurs fois.",
+            "Jugez une recherche d’après ses dix premiers résultats."
+          ]
+        },
+        {
+          "slug": "fiable",
+          "question": "Comment savoir si une source est fiable ?",
+          "minutes": 6,
+          "summary": "Posez quatre questions à chaque document : qui l’a écrit, quand, où a-t-il été publié, et dans quel but ? Ces questions suffisent à écarter la plupart des [[source|sources]] douteuses.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Sur Internet, chacun peut publier ce qu’il veut. Dans une revue sérieuse, un texte passe par un [[comite-de-lecture|comité de lecture]]. Cela ne veut pas dire qu’un blog ne vaut rien, ni qu’un article est toujours juste. Les quatre questions ci-dessous aident à situer chaque document."
+            },
+            {
+              "kind": "scene",
+              "scene": "fiabilite"
+            },
+            {
+              "kind": "table",
+              "caption": "Quatre questions à poser à un document",
+              "headers": ["Question", "Ce que vous regardez"],
+              "rows": [
+                ["Qui ?", "L’auteur est-il nommé ? Quelle est sa formation, ou son expérience ?"],
+                ["Quand ?", "La date est-elle indiquée ? Le document est-il encore à jour ?"],
+                ["Où ?", "Une revue, un site institutionnel, une association, un blog personnel ?"],
+                ["Pourquoi ?", "Veut-il informer, convaincre ou vendre quelque chose ?"]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "Un témoignage est une source à part entière",
+              "text": "En pair-aidance, un témoignage ou un blog de personne concernée peut être très précieux. Présentez-le simplement pour ce qu’il est : une parole située, qui ne vaut pas preuve générale."
+            },
+            {
+              "kind": "more",
+              "title": "Comment reconnaître une revue sérieuse ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Une [[revue-scientifique|revue scientifique]] indique son comité de lecture, ses règles de publication et son [[editeur|éditeur]]. Dans le doute, vérifiez si elle apparaît dans PubMed ou dans Cairn, ou demandez à votre documentaliste."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Méfiez-vous des sites qui ressemblent à des revues mais publient contre paiement, sans vraie relecture. Un document peu fiable se repère souvent à l’absence de date, d’auteur ou de sources."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Quatre questions : qui, quand, où, pourquoi.",
+            "Un témoignage est précieux : présentez-le pour ce qu’il est.",
+            "Dans le doute, demandez à un documentaliste."
+          ]
+        },
+        {
+          "slug": "lire-un-article",
+          "question": "Comment lire un article sans tout lire ?",
+          "minutes": 6,
+          "summary": "Pour un article scientifique, commencez par le titre et le [[abstract|résumé]], passez à la conclusion, et n’entrez dans le détail que si le texte vous sert vraiment.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Beaucoup de personnes abandonnent un article au bout de deux pages, parce qu’il semble trop difficile. La plupart des articles suivent pourtant le même plan, appelé [[imrad|IMRaD]] : en le connaissant, vous savez où chercher chaque information."
+            },
+            {
+              "kind": "scene",
+              "scene": "imrad"
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "**Lisez le titre et le résumé.** En deux minutes, vous savez si l’article parle de votre question.",
+                "**Allez à la conclusion ou à la discussion.** Vous y trouverez ce que les auteurs ont retenu.",
+                "**Regardez la méthode.** Combien de personnes ont participé ? Où ? Comment ?",
+                "**Lisez le reste seulement si cela vous aide.** Vous pouvez laisser de côté ce que vous ne comprenez pas."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Prenez des notes en lisant",
+              "text": "Notez la [[reference|référence]], l’idée principale et ce que cela apporte à votre question, en deux ou trois lignes avec vos propres mots. Ces notes vous serviront à la rédaction, et limiteront le risque de [[plagiat]] involontaire."
+            },
+            {
+              "kind": "more",
+              "title": "Et les articles en anglais ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Vous pouvez vous aider d’un outil de traduction, en commençant par le résumé. Rappelez-vous que vous devez citer l’article d’origine. Votre traduction d’une idée compte comme une [[paraphrase|reformulation]]."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Lisez dans cet ordre : titre, résumé, conclusion, puis le reste si besoin.",
+            "La plupart des articles suivent le plan IMRaD.",
+            "Notez vos idées avec vos propres mots dès la lecture."
+          ]
+        },
+        {
+          "slug": "texte-complet",
+          "question": "Comment obtenir le texte complet ?",
+          "minutes": 4,
+          "summary": "Si un article n’est pas accessible, regardez d’abord s’il existe en [[open-access|accès libre]], passez ensuite par votre accès Lyon 1, puis demandez à la bibliothèque du CRR.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Avant de renoncer à un article payant, essayez ces quatre pistes, dans cet ordre."
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                "**Cherchez le titre exact** dans Google Scholar : une version gratuite apparaît parfois à droite des résultats.",
+                "**Essayez votre accès Lyon 1**, si vous en avez un : il ouvre de nombreuses revues.",
+                "**Essayez [Unpaywall](https://unpaywall.org/)** : ce service repère les versions légales et gratuites d’un article.",
+                "**Écrivez à la bibliothèque du CRR**, avec la [[reference|référence]] la plus complète possible."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Comment demander un document",
+              "text": "Envoyez à [bibliotheque-crr@ch-le-vinatier.fr](mailto:bibliotheque-crr@ch-le-vinatier.fr) les auteurs, le titre, la revue, l’année et le [[doi|DOI]]. Avec une référence précise, l’équipe trouve le document plus vite."
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Le prêt et les droits",
+              "text": "Les documents obtenus par une bibliothèque ou un abonnement restent protégés. Gardez-les pour votre usage personnel, et ne les déposez pas sur Internet ni dans un outil d’IA sans autorisation."
+            }
+          ],
+          "takeaways": [
+            "Vérifiez d’abord s’il existe une version en accès libre.",
+            "Sinon, passez par votre accès Lyon 1, puis par la bibliothèque du CRR.",
+            "Donnez toujours la référence la plus complète possible."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bruit",
+          "prompt": "Vous obtenez 12 000 résultats, souvent hors sujet. Que faites-vous ?",
+          "choices": [
+            {
+              "text": "Vous resserrez avec ET, des guillemets ou un filtre de date.",
+              "correct": true,
+              "feedback": "Oui, c’est ce qu’on appelle réduire le bruit."
+            },
+            {
+              "text": "Vous les parcourez tous, un par un.",
+              "correct": false,
+              "feedback": "Ce serait épuisant et peu utile. Mieux vaut d’abord ajuster la recherche."
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "prompt": "Votre recherche donne deux résultats. Que pouvez-vous essayer ?",
+          "multiple": true,
+          "choices": [
+            {
+              "text": "Ajouter des synonymes avec OU.",
+              "correct": true,
+              "feedback": "Oui, cela élargit la recherche."
+            },
+            {
+              "text": "Essayer en anglais ou dans un autre outil.",
+              "correct": true,
+              "feedback": "Oui, chaque outil couvre des documents différents."
+            },
+            {
+              "text": "Ajouter un mot de plus avec ET.",
+              "correct": false,
+              "feedback": "Cela réduirait encore le nombre de résultats."
+            }
+          ]
+        },
+        {
+          "id": "fiable",
+          "prompt": "Une page web n’a ni auteur ni date. Que pensez-vous ?",
+          "choices": [
+            {
+              "text": "Je m’en méfie, et je cherche une source plus solide.",
+              "correct": true,
+              "feedback": "Oui : sans auteur ni date, impossible de juger cette page."
+            },
+            {
+              "text": "Elle est fiable si elle est bien présentée.",
+              "correct": false,
+              "feedback": "Une belle présentation ne dit rien de la qualité du contenu."
+            }
+          ]
+        },
+        {
+          "id": "lire",
+          "prompt": "Quel est l’ordre de lecture le plus efficace pour un article ?",
+          "choices": [
+            {
+              "text": "Titre, résumé, conclusion, puis le reste si besoin.",
+              "correct": true,
+              "feedback": "Oui, vous savez vite si l’article vous sera utile."
+            },
+            {
+              "text": "De la première à la dernière page, sans rien sauter.",
+              "correct": false,
+              "feedback": "Vous pouvez le faire, mais c’est long. Commencez plutôt par le titre, le résumé et la conclusion."
+            }
+          ]
+        },
+        {
+          "id": "texte",
+          "prompt": "Un article est payant. Quelle est la bonne démarche ?",
+          "choices": [
+            {
+              "text": "Chercher une version gratuite, essayer Lyon 1, puis demander à la bibliothèque.",
+              "correct": true,
+              "feedback": "Oui, dans cet ordre."
+            },
+            {
+              "text": "Citer l’article à partir de son seul résumé.",
+              "correct": false,
+              "feedback": "Citez ce que vous avez lu. Essayez plutôt d’obtenir le texte complet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "citer",
+      "slug": "citer",
+      "question": "Comment citer et faire ma bibliographie ?",
+      "shortTitle": "Citer",
+      "promise": "Avec la norme APA, le texte donne le nom et l’année, et la bibliographie donne la référence complète. La forme de la référence change un peu selon le document, et des outils peuvent la préparer pour vous.",
+      "lessons": [
+        {
+          "slug": "pourquoi-citer",
+          "question": "Pourquoi citer, et qu’est-ce que le plagiat ?",
+          "minutes": 4,
+          "summary": "Citer, c’est dire d’où vient une idée. Cela permet à votre lecteur de vérifier, et cela donne du poids à ce que vous écrivez. Reprendre une idée sans le dire, même sans le vouloir, c’est du [[plagiat]].",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Quand vous écrivez « selon Castro, la pair-aidance… », vous montrez que vous avez lu, vous attribuez l’idée à son autrice, et votre lecteur peut aller vérifier."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vous avez deux façons d’utiliser un texte. Vous pouvez recopier une phrase mot pour mot, entre guillemets : c’est une citation exacte. Ou vous pouvez dire l’idée avec vos mots : c’est une [[paraphrase|reformulation]]. Dans les deux cas, vous indiquez la [[source|source]]."
+            },
+            {
+              "kind": "compare",
+              "before": {
+                "label": "Du plagiat",
+                "text": "Copier une phrase ou une idée d’un article sans indiquer d’où elle vient, même en changeant quelques mots."
+              },
+              "after": {
+                "label": "Une bonne pratique",
+                "text": "Dire l’idée avec vos propres mots, puis ajouter (Nom, année) juste après."
+              }
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Prendre des notes sans plagier",
+              "text": "Quand vous lisez, notez les idées avec vos propres mots, et notez toujours la [[reference|référence]] à côté. Le plagiat involontaire vient presque toujours de notes mal tenues."
+            }
+          ],
+          "takeaways": [
+            "Citer permet de vérifier, et donne du poids à votre travail.",
+            "Toute idée empruntée se cite, même reformulée.",
+            "Notez vos sources dès la lecture."
+          ]
+        },
+        {
+          "slug": "citer-dans-le-texte",
+          "question": "Comment citer dans mon texte ?",
+          "minutes": 7,
+          "summary": "Avec la norme [[apa|APA]], on indique simplement le nom et l’année, entre parenthèses : (Castro, 2020). Il n’y a pas de note de bas de page. Votre lecteur retrouve le reste dans la bibliographie.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Chaque [[citation|citation dans le texte]] renvoie à une ligne de la [[bibliographie]], où le lecteur trouve la référence complète."
+            },
+            {
+              "kind": "scene",
+              "scene": "citer-texte-liste"
+            },
+            {
+              "kind": "table",
+              "caption": "Comment écrire la citation selon le nombre d’auteurs",
+              "headers": ["Situation", "Ce que vous écrivez"],
+              "rows": [
+                ["Un auteur", "(Castro, 2020)"],
+                ["Deux auteurs", "(Franck & Cellard, 2020)"],
+                ["Trois auteurs ou plus", "(Le Cardinal et al., 2013)"],
+                [
+                  "Un organisme avec un sigle",
+                  "Haute Autorité de santé (HAS, 2024), puis (HAS, 2024)"
+                ],
+                ["Pas de date", "(Castro, s. d.)"],
+                [
+                  "Plusieurs [[source|sources]] à la fois",
+                  "(Castro, 2020; Le Cardinal et al., 2013)"
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Reprendre les mots exacts d’un auteur"
+            },
+            {
+              "kind": "paragraph",
+              "text": "La norme APA préfère la [[paraphrase|reformulation]]. Si vous gardez une phrase telle quelle, sa présentation dépend de sa longueur."
+            },
+            {
+              "kind": "list",
+              "items": [
+                "**Moins de 40 mots** : vous mettez la phrase entre guillemets, avec le numéro de page : (Castro, 2020, p. 19).",
+                "**40 mots ou plus** : vous la placez dans un paragraphe à part, en retrait de 1,25 cm, sans guillemets, suivie de la [[reference|référence]] et de la page."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "example",
+              "title": "Sam reformule une idée",
+              "text": "Sam écrit : « Pour Le Cardinal et ses collègues, la pair-aidance s’inscrit dans une évolution vers des pratiques orientées vers le rétablissement (Le Cardinal et al., 2013). »"
+            },
+            {
+              "kind": "more",
+              "title": "Et si je veux citer un auteur que je n’ai pas lu directement ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Il arrive qu’un article parle d’un texte que vous ne pouvez pas obtenir. Essayez d’abord de lire le texte d’origine. Si c’est impossible, écrivez (Deegan, 1988, cité par Castro, 2020)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Dans votre bibliographie, seule la source que vous avez réellement lue apparaît : ici, Castro."
+                }
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Puis-je utiliser des notes de bas de page, ou « Ibid. » ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Non, la norme APA ne les utilise pas pour citer. Si vous citez à nouveau la même source, répétez simplement (Nom, année)."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Dans le texte : (Nom, année). Pas de note de bas de page.",
+            "Trois auteurs ou plus : le premier nom suivi de « et al. ».",
+            "Citation exacte : guillemets et numéro de page."
+          ]
+        },
+        {
+          "slug": "ecrire-une-reference",
+          "question": "Comment écrire une référence ?",
+          "minutes": 6,
+          "summary": "Une [[reference|référence]] répond toujours à quatre questions dans le même ordre : qui a écrit, quand, quoi, et où c’est publié. L’outil du site la met en forme pour vous, et vous montre à quoi sert chaque morceau.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Les points, les virgules et les italiques d’une référence suivent des règles fixes, et ses morceaux viennent toujours dans le même ordre."
+            },
+            {
+              "kind": "scene",
+              "scene": "anatomie-reference"
+            },
+            {
+              "kind": "tool",
+              "tool": "mise-en-forme-apa"
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "La règle suivie sur ce site",
+              "text": "Il n’existe pas de traduction française officielle de la norme [[apa|APA]]. Ce site suit le [guide de la BU Lyon 1](https://portaildoc.univ-lyon1.fr/les-collections/explorer-par-themes/guide-bibliographique-de-la-norme-apa-7th-zotero), mis à jour en juillet 2026. C’est lui qu’il faut consulter pour les cas particuliers."
+            },
+            {
+              "kind": "more",
+              "title": "Comment présenter ma liste dans Word ?",
+              "blocks": [
+                {
+                  "kind": "list",
+                  "items": [
+                    "Classez les références par ordre alphabétique du premier auteur.",
+                    "Mettez un interligne double.",
+                    "Ajoutez un retrait de 1,25 cm à partir de la deuxième ligne.",
+                    "Utilisez la même police que dans votre mémoire : Calibri ou Times New Roman, taille 12."
+                  ]
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Toujours le même ordre : qui, quand, quoi, où.",
+            "Le titre de la revue ou du livre est en italique.",
+            "Relisez toujours une référence, même produite par un outil."
+          ]
+        },
+        {
+          "slug": "exemples",
+          "question": "À quoi ressemble chaque type de référence ?",
+          "minutes": 8,
+          "summary": "La forme d’une [[reference|référence]] [[apa|APA]] change un peu selon le document. Voici un exemple réel pour chaque cas fréquent, à reprendre en écrivant votre [[bibliographie|bibliographie]].",
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Les plus fréquents"
+            },
+            {
+              "kind": "reference",
+              "label": "Un article de revue, avec volume et numéro",
+              "reference": "Le Cardinal, P., Roelandt, J.-L., Rafael, F., Vasseur-Bacle, S., François, G., & Marsili, M. (2013). Pratiques orientées vers le rétablissement et pair-aidance : historique, études et perspectives. *L’information psychiatrique*, *89*(5), 365-370. https://doi.org/10.1684/ipe.2013.1070",
+              "inText": "(Le Cardinal et al., 2013)"
+            },
+            {
+              "kind": "reference",
+              "label": "Un article d’une revue qui n’a qu’un numéro",
+              "reference": "Castro, D. (2020). Une brève synthèse de la littérature sur la notion de pair-aidance. *Le Journal des psychologues*, (374), 18-23. https://doi.org/10.3917/jdp.374.0018",
+              "inText": "(Castro, 2020)"
+            },
+            {
+              "kind": "reference",
+              "label": "Un article en anglais",
+              "reference": "Dennis, C.-L. (2003). Peer support within a health care context: A concept analysis. *International Journal of Nursing Studies*, *40*(3), 321-332. https://doi.org/10.1016/S0020-7489(02)00092-5",
+              "inText": "(Dennis, 2003)"
+            },
+            {
+              "kind": "reference",
+              "label": "Un livre collectif",
+              "reference": "Franck, N., & Cellard, C. (Eds.). (2020). *Pair-aidance en santé mentale : une entraide professionnalisée*. Elsevier Masson.",
+              "inText": "(Franck & Cellard, 2020)"
+            },
+            {
+              "kind": "reference",
+              "label": "Un chapitre de ce livre",
+              "reference": "Durand, B. (2020). Concept de pair-aidance professionnelle. In N. Franck & C. Cellard (Eds.), *Pair-aidance en santé mentale : une entraide professionnalisée* (p. 47-60). Elsevier Masson. https://doi.org/10.1016/B978-2-294-77119-4.00004-3",
+              "inText": "(Durand, 2020)"
+            },
+            {
+              "kind": "reference",
+              "label": "Une thèse en ligne",
+              "reference": "Rodier, P. (2023). *Pair-aidance en santé mentale et médicaments utilisés en psychiatrie : quel positionnement dans la pratique professionnelle ?* [Thèse d’exercice en pharmacie, Université de Montpellier]. DUMAS. https://dumas.ccsd.cnrs.fr/dumas-04314075v1",
+              "inText": "(Rodier, 2023)"
+            },
+            {
+              "kind": "reference",
+              "label": "Un guide publié par une institution",
+              "reference": "Centre ressource de réhabilitation psychosociale. (2019). *Comment intégrer un travailleur pair dans une équipe de santé mentale ? Petit guide pratique à l’usage des équipes qui souhaitent se lancer*. https://centre-ressource-rehabilitation.org/sites/centre-ressource-rehabilitation.org/IMG/pdf/livret_integrertravailleurpair.pdf",
+              "inText": "(Centre ressource de réhabilitation psychosociale, 2019)"
+            },
+            {
+              "kind": "reference",
+              "label": "Une page web",
+              "reference": "OMS. (2026, septembre 11). *Santé mentale*. Organisation mondiale de la Santé. https://www.who.int/fr/news-room/fact-sheets/detail/mental-health-strengthening-our-response",
+              "inText": "(OMS, 2026)"
+            },
+            {
+              "kind": "more",
+              "title": "Voir les autres types : loi, vidéo, podcast, dictionnaire, colloque",
+              "blocks": [
+                {
+                  "kind": "reference",
+                  "label": "Une loi",
+                  "reference": "Loi n° 2005-102 du 11 février 2005 pour l’égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées. (2005). https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000809647/",
+                  "inText": "(Loi n° 2005-102 du 11 février 2005 pour l’égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées, 2005)"
+                },
+                {
+                  "kind": "reference",
+                  "label": "Une vidéo en ligne",
+                  "reference": "Centre ressource réhabilitation psychosociale. (2020, février 3). *Pair aidance professionnelle en santé mentale* [Vidéo]. YouTube. https://www.youtube.com/watch?v=4wdoD7pvo7k",
+                  "inText": "(Centre ressource réhabilitation psychosociale, 2020)"
+                },
+                {
+                  "kind": "reference",
+                  "label": "Une définition de dictionnaire en ligne, sans date",
+                  "reference": "CNRTL. (s. d.). Pair. In *Portail lexical*. Consulté 31 octobre 2026, à l’adresse https://www.cnrtl.fr/definition/pair",
+                  "inText": "(CNRTL, s. d.)"
+                },
+                {
+                  "kind": "reference",
+                  "label": "Une émission de radio (exemple inventé pour montrer la forme)",
+                  "reference": "Martin, A. (2025, mars 4). Devenir pair-aidant [Émission de radio]. In *Les chemins du rétablissement*. Radio Exemple. https://www.exemple.fr/emission"
+                },
+                {
+                  "kind": "reference",
+                  "label": "Une intervention dans un colloque (exemple inventé pour montrer la forme)",
+                  "reference": "Martin, A. (2025, juin 12). *Ma première année de pair-aidance*. Journée régionale de la pair-aidance, Lyon."
+                }
+              ]
+            },
+            {
+              "kind": "links",
+              "title": "Pour les cas particuliers",
+              "links": [
+                {
+                  "label": "Le guide APA de la BU Lyon 1 et sa foire aux questions",
+                  "url": "https://portaildoc.univ-lyon1.fr/les-collections/explorer-par-themes/guide-bibliographique-de-la-norme-apa-7th-zotero"
+                },
+                {
+                  "label": "L’outil bibliographique Diapason",
+                  "url": "https://mondiapason.ca/fr/outil-bibliographique",
+                  "description": "pratique, mais ses règles québécoises diffèrent parfois de celles de Lyon 1"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Article : c’est la revue qui est en italique. Livre : c’est le titre du livre.",
+            "Une revue sans volume s’écrit avec le numéro entre parenthèses.",
+            "Le [[doi|DOI]] s’écrit toujours sous forme de lien."
+          ]
+        },
+        {
+          "slug": "reference-trouvee",
+          "question": "J’ai trouvé une référence : comment l’ajouter ?",
+          "minutes": 5,
+          "summary": "Si vous avez un [[doi|DOI]], collez-le dans l’outil [Mettre ma référence en APA](/outils/generateur-apa) : la [[reference|référence]] se remplit toute seule. Sinon, vous pouvez partir du bouton « Citer » de Google Scholar ou de PubMed. Dans tous les cas, relisez le résultat.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Vous avez trouvé un article, un livre, ou même une référence copiée dans la [[bibliographie|bibliographie]] d’un autre texte. Voici comment procéder, selon ce que vous avez sous la main."
+            },
+            {
+              "kind": "table",
+              "caption": "Que faire selon ce que vous avez",
+              "headers": ["Ce que vous avez", "Ce que vous faites"],
+              "rows": [
+                [
+                  "Un DOI",
+                  "Collez-le dans l’outil [Mettre ma référence en APA](/outils/generateur-apa)"
+                ],
+                ["Un titre d’article", "Collez-le dans l’outil, puis choisissez le bon résultat"],
+                [
+                  "Un livre français",
+                  "Cherchez-le dans le [[sudoc|Sudoc]], puis recopiez les informations"
+                ],
+                [
+                  "Un résultat Google Scholar",
+                  "Cliquez sur « Citer », copiez la ligne [[apa|APA]], puis vérifiez-la"
+                ],
+                [
+                  "Un résultat PubMed",
+                  "Cliquez sur Cite, choisissez APA, puis vérifiez les majuscules"
+                ],
+                [
+                  "Une référence donnée par une IA",
+                  "[Vérifiez d’abord qu’elle existe](/outils/verifier-une-reference)"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Ne recopiez pas une référence sans vérifier",
+              "text": "Les boutons « Citer » font des erreurs : majuscules, noms mal découpés, [[editeur|éditeur]] manquant. Une bibliographie trouvée ailleurs peut aussi suivre une autre norme. Vérifiez auteur, année, titre et lien."
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "Ne citez que ce que vous avez lu",
+              "text": "Selon le guide de la BU Lyon 1, on ne met pas dans sa liste un document qu’on n’a pas lu, même s’il semble intéressant. Si vous l’avez seulement croisé dans un autre texte, utilisez la forme « cité par »."
+            }
+          ],
+          "takeaways": [
+            "Avec un DOI ou un titre, l’outil remplit la référence pour vous.",
+            "Les boutons « Citer » aident, mais il faut toujours relire.",
+            "Votre liste contient seulement ce que vous avez lu et cité."
+          ]
+        },
+        {
+          "slug": "temoignage-entretien-cours",
+          "question": "Comment citer un témoignage, un entretien ou un cours ?",
+          "minutes": 5,
+          "summary": "Si le document est publié, comme un témoignage en ligne, citez-le comme une page web ou une vidéo. Si votre lecteur ne peut pas le retrouver, comme un entretien ou des propos tenus en cours, il s’agit d’une [[communication-personnelle|communication personnelle]].",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Cette question revient souvent dans le DU, car les paroles de personnes concernées comptent beaucoup. Pour choisir, demandez-vous si votre lecteur peut retrouver ce que vous citez."
+            },
+            {
+              "kind": "table",
+              "caption": "Que faire selon la situation",
+              "headers": ["Situation", "Dans le texte", "Dans la bibliographie"],
+              "rows": [
+                [
+                  "Un témoignage publié en ligne",
+                  "(Nom, année)",
+                  "Oui, comme une page web ou une vidéo"
+                ],
+                [
+                  "Un entretien que vous avez mené, placé en [[annexe|annexe]]",
+                  "Selon la personne B. (Annexe 1)",
+                  "Non"
+                ],
+                [
+                  "Un entretien qui n’est pas en annexe",
+                  "(A. Martin, communication personnelle, 3 mars 2026)",
+                  "Non"
+                ],
+                [
+                  "Des propos tenus en cours",
+                  "(A. Martin, communication personnelle, 3 mars 2026)",
+                  "Non"
+                ],
+                ["Un cours en ligne de type MOOC", "(Nom, année)", "Oui, avec [Cours en ligne]"]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Pensez à l’anonymat",
+              "text": "Pour un entretien, obtenez l’accord de la personne, et demandez-vous si elle peut être reconnue. Dans un mémoire, utilisez une initiale et retirez les détails qui permettraient de l’identifier."
+            },
+            {
+              "kind": "more",
+              "title": "Et mon propre témoignage ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Votre expérience n’a pas besoin de [[reference|référence]] : vous écrivez en votre nom. Veillez simplement à ce qu’elle serve votre réflexion. Les attendus du DU rappellent que le mémoire n’est pas une biographie."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Votre lecteur peut retrouver le document ? Il va dans la [[bibliographie|bibliographie]].",
+            "Entretien ou cours : communication personnelle, dans le texte seulement.",
+            "Protégez toujours l’anonymat des personnes."
+          ]
+        },
+        {
+          "slug": "zotero",
+          "question": "Zotero peut-il faire le travail à ma place ?",
+          "minutes": 6,
+          "summary": "[[zotero|Zotero]] est un logiciel gratuit qui garde vos [[reference|références]] et fabrique votre [[bibliographie|bibliographie]] dans Word. Si vous voulez aller vite sans rien installer, ZoteroBib fait une bibliographie simple en ligne.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Pour un mémoire de 5 à 25 références, l’outil de ce site suffit largement. Zotero devient très utile si vous avez beaucoup de lectures, ou si vous comptez continuer à écrire après le DU."
+            },
+            {
+              "kind": "scene",
+              "scene": "zotero"
+            },
+            {
+              "kind": "table",
+              "caption": "Lequel choisir ?",
+              "headers": ["Outil", "Pour qui ?", "Installation"],
+              "rows": [
+                ["L’outil de ce site", "Vous voulez apprendre et garder la main", "Aucune"],
+                [
+                  "[ZoteroBib](https://zbib.org/)",
+                  "Vous voulez une liste rapide, sans compte",
+                  "Aucune"
+                ],
+                [
+                  "[Zotero](https://www.zotero.org/)",
+                  "Vous avez beaucoup de lectures",
+                  "Un logiciel et une extension pour le navigateur"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Faites-vous accompagner",
+              "text": "La BU de Lyon 1 propose des [tutoriels Zotero](https://portaildoc.univ-lyon1.fr/se-former/gerer-sa-bibliographie) et des [ateliers](https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero)."
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Zotero ne corrige pas tout",
+              "text": "Il recopie ce qu’il trouve sur les sites, avec leurs erreurs. Vérifiez chaque fiche : type de document, auteurs, année et titre."
+            }
+          ],
+          "takeaways": [
+            "Zotero range vos références et écrit votre bibliographie dans Word.",
+            "ZoteroBib convient pour une liste rapide, sans rien installer.",
+            "Vérifiez toujours les fiches : l’outil recopie les erreurs des sites."
+          ]
+        },
+        {
+          "slug": "erreurs-frequentes",
+          "question": "Quelles sont les erreurs les plus fréquentes ?",
+          "minutes": 3,
+          "summary": "Ces erreurs reviennent souvent. Avant de rendre votre mémoire, prenez dix minutes pour relire votre [[bibliographie|bibliographie]] avec cette liste.",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "**Un auteur cité dans le texte manque dans la bibliographie**, ou l’inverse. Vérifiez dans les deux sens.",
+                "**L’année ne correspond pas** entre le texte et la liste.",
+                "**Le titre est en italique** alors qu’il s’agit d’un article : pour un article, c’est la revue qui est en italique.",
+                "**« vol. » et « n° » sont écrits** dans la [[reference|référence]] : gardez seulement les chiffres.",
+                "**Le prénom est écrit en entier** : il faut seulement l’initiale.",
+                "**Les références ne sont pas classées** par ordre alphabétique.",
+                "**La liste mélange plusieurs normes**, parce qu’elle vient de plusieurs outils."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Relire la liste en cochant",
+              "text": "Parcourez votre mémoire du début à la fin. À chaque citation, cochez la référence dans votre liste. À la fin, toutes les lignes doivent être cochées."
+            }
+          ],
+          "takeaways": [
+            "Vérifiez dans les deux sens : du texte vers la liste, et de la liste vers le texte.",
+            "Pour un article, c’est la revue qui est en italique.",
+            "Gardez une seule norme, du début à la fin."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "reformuler",
+          "prompt": "Vous reformulez une idée d’un article avec vos mots. Devez-vous citer la source ?",
+          "choices": [
+            {
+              "text": "Oui, toujours.",
+              "correct": true,
+              "feedback": "Oui, l’idée reste celle de l’auteur, même dite avec vos mots."
+            },
+            {
+              "text": "Non, puisque j’ai changé les mots.",
+              "correct": false,
+              "feedback": "Changer les mots ne suffit pas : sans citation, c’est du plagiat."
+            }
+          ]
+        },
+        {
+          "id": "trois",
+          "prompt": "Un article a quatre auteurs : Long, Martin, Durand et Petit (2021). Comment le citez-vous dans le texte ?",
+          "choices": [
+            {
+              "text": "(Long et al., 2021)",
+              "correct": true,
+              "feedback": "Oui, dès trois auteurs on écrit « et al. »."
+            },
+            {
+              "text": "(Long, Martin, Durand & Petit, 2021)",
+              "correct": false,
+              "feedback": "Dans le texte, on abrège dès trois auteurs. La liste complète va dans la bibliographie."
+            }
+          ]
+        },
+        {
+          "id": "italique",
+          "prompt": "Dans la référence d’un article, qu’est-ce qui se met en italique ?",
+          "choices": [
+            {
+              "text": "Le nom de la revue et le volume.",
+              "correct": true,
+              "feedback": "Exactement."
+            },
+            {
+              "text": "Le titre de l’article.",
+              "correct": false,
+              "feedback": "Le titre de l’article reste droit. Pour un livre, en revanche, le titre est en italique."
+            }
+          ]
+        },
+        {
+          "id": "entretien",
+          "prompt": "Vous citez ce qu’une personne vous a dit en entretien, et il n’est pas en annexe. Que faites-vous ?",
+          "choices": [
+            {
+              "text": "Je le cite dans le texte comme communication personnelle, sans l’ajouter à la bibliographie.",
+              "correct": true,
+              "feedback": "Oui, votre lecteur ne peut pas le retrouver, il ne va donc pas dans la liste."
+            },
+            {
+              "text": "Je l’ajoute à la bibliographie comme un article.",
+              "correct": false,
+              "feedback": "La bibliographie contient seulement ce que votre lecteur peut retrouver."
+            }
+          ]
+        },
+        {
+          "id": "citer-bouton",
+          "prompt": "Le bouton « Citer » de Google Scholar vous donne une référence. Que faites-vous ?",
+          "choices": [
+            {
+              "text": "Je la copie, puis je la vérifie.",
+              "correct": true,
+              "feedback": "Oui, ce bouton fait parfois des erreurs."
+            },
+            {
+              "text": "Je la copie les yeux fermés.",
+              "correct": false,
+              "feedback": "Il vaut mieux relire : les erreurs y sont fréquentes."
+            }
+          ]
+        },
+        {
+          "id": "lu",
+          "prompt": "Un document vous semble intéressant, mais vous ne l’avez pas lu. Pouvez-vous le mettre dans votre liste ?",
+          "choices": [
+            {
+              "text": "Non, on cite seulement ce qu’on a lu.",
+              "correct": true,
+              "feedback": "Exactement, c’est la règle du guide de la BU Lyon 1."
+            },
+            {
+              "text": "Oui, cela allonge ma bibliographie.",
+              "correct": false,
+              "feedback": "Une référence non lue ne va pas dans la liste, même pour l’allonger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "slug": "ia",
+      "question": "L’IA peut-elle m’aider ?",
+      "shortTitle": "L’IA",
+      "promise": "Oui, et le DU permet de s’en servir à toutes les étapes, à trois conditions : tout vérifier, protéger les personnes dont vous parlez, et déclarer votre usage.",
+      "lessons": [
+        {
+          "slug": "comment-ca-marche",
+          "question": "Qu’est-ce qu’une IA générative ?",
+          "minutes": 4,
+          "summary": "Une [[ia-generative|IA générative]] comme ChatGPT écrit en prédisant le mot le plus probable après ceux qui précèdent. Elle imite très bien le langage, mais elle ne sait pas si ce qu’elle dit est vrai.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Quand vous posez une question à une IA, elle ne va pas chercher la réponse dans une encyclopédie. Elle calcule, mot après mot, la suite de texte la plus probable, à partir d’une énorme quantité de textes qu’elle a déjà vus."
+            },
+            {
+              "kind": "scene",
+              "scene": "mot-suivant"
+            },
+            {
+              "kind": "paragraph",
+              "text": "C’est pour cela que ses réponses paraissent si naturelles, et que ses erreurs sont si difficiles à repérer. Elle affirme avec la même assurance ce qui est juste et ce qui est faux."
+            },
+            {
+              "kind": "more",
+              "title": "Et les IA qui citent leurs sources ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Certains outils, comme Perplexity ou Consensus, cherchent d’abord dans des documents, puis rédigent une réponse à partir de ce qu’ils ont trouvé. Vous pouvez donc remonter aux [[source|sources]]. Il reste nécessaire de vérifier, car l’outil peut mal résumer un document."
+                }
+              ]
+            },
+            {
+              "kind": "links",
+              "title": "Pour mieux comprendre",
+              "links": [
+                {
+                  "label": "Comment fonctionnent les modèles de langage",
+                  "url": "https://developmentalsystems.org/chatgpt_5_minutes/fr/",
+                  "description": "une série de vidéos du centre Inria de l’université de Bordeaux"
+                },
+                {
+                  "label": "Comprendre l’IA pour la démystifier",
+                  "url": "https://framamia.org/fr/",
+                  "description": "le site de l’association Framasoft"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Une IA générative prédit la suite la plus probable d’un texte.",
+            "Elle imite le langage, sans vérifier ce qu’elle affirme.",
+            "Son assurance ne dit rien de l’exactitude de sa réponse."
+          ]
+        },
+        {
+          "slug": "ce-qui-est-permis",
+          "question": "Qu’ai-je le droit de faire dans le DU ?",
+          "minutes": 5,
+          "summary": "Vous pouvez utiliser l’IA à toutes les étapes, y compris pour vous aider à rédiger. Trois conditions : tout vérifier et tout ajuster, ne jamais y mettre de données sensibles, et déclarer votre usage en annexe.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Imaginez l’IA comme une personne stagiaire très rapide, qui a beaucoup lu mais qui invente parfois. Elle peut vous faire gagner du temps. Mais c’est vous qui signez le mémoire, et c’est vous qui en répondrez devant le jury."
+            },
+            {
+              "kind": "scene",
+              "scene": "cycle-ia"
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "Les trois conditions du DU",
+              "text": [
+                "**1. Vous vérifiez et vous ajustez tout.** Chaque information, chaque [[reference|référence]], chaque phrase. Votre texte doit rester le vôtre, avec votre réflexion et votre voix.",
+                "**2. Vous protégez les données sensibles.** Aucune information qui permette de reconnaître une personne. Il faut [[anonymisation|anonymiser]].",
+                "**3. Vous déclarez votre usage.** Une [[annexe]] de votre mémoire indique comment vous avez utilisé l’IA."
+              ]
+            },
+            {
+              "kind": "table",
+              "caption": "L’IA à chaque étape de votre travail",
+              "headers": ["Étape", "Ce que l’IA peut faire", "Ce qui reste à vous"],
+              "rows": [
+                [
+                  "Trouver des idées",
+                  "Proposer des pistes, poser des questions",
+                  "Choisir ce qui vous parle"
+                ],
+                [
+                  "Chercher",
+                  "Repérer des articles et des [[mot-cle|mots-clés]]",
+                  "Vérifier que les documents existent"
+                ],
+                ["Lire", "Résumer un document autorisé", "Lire vous-même les textes importants"],
+                ["Faire le plan", "Proposer une organisation", "Décider de votre fil conducteur"],
+                [
+                  "Rédiger",
+                  "Aider à reformuler un passage",
+                  "Écrire votre pensée, ajuster le texte"
+                ],
+                [
+                  "Corriger",
+                  "Repérer les fautes, clarifier",
+                  "Accepter ou refuser chaque correction"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Un texte entièrement écrit par une IA ne convient pas",
+              "text": "Le jury attend votre réflexion et votre lien avec l’expérience vécue. À l’oral, il vous interrogera sur votre travail : vous devez pouvoir expliquer et défendre chaque idée de votre mémoire."
+            },
+            {
+              "kind": "more",
+              "title": "Dyslexie, dysorthographie : l’IA peut-elle m’aider à corriger ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Oui, les consignes du DU le prévoient explicitement. Vous pouvez utiliser ces outils pour vous corriger, et vous pouvez aussi vous faire relire par une personne de confiance."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Pour lire plus confortablement ce site, le bouton **Affichage** change la taille du texte et les couleurs. Il propose aussi une police au dessin particulier, souvent choisie en cas de dyslexie : OpenDyslexic. Essayez-la, et gardez-la seulement si elle vous convient."
+                },
+                {
+                  "kind": "display",
+                  "label": "Changer la police de lecture"
+                }
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Le jury peut-il détecter un texte écrit par une IA ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Les logiciels de détection sont peu fiables. Une étude a testé 14 outils : aucun ne dépassait 80 % d’exactitude (Weber-Wulff et al., 2023). Une autre a montré qu’ils se trompent davantage sur les textes de personnes qui n’écrivent pas dans leur langue maternelle (Liang et al., 2023)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Le jury, lui, vous interroge à l’oral : vous devez pouvoir défendre votre travail, et dire honnêtement comment vous l’avez fait."
+                },
+                {
+                  "kind": "reference",
+                  "reference": "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. *Patterns*, *4*(7), 100779. https://doi.org/10.1016/j.patter.2023.100779"
+                },
+                {
+                  "kind": "reference",
+                  "reference": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., & Waddington, L. (2023). Testing of detection tools for AI-generated text. *International Journal for Educational Integrity*, *19*, 26. https://doi.org/10.1007/s40979-023-00146-z"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "L’IA est permise à toutes les étapes, si vous gardez la main.",
+            "Trois conditions : vérifier et ajuster, protéger les données, déclarer.",
+            "Vous devez pouvoir défendre chaque idée de votre mémoire à l’oral."
+          ]
+        },
+        {
+          "slug": "quels-outils",
+          "question": "Quels outils pour quoi faire ?",
+          "minutes": 7,
+          "summary": "Il existe des outils pour discuter, pour chercher des articles, pour interroger vos documents et pour corriger. Inutile de tous les essayer : choisissez-en un par besoin.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Ces outils changent très vite, et leurs prix aussi. Les informations ci-dessous ont été vérifiées le 31 octobre 2026. Avant de vous inscrire, regardez la page de l’outil."
+            },
+            {
+              "kind": "table",
+              "caption": "Les grandes familles d’outils",
+              "headers": ["Votre besoin", "Outils", "Vos textes servent-ils à entraîner l’IA ?"],
+              "rows": [
+                [
+                  "Discuter, trouver des idées",
+                  "ChatGPT, Le Chat (Mistral), Gemini, Claude, Copilot",
+                  "Souvent oui par défaut : vérifiez vos réglages"
+                ],
+                [
+                  "Chercher avec les [[source|sources]] visibles",
+                  "Perplexity, Consensus",
+                  "Perplexity : oui par défaut. Consensus annonce que non"
+                ],
+                [
+                  "Trouver et résumer des articles",
+                  "Elicit, Semantic Scholar",
+                  "Selon l’outil : lisez sa page"
+                ],
+                [
+                  "Interroger vos propres documents",
+                  "NotebookLM, SciSpace, Humata",
+                  "NotebookLM et SciSpace annoncent que non"
+                ],
+                [
+                  "Corriger votre français",
+                  "LanguageTool, Scribens, Antidote",
+                  "LanguageTool annonce que non. Scribens annonce ne pas conserver le texte"
+                ],
+                ["Traduire", "DeepL", "Version gratuite : oui, et données personnelles interdites"]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Par où commencer ?",
+              "text": "Prenez un outil de discussion pour trouver des idées, Perplexity ou Consensus pour repérer des articles, et un correcteur pour relire. C’est largement suffisant pour un mémoire."
+            },
+            {
+              "kind": "more",
+              "title": "Comment refuser que mes textes entraînent l’IA ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "La plupart des outils proposent un réglage dans leurs paramètres de confidentialité. La CNIL a publié [la marche à suivre pour les principaux outils](https://www.cnil.fr/fr/ia-comment-sopposer-la-reutilisation-de-ses-donnees-personnelles-entrainement-agent-conversationnel)."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Ces informations viennent des [[editeur|éditeurs]] eux-mêmes, et personne ne les a contrôlées de façon indépendante. Même avec ce réglage, ne saisissez jamais de données sensibles."
+                }
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Faut-il payer ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Non, pour un mémoire, les versions gratuites suffisent en général. Elles limitent seulement le nombre de demandes ou de documents."
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Choisissez un outil par besoin, sans chercher à tout essayer.",
+            "Regardez si vos textes servent à entraîner l’outil, et changez le réglage.",
+            "Les versions gratuites suffisent en général pour un mémoire."
+          ]
+        },
+        {
+          "slug": "ce-quelle-apporte",
+          "question": "En quoi l’IA peut-elle vraiment m’aider ?",
+          "minutes": 4,
+          "summary": "Bien utilisée, l’IA vous aide à démarrer, à comprendre un texte difficile, à trouver vos mots et à corriger votre français. Elle peut rendre plus accessible un travail d’écriture qui fait parfois peur.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Si vous n’avez pas l’habitude des travaux universitaires, l’IA peut vous aider à plusieurs moments."
+            },
+            {
+              "kind": "list",
+              "items": [
+                "**Vous sortir de la page blanche**, en vous posant des questions sur votre sujet.",
+                "**Expliquer un texte difficile** avec des mots plus simples, ou en français pour un article en anglais.",
+                "**Vous proposer des pistes de vocabulaire** : des [[mot-cle|mots-clés]] et des synonymes pour vos recherches.",
+                "**Vous aider à organiser vos idées** quand vous en avez beaucoup.",
+                "**Corriger votre orthographe** et clarifier vos phrases, ce qui aide en cas de dyslexie.",
+                "**Vous entraîner à l’oral**, en jouant le rôle du jury."
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "example",
+              "title": "Sam s’entraîne pour la soutenance",
+              "text": "Sam demande à l’IA : « Tu joues un jury de DU. Pose-moi cinq questions difficiles sur ma question de recherche, une par une. » Sam répond à voix haute, et repère ainsi ses points faibles."
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Lui demander de vous questionner",
+              "text": "Une IA qui vous pose des questions vous fait réfléchir par vous-même. Quand elle écrit à votre place, vous apprenez moins."
+            }
+          ],
+          "takeaways": [
+            "L’IA est utile pour démarrer, comprendre, reformuler et corriger.",
+            "Elle peut rendre l’écrit plus accessible.",
+            "Demandez-lui de vous poser des questions."
+          ]
+        },
+        {
+          "slug": "ses-limites",
+          "question": "Quelles sont ses limites ?",
+          "minutes": 6,
+          "summary": "La première limite est qu’une IA invente : c’est ce qu’on appelle une [[hallucination]]. Elle peut créer un article qui n’existe pas, avec de vrais noms d’auteurs. Elle reproduit aussi les préjugés des textes dont elle a appris.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un mémoire, cela donne souvent une fausse [[reference|référence]] : un titre crédible, une revue qui existe, une année, parfois même un [[doi|DOI]], pour un article qui n’a jamais été écrit."
+            },
+            {
+              "kind": "scene",
+              "scene": "hallucination"
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Ce que montre une étude",
+              "text": "Dans une étude sur la santé mentale, près d’une référence sur cinq donnée par GPT-4o était inventée, et près de la moitié des références réelles contenaient des erreurs (Linardon et al., 2025). Les outils progressent, mais chaque référence reste à vérifier."
+            },
+            {
+              "kind": "tool",
+              "tool": "verifier-reference"
+            },
+            {
+              "kind": "heading",
+              "text": "Elle peut aussi reproduire des préjugés"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une IA apprend à partir de textes écrits par des humains, avec leurs stéréotypes. Une étude a montré que des modèles de langage expriment de la stigmatisation envers certains troubles, davantage pour la schizophrénie et l’alcool que pour la dépression (Moore et al., 2025)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Votre expérience de pair-aidance vous aide à repérer ces préjugés, et à ne pas les laisser passer dans votre texte."
+            },
+            {
+              "kind": "more",
+              "title": "Voir les références citées dans cette page",
+              "blocks": [
+                {
+                  "kind": "reference",
+                  "reference": "Linardon, J., Jarman, H. K., McClure, Z., Anderson, C., Liu, C., & Messer, M. (2025). Influence of topic familiarity and prompt specificity on citation fabrication in mental health research using large language models: Experimental study. *JMIR Mental Health*, *12*, e80371. https://doi.org/10.2196/80371"
+                },
+                {
+                  "kind": "reference",
+                  "reference": "Moore, J., Grabb, D., Agnew, W., Klyman, K., Chancellor, S., Ong, D. C., & Haber, N. (2025). Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers. In *Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency* (p. 599-627). https://doi.org/10.1145/3715275.3732039"
+                }
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Autres limites à connaître",
+              "blocks": [
+                {
+                  "kind": "list",
+                  "items": [
+                    "**Ses connaissances peuvent être datées**, si elle ne cherche pas en ligne.",
+                    "**Elle connaît mal le contexte français** de la pair-aidance, souvent moins documenté en ligne.",
+                    "**Elle ne trouve pas ce qui n’est pas en ligne** : livres, mémoires, [[litterature-grise|littérature grise]].",
+                    "**Elle vous donne souvent raison**, même quand vous avez tort. Demandez-lui de vous contredire."
+                  ]
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Vérifiez que chaque référence existe, et que le document dit bien cela.",
+            "Une IA peut reproduire des préjugés sur la santé mentale.",
+            "Votre expérience vous aide à repérer ce qui sonne faux."
+          ]
+        },
+        {
+          "slug": "donnees-sensibles",
+          "question": "Que ne faut-il jamais mettre dans une IA ?",
+          "minutes": 6,
+          "summary": "Ne saisissez jamais d’information qui permette de reconnaître une personne : patient, personne accompagnée, collègue ou proche. Ce que vous écrivez part sur des serveurs, et peut être conservé. Avant toute demande, il faut [[anonymisation|anonymiser]].",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "En pair-aidance, les personnes accompagnées confient des histoires très personnelles. Ces histoires ne doivent pas se retrouver sur les serveurs d’une entreprise."
+            },
+            {
+              "kind": "scene",
+              "scene": "anonymiser"
+            },
+            {
+              "kind": "table",
+              "caption": "Ce qu’il faut retirer, et comment",
+              "headers": ["À ne jamais écrire", "À remplacer par"],
+              "rows": [
+                ["Nom, prénom, initiales reconnaissables", "Une personne, un homme, une femme"],
+                ["Âge exact, date de naissance", "Une trentaine d’années"],
+                ["Date précise d’un séjour", "Au printemps, ou l’an dernier"],
+                [
+                  "Nom de l’hôpital, du service, de la ville",
+                  "Un service d’addictologie, en France"
+                ],
+                ["Métier rare, détail unique de l’histoire", "Une description générale"]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Retirer le nom ne suffit pas",
+              "text": "Remplacer un nom par un faux prénom, c’est de la [[pseudonymisation]]. Si l’âge, la ville et le métier restent, on peut parfois encore reconnaître la personne. Demandez-vous : quelqu’un qui connaît cette personne pourrait-il la reconnaître ?"
+            },
+            {
+              "kind": "callout",
+              "tone": "rule",
+              "title": "Ce que dit la CNIL",
+              "text": "Selon la CNIL, on ne soumet à un outil d’IA que ce qu’on est autorisé à partager. Sa fiche grand public déconseille d’y saisir son nom, son adresse, ses mots de passe, ses données bancaires ou ses problèmes personnels."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pensez aussi à vous : votre propre parcours de soin est une [[donnee-sante|donnée de santé]]. Vous êtes libre de le partager, mais faites-le en connaissance de cause."
+            },
+            {
+              "kind": "more",
+              "title": "Le secret professionnel me concerne-t-il ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Cela dépend de votre statut et de votre lieu d’exercice. Le code pénal punit la révélation d’une information confidentielle par une personne qui la détient par sa profession ou sa fonction. Posez la question à votre employeur ou à votre association."
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Dans tous les cas, ce qu’on vous a confié ne va pas dans une IA."
+                }
+              ]
+            },
+            {
+              "kind": "links",
+              "title": "Pour aller plus loin",
+              "links": [
+                {
+                  "label": "Anonymisation et pseudonymisation, par la CNIL",
+                  "url": "https://www.cnil.fr/fr/lanonymisation-de-donnees-personnelles"
+                },
+                {
+                  "label": "IA générative et vie privée, l’affiche de la CNIL",
+                  "url": "https://www.cnil.fr/sites/default/files/2026-05/affiche_ia_generative_et_vie_privee_fr.pdf"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Aucune information qui permette de reconnaître une personne.",
+            "Remplacer un nom ne suffit pas : retirez aussi les détails identifiants.",
+            "Ce qu’on vous a confié ne va pas dans une IA."
+          ]
+        },
+        {
+          "slug": "autres-risques",
+          "question": "Quels sont les autres risques ?",
+          "minutes": 6,
+          "summary": "Si l’IA fait tout à votre place, vous apprenez moins. Elle n’est pas non plus un soutien en cas de crise. Il faut aussi penser aux droits d’auteur et à son coût pour l’environnement.",
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Moins apprendre"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans une étude menée auprès de lycéens, ceux qui s’entraînaient avec GPT-4 réussissaient mieux pendant l’exercice, puis moins bien que les autres une fois l’outil retiré (Bastani et al., 2025). Ces résultats concernent des lycéens. Ils suggèrent tout de même qu’on apprend moins quand l’outil fait le travail à notre place. Or votre mémoire vous prépare aussi à votre métier."
+            },
+            {
+              "kind": "heading",
+              "text": "Une IA n’est pas un soutien"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ces outils sont conçus pour être agréables : ils ont tendance à vous donner raison (Cheng et al., 2026). Dans des situations de fragilité, cela peut poser problème. Des études ont aussi montré que leurs réponses peuvent être inadaptées quand une personne va mal (Moore et al., 2025). On ignore encore à quelle fréquence, et pour qui."
+            },
+            {
+              "kind": "callout",
+              "tone": "warning",
+              "title": "Si vous allez mal",
+              "text": "Parlez-en à une personne de confiance ou à un soignant. Si vous pensez au suicide, ou si vous vous inquiétez pour quelqu’un, le **3114** est le numéro national de prévention du suicide : il est gratuit, ouvert 24 heures sur 24 et 7 jours sur 7. Plus d’informations sur [3114.fr](https://3114.fr/)."
+            },
+            {
+              "kind": "heading",
+              "text": "Les droits d’auteur"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Déposer un article dans une IA n’est pas anodin, car il reste protégé par le droit d’auteur. Il n’existe pas de règle française simple sur ce point. Par prudence, ne déposez que des documents en [[open-access|accès libre]] ou vos propres textes."
+            },
+            {
+              "kind": "heading",
+              "text": "L’environnement"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une demande simple consommerait de l’ordre de 0,24 à 0,55 Wh selon les estimations, soit à peu près autant qu’une recherche Google estimée en 2009. Les demandes longues, le raisonnement approfondi et la vidéo coûtent bien plus. À grande échelle, les centres de données représentaient environ 1,5 % de l’électricité mondiale en 2024, et pourraient plus que doubler d’ici 2030 (Agence internationale de l’énergie, 2025)."
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Limiter la consommation d’énergie",
+              "text": "Une question claire évite d’en poser plusieurs vagues. Évitez aussi de générer des images ou des vidéos sans besoin."
+            },
+            {
+              "kind": "more",
+              "title": "Pourquoi ces chiffres sont-ils incertains ?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Les entreprises publient peu de données, et chacune mesure à sa façon. Le chiffre de 0,24 Wh vient de Google, celui de 0,34 Wh d’OpenAI, sans méthode publiée, et celui de 0,42 Wh d’une prépublication universitaire. Le chiffre de Google pour la recherche classique date de 2009. Ces chiffres ne donnent donc qu’un ordre de grandeur."
+                }
+              ]
+            },
+            {
+              "kind": "more",
+              "title": "Voir les références citées dans cette page",
+              "blocks": [
+                {
+                  "kind": "reference",
+                  "reference": "Agence internationale de l’énergie. (2025). *Energy and AI*. https://www.iea.org/reports/energy-and-ai"
+                },
+                {
+                  "kind": "reference",
+                  "reference": "Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. *Proceedings of the National Academy of Sciences*, *122*(26), e2422633122. https://doi.org/10.1073/pnas.2422633122"
+                },
+                {
+                  "kind": "reference",
+                  "reference": "Cheng, M., Lee, C., Khadpe, P., Yu, S., Han, D., & Jurafsky, D. (2026). Sycophantic AI decreases prosocial intentions and promotes dependence. *Science*, *391*(6792), eaec8352. https://doi.org/10.1126/science.aec8352"
+                },
+                {
+                  "kind": "reference",
+                  "reference": "Moore, J., Grabb, D., Agnew, W., Klyman, K., Chancellor, S., Ong, D. C., & Haber, N. (2025). Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers. In *Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency* (p. 599-627). https://doi.org/10.1145/3715275.3732039"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Quand l’IA fait le travail à votre place, vous apprenez moins.",
+            "Une IA n’est pas un soutien : en cas de crise, appelez une personne, ou le 3114.",
+            "Ne déposez que des documents en accès libre ou vos propres textes."
+          ]
+        },
+        {
+          "slug": "bien-demander",
+          "question": "Comment bien formuler ma demande ?",
+          "minutes": 5,
+          "summary": "Un bon [[prompt]] se construit avec la méthode **ACTIF** : l’Action demandée, le Contexte, la Tonalité, l’Identité donnée à l’IA et le Format attendu. Puis vous précisez votre demande après chaque réponse.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Si votre demande est vague, la réponse le sera aussi. Voici comment Sam précise la sienne, en cinq étapes."
+            },
+            {
+              "kind": "scene",
+              "scene": "actif"
+            },
+            {
+              "kind": "compare",
+              "before": {
+                "label": "Une demande vague",
+                "text": "Parle-moi de la pair-aidance."
+              },
+              "after": {
+                "label": "Une demande claire",
+                "text": "Tu es documentaliste en santé mentale. Je prépare un mémoire de DU sur l’arrivée d’une personne pair-aidante dans une équipe d’addictologie. Propose-moi dix [[mot-cle|mots-clés]] en français et en anglais, sous forme de tableau, dans un langage simple."
+              }
+            },
+            {
+              "kind": "tool",
+              "tool": "preparer-prompt"
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Laissez-la vous poser des questions",
+              "text": "Ajoutez à la fin de votre demande : « Avant de répondre, pose-moi trois questions pour mieux comprendre ce que je cherche. » L’IA peut alors adapter sa réponse à votre situation."
+            },
+            {
+              "kind": "callout",
+              "tone": "tip",
+              "title": "Continuez la conversation",
+              "text": "Relancez après la première réponse : corrigez ce qui ne va pas, demandez un exemple. Vous pouvez aussi demander : « Quelles sont les limites de ta réponse ? »"
+            }
+          ],
+          "takeaways": [
+            "ACTIF : Action, Contexte, Tonalité, Identité, Format.",
+            "Demandez à l’IA de vous poser des questions.",
+            "Précisez votre demande après chaque réponse."
+          ]
+        },
+        {
+          "slug": "declarer",
+          "question": "Comment déclarer mon usage de l’IA ?",
+          "minutes": 4,
+          "summary": "Une IA n’est pas une [[source]] : elle ne se cite pas et ne va pas dans la [[bibliographie|bibliographie]]. Vous indiquez plutôt, dans une [[annexe]], quel outil vous avez utilisé, à quelle étape, et avec quelle demande.",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Votre lecteur ne pourrait pas vérifier une réponse d’IA : la même question donne une réponse différente à chaque fois. La BU de Lyon 1 recommande donc une déclaration d’usage, sous forme de tableau en annexe."
+            },
+            {
+              "kind": "table",
+              "caption": "Un exemple : la déclaration de Sam",
+              "headers": ["Outil", "Étape", "Demande utilisée", "Ce que j’ai vérifié ou modifié"],
+              "rows": [
+                [
+                  "Le Chat",
+                  "Trouver des [[mot-cle|mots-clés]]",
+                  "Propose dix mots-clés sur…",
+                  "J’ai gardé quatre mots, vérifiés dans PubMed"
+                ],
+                [
+                  "Perplexity",
+                  "Chercher des articles",
+                  "Quels travaux sur…",
+                  "J’ai lu les deux articles retenus"
+                ],
+                [
+                  "LanguageTool",
+                  "Corriger",
+                  "Correction automatique",
+                  "J’ai accepté ou refusé chaque correction"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Prenez l’habitude de noter vos usages au fur et à mesure, dans votre journal de bord. L’outil ci-dessous prépare ensuite ce tableau pour vous."
+            },
+            {
+              "kind": "tool",
+              "tool": "declaration-ia"
+            },
+            {
+              "kind": "links",
+              "title": "Pour aller plus loin",
+              "links": [
+                {
+                  "label": "Le module IA du Tuto des BU de Lyon 1",
+                  "url": "https://foad.univ-lyon1.fr/mod/book/view.php?id=3026&chapterid=477&lang=en"
+                },
+                {
+                  "label": "IA et recherche documentaire, formation de l’URFIST",
+                  "url": "https://callisto-formation.fr/course/view.php?id=952"
+                }
+              ]
+            }
+          ],
+          "takeaways": [
+            "Une IA ne se cite pas comme une source.",
+            "Déclarez en annexe : l’outil, l’étape, la demande, ce que vous avez vérifié.",
+            "Notez vos usages au fur et à mesure."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fonctionne",
+          "prompt": "Comment une IA générative produit-elle ses réponses ?",
+          "choices": [
+            {
+              "text": "Elle prédit, mot après mot, la suite de texte la plus probable.",
+              "correct": true,
+              "feedback": "Oui. C’est pourquoi elle peut se tromper avec beaucoup d’assurance."
+            },
+            {
+              "text": "Elle consulte une grande encyclopédie vérifiée.",
+              "correct": false,
+              "feedback": "Non, elle ne vérifie pas. Certains outils cherchent en ligne, mais ils peuvent quand même mal résumer."
+            }
+          ]
+        },
+        {
+          "id": "reference",
+          "prompt": "Une IA vous donne une référence très crédible. Que faites-vous ?",
+          "choices": [
+            {
+              "text": "Je vérifie qu’elle existe, puis je lis le document.",
+              "correct": true,
+              "feedback": "Exactement. Une référence peut être entièrement inventée."
+            },
+            {
+              "text": "Je l’ajoute à ma bibliographie, puisqu’elle a l’air sérieuse.",
+              "correct": false,
+              "feedback": "C’est le piège : une référence inventée a souvent l’air très sérieuse."
+            }
+          ]
+        },
+        {
+          "id": "donnees",
+          "prompt": "Vous voulez de l’aide pour analyser la situation d’une personne accompagnée. Que faites-vous ?",
+          "choices": [
+            {
+              "text": "Je décris une situation générale, sans aucun détail qui permette de la reconnaître.",
+              "correct": true,
+              "feedback": "Oui, et pensez à retirer aussi le lieu, les dates et les détails rares."
+            },
+            {
+              "text": "Je colle mes notes en changeant seulement le prénom.",
+              "correct": false,
+              "feedback": "Changer le prénom ne suffit pas : les autres détails peuvent suffire à la reconnaître."
+            }
+          ]
+        },
+        {
+          "id": "permis",
+          "prompt": "Dans le DU, que devez-vous faire si vous utilisez l’IA pour vous aider à rédiger ?",
+          "multiple": true,
+          "choices": [
+            {
+              "text": "Vérifier et ajuster le texte.",
+              "correct": true,
+              "feedback": "Oui, c’est votre texte et votre réflexion."
+            },
+            {
+              "text": "Déclarer votre usage en annexe.",
+              "correct": true,
+              "feedback": "Oui, la transparence fait partie des conditions."
+            },
+            {
+              "text": "La citer comme un auteur dans la bibliographie.",
+              "correct": false,
+              "feedback": "Non, une IA n’est pas une source : on déclare son usage en annexe."
+            }
+          ]
+        },
+        {
+          "id": "actif",
+          "prompt": "Que signifie le F de la méthode ACTIF ?",
+          "choices": [
+            {
+              "text": "Format : la forme attendue de la réponse.",
+              "correct": true,
+              "feedback": "Oui, par exemple un tableau ou trois points."
+            },
+            {
+              "text": "Fiabilité : le degré de confiance dans l’IA.",
+              "correct": false,
+              "feedback": "Non, F veut dire Format. La fiabilité, vous la vérifiez vous-même."
+            }
+          ]
+        },
+        {
+          "id": "crise",
+          "prompt": "Une personne de votre entourage va très mal. Que lui conseillez-vous ?",
+          "choices": [
+            {
+              "text": "De parler à une personne de confiance, à un soignant ou d’appeler le 3114.",
+              "correct": true,
+              "feedback": "Oui. Le 3114 est gratuit et ouvert jour et nuit."
+            },
+            {
+              "text": "De discuter avec un chatbot en attendant.",
+              "correct": false,
+              "feedback": "Une IA n’est pas un soutien fiable dans ces moments-là."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "abstract",
+      "term": "Résumé (abstract)",
+      "definition": "Le court texte au début d’un article, qui dit ce qui a été fait et trouvé.",
+      "detail": "Il fait environ 200 mots. Lire le résumé permet de savoir si l’article vaut la peine d’être lu en entier. Ne citez jamais un article à partir de son seul résumé si vous pouvez obtenir le texte complet.",
+      "forms": ["abstract"]
+    },
+    {
+      "id": "annexe",
+      "term": "Annexe",
+      "definition": "Un document placé à la fin du mémoire, après la bibliographie.",
+      "detail": "On y met ce qui aide à comprendre sans entrer dans le fil du texte : grille d’entretien, tableau, déclaration d’usage de l’IA.",
+      "forms": ["annexe", "annexes"]
+    },
+    {
+      "id": "anonymisation",
+      "term": "Anonymisation",
+      "definition": "Rendre impossible de savoir de qui on parle, même en recoupant les informations.",
+      "detail": "Retirer un nom ne suffit pas toujours. Un âge, une ville et un métier peuvent suffire à reconnaître quelqu’un. Avant de coller un texte dans une IA, retirez tout ce qui permet de reconnaître une personne, un service ou un lieu.",
+      "forms": ["anonymiser", "anonymisation", "anonymisé", "anonymisée"]
+    },
+    {
+      "id": "apa",
+      "term": "APA",
+      "definition": "Une façon normée de citer ses sources, demandée pour le mémoire du DU.",
+      "detail": "Le sigle vient de l’American Psychological Association, une association de psychologues américaine. Ce site suit la 7e édition, comme le guide de la BU Lyon 1.",
+      "forms": ["APA"]
+    },
+    {
+      "id": "base-de-donnees",
+      "term": "Base de données",
+      "definition": "Un grand catalogue de documents, classés et décrits, où l’on peut chercher.",
+      "detail": "Contrairement à Google, une base est constituée par des spécialistes. PubMed et SantéPsy sont des bases de données. Elles donnent des références, et parfois le document lui-même.",
+      "forms": ["base de données", "bases de données"]
+    },
+    {
+      "id": "bibliographie",
+      "term": "Bibliographie",
+      "definition": "La liste, à la fin du mémoire, de tous les documents que vous citez.",
+      "detail": "Chaque document cité dans le texte doit y figurer, et chaque document de la liste doit être cité dans le texte. Avec la norme APA, on y met seulement ce qu’on a lu et cité.",
+      "forms": ["bibliographie", "bibliographies"]
+    },
+    {
+      "id": "bruit",
+      "term": "Bruit",
+      "definition": "Trop de résultats, dont beaucoup ne répondent pas à votre question.",
+      "detail": "Pour réduire le bruit : ajoutez un mot avec ET, mettez une expression entre guillemets, ou filtrez par date.",
+      "forms": ["bruit"]
+    },
+    {
+      "id": "carte-mentale",
+      "term": "Carte mentale",
+      "definition": "Un schéma de vos idées autour d’un mot central, avec des branches.",
+      "detail": "Elle aide à voir tout ce qui touche à un sujet, sur une seule page. Une feuille et un crayon suffisent.",
+      "forms": ["carte mentale", "cartes mentales"]
+    },
+    {
+      "id": "citation",
+      "term": "Citation dans le texte",
+      "definition": "La courte mention qui renvoie à une source : (Nom, année).",
+      "detail": "Elle est placée juste après l’idée ou la phrase empruntée. Le lecteur retrouve ensuite la référence complète dans la bibliographie.",
+      "forms": ["citation dans le texte", "citations dans le texte"]
+    },
+    {
+      "id": "comite-de-lecture",
+      "term": "Comité de lecture",
+      "definition": "Des spécialistes qui relisent un article avant sa publication.",
+      "detail": "Ils peuvent demander des corrections ou refuser l’article. Un article relu peut toutefois contenir des erreurs.",
+      "forms": ["comité de lecture", "comités de lecture"]
+    },
+    {
+      "id": "communication-personnelle",
+      "term": "Communication personnelle",
+      "definition": "Un échange qu’on ne peut pas retrouver : entretien, propos en cours, message.",
+      "detail": "Elle se cite seulement dans le texte, avec le nom, la mention et la date. Elle ne va pas dans la bibliographie, car le lecteur ne peut pas la consulter.",
+      "forms": ["communication personnelle"]
+    },
+    {
+      "id": "doi",
+      "term": "DOI",
+      "definition": "Un numéro unique attribué à un article ou un livre en ligne.",
+      "detail": "Il permet de retrouver le document à coup sûr, même si son adresse web change. Il commence par 10. et s’écrit en lien : https://doi.org/10.1684/ipe.2013.1070.",
+      "forms": ["DOI"]
+    },
+    {
+      "id": "donnee-sante",
+      "term": "Donnée de santé",
+      "definition": "Toute information sur la santé physique ou mentale d’une personne.",
+      "detail": "Un diagnostic, un traitement ou une hospitalisation sont des données de santé. La loi les protège davantage que les autres données personnelles.",
+      "forms": ["donnée de santé", "données de santé"]
+    },
+    {
+      "id": "editeur",
+      "term": "Éditeur",
+      "definition": "La maison qui publie un livre ou une revue, comme Elsevier Masson ou Érès.",
+      "detail": "Attention : en anglais, « editor » veut dire la personne qui coordonne un livre. C’est pourquoi une référence APA peut contenir « (Ed.) ».",
+      "forms": ["éditeur", "éditeurs"]
+    },
+    {
+      "id": "equation",
+      "term": "Équation de recherche",
+      "definition": "Vos mots de recherche, combinés avec ET, OU, SAUF, prêts à être lancés.",
+      "detail": "Malgré son nom, elle ne demande aucun calcul. Gardez-la dans votre journal de bord pour pouvoir la relancer.",
+      "forms": ["équation de recherche", "équations de recherche"]
+    },
+    {
+      "id": "hallucination",
+      "term": "Hallucination",
+      "definition": "Quand une IA invente une information qui semble vraie.",
+      "detail": "Une IA peut inventer un article, un auteur ou un DOI, avec un style très sûr. C’est pourquoi toute référence donnée par une IA doit être vérifiée.",
+      "forms": ["hallucination", "hallucinations"]
+    },
+    {
+      "id": "ia-generative",
+      "term": "IA générative",
+      "definition": "Un programme qui produit du texte ou des images à partir d’une demande écrite.",
+      "detail": "ChatGPT, Le Chat, Claude, Gemini ou Copilot en sont des exemples. Ces outils prédisent la suite la plus probable d’un texte. Ils ne vérifient pas si c’est vrai.",
+      "forms": ["IA générative", "IA génératives"]
+    },
+    {
+      "id": "imrad",
+      "term": "IMRaD",
+      "definition": "Le plan classique d’un article : Introduction, Méthode, Résultats, Discussion.",
+      "detail": "Le a minuscule vient du mot anglais « and ». Connaître ce plan permet d’aller directement à ce qui vous intéresse.",
+      "forms": ["IMRaD"]
+    },
+    {
+      "id": "isbn",
+      "term": "ISBN",
+      "definition": "Le numéro unique d’un livre, imprimé au dos, près du code-barres.",
+      "detail": "Si un document a un ISBN, c’est un livre. Le numéro ne figure pas dans la référence APA, mais il aide à retrouver le livre.",
+      "forms": ["ISBN"]
+    },
+    {
+      "id": "litterature-grise",
+      "term": "Littérature grise",
+      "definition": "Les documents publiés hors édition classique : rapports, guides, mémoires.",
+      "detail": "Elle compte beaucoup en pair-aidance : guides d’association, rapports d’expérimentation, témoignages publiés. Vérifiez toujours qui l’a écrite, et quand.",
+      "forms": ["littérature grise"]
+    },
+    {
+      "id": "mesh",
+      "term": "MeSH",
+      "definition": "La liste officielle de mots-clés de PubMed, en anglais.",
+      "detail": "Le sigle veut dire Medical Subject Headings. Le site HeTOP permet de trouver le terme anglais à partir du français.",
+      "forms": ["MeSH"]
+    },
+    {
+      "id": "mot-cle",
+      "term": "Mot-clé",
+      "definition": "Un mot choisi pour décrire le contenu d’un document et le retrouver.",
+      "detail": "Vos mots-clés sont vos mots de recherche. Dans une base de données, ce sont aussi des étiquettes posées par des spécialistes sur chaque document.",
+      "forms": ["mot-clé", "mots-clés"]
+    },
+    {
+      "id": "moteur-de-recherche",
+      "term": "Moteur de recherche",
+      "definition": "Un outil qui parcourt le web ou de grands ensembles de documents.",
+      "detail": "Google et Google Scholar sont des moteurs de recherche. Ils ratissent large, sans tri par des spécialistes : vous jugez vous-même la qualité de ce que vous trouvez.",
+      "forms": ["moteur de recherche", "moteurs de recherche"]
+    },
+    {
+      "id": "open-access",
+      "term": "Accès libre",
+      "definition": "Un document que tout le monde peut lire gratuitement en ligne.",
+      "detail": "On dit aussi « open access ». HAL, par exemple, rassemble des documents en accès libre.",
+      "forms": ["accès libre", "open access"]
+    },
+    {
+      "id": "operateurs",
+      "term": "Opérateurs ET, OU, SAUF",
+      "definition": "Des petits mots qui combinent vos termes pour resserrer ou élargir une recherche.",
+      "detail": "ET resserre : les deux mots doivent être présents. OU élargit : l’un ou l’autre. SAUF exclut. En anglais : AND, OR, NOT. On les appelle aussi opérateurs booléens.",
+      "forms": ["opérateurs", "opérateur"]
+    },
+    {
+      "id": "paraphrase",
+      "term": "Reformulation",
+      "definition": "Dire avec vos mots l’idée d’une autre personne, en citant sa source.",
+      "detail": "La norme APA préfère la reformulation à la citation exacte. Changer trois mots ne suffit pas : il faut vraiment réécrire, et toujours indiquer (Nom, année).",
+      "forms": ["reformulation"]
+    },
+    {
+      "id": "plagiat",
+      "term": "Plagiat",
+      "definition": "Reprendre le travail d’une autre personne sans dire d’où il vient.",
+      "detail": "C’est une faute, même sans le vouloir. Pour l’éviter : citez chaque idée empruntée, et notez vos sources dès que vous lisez.",
+      "forms": ["plagiat", "plagier"]
+    },
+    {
+      "id": "problematique",
+      "term": "Problématique",
+      "definition": "La question centrale qui oriente tout le mémoire.",
+      "detail": "Votre réponse devient l’idée que vous défendez. Les consignes du DU demandent de la développer avec des arguments et des exemples.",
+      "forms": ["problématique"]
+    },
+    {
+      "id": "prompt",
+      "term": "Prompt",
+      "definition": "La demande que vous écrivez à une IA.",
+      "detail": "Une demande claire donne une réponse plus utile. La méthode ACTIF aide à la construire. N’y mettez jamais de données sensibles.",
+      "forms": ["prompt", "prompts"]
+    },
+    {
+      "id": "pseudonymisation",
+      "term": "Pseudonymisation",
+      "definition": "Remplacer un nom par un code ou un faux prénom.",
+      "detail": "On peut parfois encore retrouver la personne. Ce n’est donc pas une vraie anonymisation, et les informations restent protégées par la loi.",
+      "forms": ["pseudonymisation", "pseudonymiser"]
+    },
+    {
+      "id": "reference",
+      "term": "Référence",
+      "definition": "Les informations qui permettent de retrouver un document.",
+      "detail": "Selon le type de document : auteur, date, titre, revue, éditeur, adresse web. C’est une ligne de votre bibliographie.",
+      "forms": ["référence", "références"]
+    },
+    {
+      "id": "revue-scientifique",
+      "term": "Revue scientifique",
+      "definition": "Un journal spécialisé qui publie des articles relus par des spécialistes.",
+      "detail": "Une revue paraît en volumes et en numéros, un peu comme un magazine, mais pour un public spécialisé. Exemple : L’information psychiatrique.",
+      "forms": ["revue scientifique", "revues scientifiques"]
+    },
+    {
+      "id": "savoir-experientiel",
+      "term": "Savoir expérientiel",
+      "definition": "Ce qu’une personne a appris en vivant une situation, par exemple la maladie.",
+      "detail": "La pair-aidance s’appuie sur ce savoir. Il complète les savoirs issus de la recherche et de la formation, et votre mémoire vous invite à le relier à vos lectures.",
+      "forms": ["savoir expérientiel", "savoirs expérientiels"]
+    },
+    {
+      "id": "silence",
+      "term": "Silence",
+      "definition": "Trop peu de résultats, alors que des documents existent sans doute.",
+      "detail": "Pour réduire le silence : ajoutez des synonymes avec OU, essayez l’anglais, ou changez d’outil.",
+      "forms": ["silence"]
+    },
+    {
+      "id": "source",
+      "term": "Source",
+      "definition": "Un document sur lequel vous vous appuyez : article, livre, rapport, loi, vidéo.",
+      "detail": "Le DU attend des sources variées : articles, ouvrages de référence, témoignages. Une IA n’est pas une source.",
+      "forms": ["source", "sources"]
+    },
+    {
+      "id": "sudoc",
+      "term": "Sudoc",
+      "definition": "Le catalogue commun des bibliothèques universitaires françaises.",
+      "detail": "Il indique dans quelle bibliothèque se trouve un livre, une revue ou une thèse. C’est une bonne source pour une référence fiable.",
+      "forms": ["Sudoc"]
+    },
+    {
+      "id": "texte-integral",
+      "term": "Texte intégral",
+      "definition": "Le document complet, et pas seulement son résumé.",
+      "detail": "Une base de données ne donne pas toujours le texte intégral. Votre documentaliste peut vous aider à l’obtenir.",
+      "forms": ["texte intégral"]
+    },
+    {
+      "id": "thesaurus",
+      "term": "Thésaurus",
+      "definition": "La liste organisée des mots-clés utilisés par une base de données.",
+      "detail": "Chaque base a le sien. Une recherche écrite pour une base ne se copie donc pas telle quelle dans une autre.",
+      "forms": ["thésaurus"]
+    },
+    {
+      "id": "troncature",
+      "term": "Troncature",
+      "definition": "L’astérisque placé après le début d’un mot, pour trouver toutes ses terminaisons.",
+      "detail": "psychiatr* trouve psychiatre, psychiatrie, psychiatrique. Dans PubMed, il faut au moins quatre lettres avant l’astérisque.",
+      "forms": ["troncature"]
+    },
+    {
+      "id": "zotero",
+      "term": "Zotero",
+      "definition": "Un logiciel gratuit qui garde vos références et fabrique votre bibliographie.",
+      "detail": "Il s’installe sur ordinateur et s’ajoute à votre navigateur et à Word. Sans rien installer, ZoteroBib fait une bibliographie simple en ligne.",
+      "forms": ["Zotero"]
+    }
+  ],
+  "contacts": {
+    "author": {
+      "name": "Dr FENOHASINA T.J. Félicien",
+      "email": "toto-jean-felicien.fenohasina@ch-le-vinatier.fr"
+    },
+    "places": [
+      {
+        "name": "Bibliothèque du Centre ressource de réhabilitation (CRR)",
+        "topics": "Réhabilitation psychosociale, remédiation cognitive, pair-aidance.",
+        "details": "C’est votre premier contact pour le mémoire. Envoyez la référence la plus complète possible : l’équipe regarde comment obtenir le document.",
+        "people": [
+          {
+            "name": "Adresse de la bibliothèque",
+            "email": "bibliotheque-crr@ch-le-vinatier.fr"
+          },
+          {
+            "name": "Mme LONG Aude",
+            "email": "aude.long@ch-le-vinatier.fr"
+          },
+          {
+            "name": "Mme LOTHON Maëva",
+            "email": "maeva.lothon@ch-le-vinatier.fr"
+          }
+        ]
+      },
+      {
+        "name": "Bibliothèque de psychiatrie du Vinatier",
+        "topics": "Psychiatrie, pédopsychiatrie, psychologie, psychanalyse, sciences humaines.",
+        "details": "Bâtiment 314, Agora du pôle Ouest, au sein du tiers-lieu Synapse. Ouverte de 9 h à 12 h et de 13 h à 17 h.",
+        "people": [
+          {
+            "name": "Mme DARTEVEL Anne-Céline",
+            "email": "anne-celine.dartevel@ch-le-vinatier.fr"
+          }
+        ]
+      },
+      {
+        "name": "Centre de documentation des instituts de formation",
+        "topics": "Relation soignant-soigné, soins infirmiers, santé publique, management.",
+        "people": [
+          {
+            "name": "M. GRIFFAULT Henri",
+            "email": "henri.griffault@ch-le-vinatier.fr"
+          }
+        ]
+      },
+      {
+        "name": "Centre de documentation de la Ferme du Vinatier",
+        "topics": "Création artistique et culture, anthropologie, architecture des lieux de soin.",
+        "people": [
+          {
+            "name": "Mme PIGEON Émilie",
+            "email": "emilie.pigeon@ch-le-vinatier.fr"
+          }
+        ]
+      },
+      {
+        "name": "Centre d’information et de documentation du CRA Rhône-Alpes",
+        "topics": "Autisme et troubles du spectre de l’autisme.",
+        "people": [
+          {
+            "name": "M. BELHOUCHAT Paul",
+            "email": "paul.belhouchat@ch-le-vinatier.fr"
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Les clés pour réussir ses recherches biblio (octobre 2026)",
+      "note": "support de Mme DARTEVEL Anne-Céline, Bibliothèque de psychiatrie du Vinatier"
+    },
+    {
+      "title": "Préparer le mémoire du DU : collecte documentaire (promotions 2024-2025 et 2025-2026)",
+      "note": "supports de Mme LONG Aude et Mme LOTHON Maëva, documentalistes au Centre ressource de réhabilitation"
+    },
+    {
+      "title": "Guide bibliographique Norme APA 7e éd. / Zotero 9 et sa foire aux questions (juillet 2026)",
+      "url": "https://portaildoc.univ-lyon1.fr/les-collections/explorer-par-themes/guide-bibliographique-de-la-norme-apa-7th-zotero",
+      "note": "BU Lyon 1 (licence CC BY-NC-ND), référence pour les règles APA de ce site. À consulter pour tous les cas particuliers."
+    },
+    {
+      "title": "Attendus du mémoire et critères d’évaluation du DU de pair-aidance",
+      "note": "Université Lyon 1, Le Vinatier, Centre ressource de réhabilitation"
+    },
+    {
+      "title": "Tutoriels : recherches documentaires et bibliographie",
+      "url": "https://centre-ressource-rehabilitation.org/tutoriels-recherches-documentaires-et-bibliographie",
+      "note": "Centre ressource de réhabilitation"
+    }
+  ],
+  "shortcuts": [
+    {
+      "label": "Je n’ai pas encore de question de recherche",
+      "to": "/outils/atelier-question"
+    },
+    {
+      "label": "Je ne sais pas où chercher",
+      "to": "/outils/quel-outil"
+    },
+    {
+      "label": "J’ai trouvé une référence, je veux la mettre en APA",
+      "to": "/outils/generateur-apa"
+    },
+    {
+      "label": "Une IA m’a donné une référence : existe-t-elle ?",
+      "to": "/outils/verifier-une-reference"
+    },
+    {
+      "label": "Je ne sais pas quels mots taper",
+      "to": "/outils/mes-mots-de-recherche"
+    },
+    {
+      "label": "Je dois déclarer mon usage de l’IA",
+      "to": "/outils/declaration-ia"
+    }
+  ],
+  "navigation": {
+    "brand": "Recherche documentaire et IA",
+    "course": "Parcours",
+    "tools": "Boîte à outils",
+    "glossary": "Glossaire",
+    "help": "Aide"
+  },
+  "tools": {
+    "atelier-question": {
+      "title": "Atelier de question de recherche",
+      "summary": "Répondez à six questions sur votre sujet, et obtenez une première question de recherche."
+    },
+    "constructeur-equation": {
+      "title": "Mes mots de recherche",
+      "summary": "Notez vos mots, et obtenez une recherche prête pour PubMed, Google Scholar et d’autres."
+    },
+    "choisir-outil": {
+      "title": "Quel outil choisir ?",
+      "summary": "Dites ce que vous cherchez, et voyez par où commencer."
+    },
+    "mise-en-forme-apa": {
+      "title": "Mettre ma référence en APA",
+      "summary": "Remplissez quelques champs ou collez un DOI : votre référence APA est prête à copier.",
+      "aliases": ["générateur de références APA", "citation", "bibliographie"]
+    },
+    "verifier-reference": {
+      "title": "Cette référence existe-t-elle ?",
+      "summary": "Vérifiez une référence donnée par une IA avant de vous en servir."
+    },
+    "preparer-prompt": {
+      "title": "Préparer ma demande à une IA",
+      "summary": "Construisez une demande claire avec la méthode ACTIF, sans données sensibles."
+    },
+    "declaration-ia": {
+      "title": "Ma déclaration d’usage de l’IA",
+      "summary": "Préparez le tableau à placer en annexe de votre mémoire."
+    }
+  },
+  "toolGroups": [
+    {
+      "title": "Préparer ma recherche",
+      "tools": ["atelier-question", "constructeur-equation", "choisir-outil"]
+    },
+    {
+      "title": "Citer mes sources",
+      "tools": ["mise-en-forme-apa", "verifier-reference"]
+    },
+    {
+      "title": "Utiliser une IA avec prudence",
+      "tools": ["preparer-prompt", "declaration-ia"]
+    }
+  ],
+  "scenes": {
+    "actif": {
+      "title": "Comment formuler une demande claire à une IA ?",
+      "legend": "Une lettre par partie de la demande : Action, Contexte, Tonalité, Identité, Format. À droite, l’exemple de Sam.",
+      "note": "Sam : cas fictif.",
+      "steps": [
+        {
+          "caption": "A comme Action : que voulez-vous obtenir ? Par exemple, des [[mot-cle|mots-clés]]."
+        },
+        {
+          "caption": "C comme Contexte : parlez de votre mémoire et de votre question."
+        },
+        {
+          "caption": "T comme Tonalité : demandez un langage simple, par exemple."
+        },
+        {
+          "caption": "I comme Identité : donnez un rôle à l’IA, comme celui de documentaliste."
+        },
+        {
+          "caption": "F comme Format : précisez la forme attendue, par exemple un tableau."
+        },
+        {
+          "caption": "Votre demande est prête. Vérifiez qu’elle ne contient aucune donnée sensible."
+        }
+      ],
+      "conclusion": "Une demande en cinq parties, sans aucune donnée sensible."
+    },
+    "anatomie-reference": {
+      "title": "De quoi se compose une référence ?",
+      "legend": "Une ligne par morceau de la référence, avec la question à laquelle il répond.",
+      "steps": [
+        {
+          "caption": "Une référence répond toujours aux mêmes questions. D’abord : qui a écrit ?"
+        },
+        {
+          "caption": "Quand ? L’année vient juste après, entre parenthèses."
+        },
+        {
+          "caption": "Quoi ? C’est le titre du document."
+        },
+        {
+          "caption": "Où ? C’est là que le texte est paru : ici, une revue, son numéro et ses pages."
+        },
+        {
+          "caption": "Enfin, le lien permet de le retrouver en un clic."
+        }
+      ],
+      "conclusion": "Une référence dit qui, quand, quoi et où, avec un lien pour retrouver le document."
+    },
+    "anonymiser": {
+      "title": "Comment anonymiser une note avant de la confier à une IA ?",
+      "legend": "En couleur : les informations remplacées par des termes plus généraux.",
+      "note": "Sam et la note : cas fictif.",
+      "steps": [
+        {
+          "caption": "Voici une note fictive. Sam aimerait l’aide d’une IA, mais pas dans cet état."
+        },
+        {
+          "caption": "D’abord, le nom. Même une initiale peut suffire à reconnaître quelqu’un."
+        },
+        {
+          "caption": "L’âge exact devient une tranche d’âge."
+        },
+        {
+          "caption": "Le lieu et la date deviennent généraux."
+        },
+        {
+          "caption": "Le métier rare disparaît, car il rend la personne reconnaissable."
+        },
+        {
+          "caption": "Dernière question : quelqu’un qui la connaît pourrait-il la reconnaître ? Si le doute reste, on n’envoie rien."
+        }
+      ],
+      "conclusion": "Si quelqu’un pourrait reconnaître la personne, on n’envoie rien."
+    },
+    "bruit-silence": {
+      "title": "Trop de résultats, ou presque rien : que faire ?",
+      "legend": "Chaque carré : un résultat. En couleur : les résultats utiles.",
+      "note": "Chiffres illustratifs.",
+      "steps": [
+        {
+          "caption": "Une recherche trop large donne du [[bruit|bruit]] : beaucoup de résultats, mais peu d’utiles."
+        },
+        {
+          "caption": "Pour réduire le bruit, on resserre : ET, guillemets, filtre de date."
+        },
+        {
+          "caption": "À l’inverse, une recherche trop étroite donne du [[silence|silence]] : presque rien."
+        },
+        {
+          "caption": "Pour réduire le silence, on élargit : OU, synonymes, anglais, autre outil."
+        },
+        {
+          "caption": "On ajuste ainsi plusieurs fois, jusqu’à obtenir des résultats vraiment utiles."
+        }
+      ],
+      "conclusion": "Trop de bruit : on resserre. Trop de silence : on élargit. On ajuste jusqu’à des résultats utiles."
+    },
+    "cairn-lyon1": {
+      "title": "Comment ouvrir Cairn avec son compte Lyon 1 ?",
+      "legend": "Écrans du portail de Lyon 1, puis de Cairn.",
+      "note": "Sam : cas fictif. Écrans redessinés et simplifiés, identifiants fictifs.",
+      "steps": [
+        {
+          "caption": "Sam ouvre le portail des bibliothèques de Lyon 1, puis la bibliothèque en ligne."
+        },
+        {
+          "caption": "Sam y trouve Cairn, dans la liste des ressources."
+        },
+        {
+          "caption": "Une page demande de se connecter avec son compte Lyon 1."
+        },
+        {
+          "caption": "Cairn s’ouvre, et Sam tape son mot de recherche."
+        },
+        {
+          "caption": "Quand un texte est accessible, Sam peut le lire en entier."
+        }
+      ],
+      "conclusion": "Par le portail de Lyon 1, Cairn ouvre ses textes intégraux."
+    },
+    "carte-mentale": {
+      "title": "Comment trouver des pistes avec une carte mentale ?",
+      "legend": "Au centre, le sujet de Sam, et quatre branches autour. Encadrés rouges : les mots que Sam retient.",
+      "note": "Sam : cas fictif.",
+      "steps": [
+        {
+          "caption": "Sam écrit son sujet au milieu de la feuille."
+        },
+        {
+          "caption": "Sam trace quatre branches : le sujet, les personnes, les outils, le contexte."
+        },
+        {
+          "caption": "Sur chaque branche, Sam ajoute des mots, comme ils viennent, sans les trier."
+        },
+        {
+          "caption": "Sam relit et encadre les mots qui l’intéressent le plus : ce sont ses pistes de lecture."
+        }
+      ],
+      "conclusion": "Une carte mentale fait sortir des idées, puis des pistes de lecture."
+    },
+    "citer-texte-liste": {
+      "title": "Comment relier une citation et sa référence ?",
+      "legend": "À gauche, le texte et ses citations. À droite, la bibliographie. En rouge : la première lettre, qui donne l’ordre de la liste.",
+      "steps": [
+        {
+          "caption": "Dans votre texte, chaque idée empruntée porte une citation : le nom et l’année."
+        },
+        {
+          "caption": "Cette citation renvoie à une ligne de votre [[bibliographie|bibliographie]]."
+        },
+        {
+          "caption": "La liste est rangée par ordre alphabétique, selon le premier auteur."
+        },
+        {
+          "caption": "Toute citation a sa ligne dans la liste, et la liste ne contient que des documents cités."
+        }
+      ],
+      "conclusion": "Chaque citation du texte a sa ligne dans la bibliographie, rangée par ordre alphabétique."
+    },
+    "cycle-ia": {
+      "title": "Où une IA peut-elle aider dans un mémoire ?",
+      "legend": "Autour, ce qu’une IA peut faire. Au centre, vous, qui décidez de ce que vous gardez.",
+      "steps": [
+        {
+          "caption": "Vous pouvez vous faire aider pour trouver des idées."
+        },
+        {
+          "caption": "L’IA peut vous aider à repérer des articles. Vérifiez qu’ils existent."
+        },
+        {
+          "caption": "Elle peut résumer un texte. Lisez vous-même ceux qui comptent vraiment."
+        },
+        {
+          "caption": "Elle peut proposer un plan. C’est vous qui décidez de votre fil conducteur."
+        },
+        {
+          "caption": "Elle peut vous aider à reformuler. Le texte final doit rester le vôtre."
+        },
+        {
+          "caption": "Elle peut corriger votre français. Vous acceptez ou refusez chaque correction."
+        },
+        {
+          "caption": "À chaque étape, c’est vous qui vérifiez ce qu’elle propose, et qui décidez de ce que vous gardez."
+        }
+      ],
+      "conclusion": "Une IA peut aider à chaque étape, mais c’est vous qui vérifiez et qui décidez."
+    },
+    "entonnoir": {
+      "title": "Comment resserrer un sujet trop large ?",
+      "legend": "Chaque bande précise le sujet de Sam. En bas, la question qui en sort.",
+      "note": "Sam : cas fictif.",
+      "steps": [
+        {
+          "caption": "Au départ, Sam a un sujet très large : la pair-aidance. Trop large pour un mémoire de 25 à 30 pages."
+        },
+        {
+          "caption": "Sam choisit d’abord un domaine bien connu : l’addictologie, son lieu de travail."
+        },
+        {
+          "caption": "Puis Sam précise le cadre : le travail au sein d’une équipe."
+        },
+        {
+          "caption": "Enfin, Sam choisit un moment : l’arrivée dans cette équipe, et les premiers mois qui suivent."
+        },
+        {
+          "caption": "Sam a maintenant une question précise : elle dit quoi chercher, et quoi lire."
+        }
+      ],
+      "conclusion": "Un domaine, un cadre, un moment : le sujet devient une question précise."
+    },
+    "et-ou-sauf": {
+      "title": "Que changent ET, OU et SAUF ?",
+      "legend": "Chaque cercle : les documents qui contiennent un mot. En couleur : les documents gardés.",
+      "steps": [
+        {
+          "caption": "Voici deux tas de documents : ceux sur la pair-aidance, et ceux sur l’addictologie."
+        },
+        {
+          "caption": "Avec ET, vous gardez seulement les documents qui parlent des deux. La recherche se resserre."
+        },
+        {
+          "caption": "Avec OU, vous gardez tout ce qui parle de l’un ou de l’autre. La recherche s’élargit."
+        },
+        {
+          "caption": "Avec SAUF, vous retirez les documents qui parlent du second mot."
+        }
+      ],
+      "conclusion": "ET resserre la recherche, OU l’élargit, SAUF retire un mot."
+    },
+    "fiabilite": {
+      "title": "Comment savoir si un document est fiable ?",
+      "legend": "À gauche, ce que l’on regarde dans le document. À droite, la question à se poser.",
+      "steps": [
+        {
+          "caption": "Vous avez trouvé un document. Avant de l’utiliser, posez-lui quatre questions."
+        },
+        {
+          "caption": "Qui l’a écrit ? L’auteur est-il nommé, et quelle est son expérience ?"
+        },
+        {
+          "caption": "Quand a-t-il été écrit ? Le document est-il encore à jour ?"
+        },
+        {
+          "caption": "Où a-t-il été publié ? Dans une revue, sur un site officiel, sur un blog ?"
+        },
+        {
+          "caption": "Pourquoi a-t-il été écrit ? Pour informer, convaincre ou vendre ?"
+        }
+      ],
+      "conclusion": "Qui, quand, où, pourquoi : quatre questions avant d’utiliser un document."
+    },
+    "guillemets-asterisque": {
+      "title": "À quoi servent les guillemets et l’astérisque ?",
+      "legend": "En haut, ce que l’on tape. En couleur, les mots trouvés dans le document.",
+      "steps": [
+        {
+          "caption": "Sans guillemets, l’outil peut trouver vos mots éparpillés dans le document."
+        },
+        {
+          "caption": "Avec des guillemets, il cherche ces mots collés, dans cet ordre."
+        },
+        {
+          "caption": "L’astérisque, lui, remplace la fin d’un mot."
+        },
+        {
+          "caption": "Ainsi, psychiatr* trouve psychiatre, psychiatrie et psychiatrique."
+        }
+      ],
+      "conclusion": "Les guillemets gardent les mots ensemble. L’astérisque trouve toutes les fins d’un mot."
+    },
+    "hallucination": {
+      "title": "Pourquoi vérifier une référence donnée par une IA ?",
+      "legend": "Coche : l’article existe. Croix : il est inventé. Point d’interrogation : il existe, mais ne dit pas ce qu’affirme l’IA.",
+      "note": "Sam : cas fictif. Articles fictifs.",
+      "steps": [
+        {
+          "caption": "Sam demande à une IA trois articles sur son sujet."
+        },
+        {
+          "caption": "L’IA répond avec assurance : auteurs, titre, revue, année."
+        },
+        {
+          "caption": "Sam vérifie le premier article : il existe bien."
+        },
+        {
+          "caption": "Le deuxième est introuvable. Il a été inventé, et il semblait pourtant très crédible."
+        },
+        {
+          "caption": "Le troisième existe, mais il ne dit pas ce que l’IA affirme."
+        },
+        {
+          "caption": "Sur les trois articles, Sam ne garde que le premier, et le lit avant de le citer."
+        }
+      ],
+      "conclusion": "On vérifie chaque référence, et on lit le document avant de le citer."
+    },
+    "imrad": {
+      "title": "Comment est construit un article ?",
+      "legend": "Les quatre parties d’un article, sous son résumé. Numéros rouges : l’ordre de lecture conseillé.",
+      "steps": [
+        {
+          "caption": "La plupart des articles suivent le même plan, en quatre parties."
+        },
+        {
+          "caption": "L’introduction explique pourquoi cette recherche a été faite."
+        },
+        {
+          "caption": "La méthode dit comment : avec qui, où, de quelle façon."
+        },
+        {
+          "caption": "Les résultats présentent ce qui a été trouvé."
+        },
+        {
+          "caption": "La discussion dit ce qu’il faut en retenir, et quelles sont les limites."
+        },
+        {
+          "caption": "Ordre de lecture conseillé : le résumé, puis la discussion, puis la méthode."
+        }
+      ],
+      "conclusion": "Un article suit quatre parties. Lisez d’abord le résumé, puis la discussion, puis la méthode."
+    },
+    "mot-suivant": {
+      "title": "Comment une IA écrit-elle ?",
+      "legend": "En haut, la phrase qui s’écrit. Barres : les mots possibles ensuite ; plus la barre est longue, plus le mot est probable.",
+      "steps": [
+        {
+          "caption": "Une IA reçoit le début d’une phrase."
+        },
+        {
+          "caption": "Elle calcule quels mots pourraient venir ensuite, d’après tous les textes qu’elle a vus."
+        },
+        {
+          "caption": "Elle choisit un mot probable, l’ajoute, et recommence."
+        },
+        {
+          "caption": "Mot après mot, le texte s’écrit. À aucun moment, elle ne vérifie si c’est vrai."
+        }
+      ],
+      "conclusion": "Une IA choisit des mots probables. Elle ne vérifie jamais si c’est vrai."
+    },
+    "pubmed": {
+      "title": "Comment faire une première recherche sur PubMed ?",
+      "legend": "Écran de PubMed. Encadrés rouges : ce que Sam utilise.",
+      "note": "Sam : cas fictif. Écran redessiné et simplifié.",
+      "steps": [
+        {
+          "caption": "Sam ouvre PubMed et tape \"peer support\"[tiab]. [tiab] cherche dans le titre et le résumé."
+        },
+        {
+          "caption": "Les résultats s’affichent, en anglais."
+        },
+        {
+          "caption": "À gauche, Sam coche le filtre Free full text pour voir les textes gratuits."
+        },
+        {
+          "caption": "Sam garde les dix dernières années, avec le filtre de dates."
+        },
+        {
+          "caption": "Le bouton Cite donne la référence en [[apa|APA]]. Sam vérifie les majuscules."
+        }
+      ],
+      "conclusion": "Des mots anglais, deux filtres, puis le bouton Cite : la référence reste à vérifier."
+    },
+    "qqoqcp": {
+      "title": "Quelles questions poser à son sujet ?",
+      "legend": "Autour, les six questions. Au centre, la réponse de Sam à chacune.",
+      "note": "Sam : cas fictif.",
+      "steps": [
+        {
+          "caption": "Sam part de son sujet, et lui pose une première question : quoi ? Ici, la place de la pair-aidance."
+        },
+        {
+          "caption": "Qui est concerné ? Une personne pair-aidante, et l’équipe soignante."
+        },
+        {
+          "caption": "Où cela se passe-t-il ? Dans un service d’addictologie."
+        },
+        {
+          "caption": "Quand ? Dans les premiers mois, après l’arrivée dans l’équipe."
+        },
+        {
+          "caption": "Comment l’aborder ? À partir de ce que vivent les personnes."
+        },
+        {
+          "caption": "Pourquoi est-ce important ? Pour aider les équipes à mieux accueillir les pair-aidants."
+        },
+        {
+          "caption": "Avec ces six réponses, le sujet de Sam est déjà beaucoup plus précis."
+        }
+      ],
+      "conclusion": "Quoi, qui, où, quand, comment, pourquoi : six réponses suffisent pour préciser un sujet."
+    },
+    "reference-piste": {
+      "title": "À quoi sert une référence ?",
+      "legend": "À gauche, une page du mémoire de Sam. Flèches : le chemin d’un lecteur, de la citation jusqu’à l’article.",
+      "note": "Sam : cas fictif.",
+      "steps": [
+        {
+          "caption": "Dans son mémoire, Sam présente une idée, et ajoute (Castro, 2020) juste après."
+        },
+        {
+          "caption": "À la fin du mémoire, la [[bibliographie|bibliographie]] donne la référence complète de ce document."
+        },
+        {
+          "caption": "Grâce à cette référence, un lecteur peut retrouver l’article et le lire à son tour."
+        },
+        {
+          "caption": "En suivant les flèches, n’importe quel lecteur va de la citation à la bibliographie, puis à l’article."
+        }
+      ],
+      "conclusion": "Une référence permet à tout lecteur de retrouver le document cité."
+    },
+    "scholar": {
+      "title": "Comment régler et utiliser Google Scholar ?",
+      "legend": "Écran de Google Scholar. Encadrés rouges : les liens que Sam utilise.",
+      "note": "Sam : cas fictif. Écran redessiné et simplifié, chiffres illustratifs.",
+      "steps": [
+        {
+          "caption": "Sam ouvre Google Scholar, puis le menu des paramètres."
+        },
+        {
+          "caption": "Dans « Liens vers des bibliothèques », Sam ajoute Lyon 1."
+        },
+        {
+          "caption": "Sam lance sa recherche, et lit les premiers résultats."
+        },
+        {
+          "caption": "Sous un résultat, « Cité par » mène à des travaux plus récents sur le même sujet."
+        },
+        {
+          "caption": "Le bouton « Citer » donne la référence en [[apa|APA]]. Il faudra la relire."
+        }
+      ],
+      "conclusion": "Lyon 1 dans les réglages, « Cité par » pour des travaux plus récents, « Citer » pour la référence, à relire."
+    },
+    "semantic-scholar": {
+      "title": "Comment explorer un sujet avec Semantic Scholar ?",
+      "legend": "Écran de Semantic Scholar. Encadrés rouges : ce que Sam regarde.",
+      "note": "Sam : cas fictif. Écran redessiné et simplifié, chiffres illustratifs.",
+      "steps": [
+        {
+          "caption": "Sam tape sa recherche en anglais, avec des guillemets."
+        },
+        {
+          "caption": "Chaque résultat indique combien de fois il a été cité."
+        },
+        {
+          "caption": "Dans certains domaines, un résumé en une ligne, noté TLDR, aide à voir de quoi parle l’article."
+        },
+        {
+          "caption": "Le bouton Cite donne la référence en [[apa|APA]]. Reste à ouvrir l’article pour le vérifier."
+        }
+      ],
+      "conclusion": "Le nombre de citations et le résumé court aident à choisir. L’article reste à lire."
+    },
+    "six-etapes": {
+      "title": "Quelles sont les étapes d’une recherche ?",
+      "legend": "Une case par étape, dans l’ordre. Flèche rouge : le retour en arrière.",
+      "steps": [
+        {
+          "caption": "D’abord, votre question : que voulez-vous comprendre ?"
+        },
+        {
+          "caption": "Ensuite, vous choisissez les mots qui décrivent votre question."
+        },
+        {
+          "caption": "Puis vous décidez où chercher : une bibliothèque, une [[base-de-donnees|base de données]], un [[moteur-de-recherche|moteur de recherche]]."
+        },
+        {
+          "caption": "Vous repérez les documents utiles, et vous obtenez le texte complet."
+        },
+        {
+          "caption": "Vous les triez : sont-ils fiables ? Répondent-ils à votre question ?"
+        },
+        {
+          "caption": "Enfin, vous citez dans votre mémoire ce que vous avez utilisé."
+        },
+        {
+          "caption": "Souvent, on revient à une étape précédente, pour reformuler la question ou changer de mots."
+        }
+      ],
+      "conclusion": "Une recherche suit six étapes, et l’on revient souvent en arrière pour ajuster."
+    },
+    "traduire-mesh": {
+      "title": "Comment trouver le terme anglais exact ?",
+      "legend": "Écran de HeTOP. Encadré rouge : le terme anglais que Sam reprend.",
+      "note": "Sam : cas fictif. Écran redessiné et simplifié.",
+      "steps": [
+        {
+          "caption": "Sam ouvre HeTOP, un dictionnaire médical en plusieurs langues, et tape : stigmatisation."
+        },
+        {
+          "caption": "Le site propose le terme officiel."
+        },
+        {
+          "caption": "Juste en dessous, Sam trouve sa version anglaise : Social Stigma."
+        },
+        {
+          "caption": "Sam peut maintenant utiliser ce terme dans PubMed."
+        }
+      ],
+      "conclusion": "HeTOP donne le terme officiel en français et sa traduction anglaise, à utiliser dans PubMed."
+    },
+    "zotero": {
+      "title": "Comment Zotero aide-t-il à citer ?",
+      "legend": "Écrans du navigateur, de Zotero et de Word.",
+      "note": "Sam : cas fictif. Écrans redessinés et simplifiés.",
+      "steps": [
+        {
+          "caption": "Sam ouvre un article dans son navigateur."
+        },
+        {
+          "caption": "Un clic sur le bouton de [[zotero|Zotero]] enregistre la référence."
+        },
+        {
+          "caption": "Sam la retrouve dans sa bibliothèque Zotero, avec les autres."
+        },
+        {
+          "caption": "Dans Word, Sam insère la citation en deux clics."
+        },
+        {
+          "caption": "Zotero écrit la [[bibliographie|bibliographie]] tout seul. Il reste à la relire."
+        }
+      ],
+      "conclusion": "Zotero enregistre la référence, l’insère dans le texte et écrit la bibliographie. Il reste à la relire."
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Accueil",
+      "introduction": "Pour la recherche documentaire du mémoire : trouver sa question, chercher, trier, citer en APA, et utiliser l’IA avec prudence.",
+      "shortcutsHeading": "Un point précis vous bloque ?",
+      "courseHeading": "Le parcours, section par section",
+      "courseIntroduction": "Suivez les sections dans l’ordre si vous débutez, ou allez directement à celle qui vous aide aujourd’hui. Chaque tuile se colore au fil de votre lecture."
+    },
+    "help": {
+      "title": "Qui peut m’aider ?",
+      "introduction": "Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie. Écrivez-leur dès qu’une étape vous bloque.",
+      "universityHeading": "À l’Université Lyon 1",
+      "universityIntroduction": "Le portail des bibliothèques propose des ressources à distance, des tutoriels et des ateliers Zotero.",
+      "universityLinks": [
+        {
+          "label": "Portail des bibliothèques de Lyon 1",
+          "url": "https://portaildoc.univ-lyon1.fr/"
+        },
+        {
+          "label": "Ateliers Zotero",
+          "url": "https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero"
+        }
+      ],
+      "searchDescription": "Les documentalistes et les bibliothèques qui peuvent vous accompagner."
+    },
+    "sources": {
+      "title": "Sources",
+      "introduction": "Ce support a été réécrit à partir des documents suivants.",
+      "searchDescription": "Les documents sur lesquels s’appuie ce support."
+    },
+    "glossary": {
+      "title": "Glossaire",
+      "introduction": "Les mots de la recherche, expliqués simplement.",
+      "filterLabel": "Filtrer cette liste",
+      "empty": "Ce mot n’est pas encore dans le glossaire. Essayez un autre mot, plus court."
+    },
+    "tools": {
+      "title": "Boîte à outils",
+      "introduction": "Que voulez-vous faire ? Ces outils fonctionnent dans votre navigateur : ce que vous écrivez reste sur votre appareil.",
+      "searchDescription": "Tous les outils du site, rangés selon ce que vous voulez faire."
+    },
+    "about": {
+      "title": "À propos et confidentialité",
+      "authorsHeading": "Qui a fait ce support ?",
+      "authorsLabel": "Conception",
+      "sources": "Ce support s’appuie sur les ressources du DU et des bibliothèques partenaires, créditées sur la page [Sources](/sources). Pour signaler une erreur :",
+      "privacyHeading": "Vos données",
+      "privacySummary": "Pas de compte, pas de publicité, pas de mesure d’audience, pas de cookie.",
+      "localBeforeDisplay": "Votre progression, vos réglages et votre liste de références restent dans le navigateur de cet appareil. Nous n’y avons pas accès. Sur un poste partagé, pensez à les effacer depuis le bouton",
+      "localAfterDisplay": ".",
+      "crossref": "Si vous collez un DOI ou un titre dans un outil, votre navigateur interroge [Crossref](https://www.crossref.org/), une base internationale de références. Seul ce texte est envoyé : n’y mettez jamais de nom de personne accompagnée ni d’information de santé.",
+      "hosting": "Le site est hébergé par [GitHub Pages](https://docs.github.com/fr/pages), qui peut enregistrer des données techniques de connexion.",
+      "accessibilityHeading": "Accessibilité",
+      "accessibilityBeforeDisplay": "Le site se lit au clavier, sur téléphone et avec un lecteur d’écran. Le bouton",
+      "accessibilityAfterDisplay": "permet d’agrandir le texte, de choisir une police plus confortable (OpenDyslexic), de changer les couleurs ou de réduire les mouvements. Chaque animation a son texte complet. Un problème ? Écrivez-nous à l’adresse ci-dessus.",
+      "updateHeading": "Mise à jour",
+      "updateBeforeDate": "Les outils en ligne changent vite. Les liens et les descriptions ont été vérifiés le",
+      "searchDescription": "Qui a conçu ce support, et ce que deviennent vos données.",
+      "searchKeywords": "affichage taille du texte police dyslexique OpenDyslexic couleurs thème sombre mouvements lecteur d’écran"
+    }
+  }
+}

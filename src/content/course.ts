@@ -1,22 +1,8 @@
-import { citerSection } from './sections/citer';
-import { commencerSection } from './sections/commencer';
-import { iaSection } from './sections/ia';
-import { motsSection } from './sections/mots';
-import { ouChercherSection } from './sections/ouChercher';
-import { questionSection } from './sections/question';
-import { trierSection } from './sections/trier';
+import { editorial } from './editorial';
 import type { Lesson, Section } from './types';
 
 /** L'ordre conseillé. Chaque section se lit aussi seule. */
-export const course: readonly Section[] = [
-  commencerSection,
-  questionSection,
-  motsSection,
-  ouChercherSection,
-  trierSection,
-  citerSection,
-  iaSection,
-];
+export const course: readonly Section[] = editorial.sections;
 
 export function findSection(slug: string | undefined): Section | undefined {
   return course.find((section) => section.slug === slug);

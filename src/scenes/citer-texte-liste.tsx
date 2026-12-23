@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Arrow, Card, Label, Lines, sceneColor, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -104,26 +105,7 @@ function CitationListVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'citer-texte-liste',
-  title: 'Comment relier une citation et sa référence ?',
-  legend:
-    'À gauche, le texte et ses citations. À droite, la bibliographie. En rouge : la première lettre, qui donne l’ordre de la liste.',
-  steps: [
-    {
-      caption: 'Dans votre texte, chaque idée empruntée porte une citation : le nom et l’année.',
-    },
-    {
-      caption: 'Cette citation renvoie à une ligne de votre [[bibliographie|bibliographie]].',
-    },
-    {
-      caption: 'La liste est rangée par ordre alphabétique, selon le premier auteur.',
-    },
-    {
-      caption:
-        'Toute citation a sa ligne dans la liste, et la liste ne contient que des documents cités.',
-    },
-  ],
-  conclusion:
-    'Chaque citation du texte a sa ligne dans la bibliographie, rangée par ordre alphabétique.',
+  ...editorial.scenes['citer-texte-liste'],
   Visual: CitationListVisual,
 };
 

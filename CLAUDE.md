@@ -12,7 +12,8 @@ français. Voir `docs/PLAN.md` pour les décisions et les règles de rédaction.
 
 ## Organisation
 
-- `src/content/` : le contenu, en données pures. Pour corriger un texte, on édite ici.
+- `src/content/editorial.json` : les données éditoriales et leur version.
+- `src/content/editorial.schema.json` : le format contrôlé avant le build.
 - `src/features/` : une fonctionnalité par dossier. La logique pure et testée est séparée des composants.
 - `src/scenes/` : une animation par fichier, dessinée avec `features/scene-player/kit.tsx`.
 - `src/shared/` : utilitaires et composants d'interface communs.

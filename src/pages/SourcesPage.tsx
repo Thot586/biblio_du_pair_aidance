@@ -1,15 +1,18 @@
+import { editorial } from '@/content/editorial';
 import { CREDITS } from '@/content/sources';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
 import styles from './SimplePage.module.css';
 
+const page = editorial.pages.sources;
+
 export function SourcesPage() {
-  usePageTitle('Sources');
+  usePageTitle(page.title);
 
   return (
     <article className={styles.page}>
-      <h1>Sources</h1>
-      <p>Ce support a été réécrit à partir des documents suivants.</p>
+      <h1>{page.title}</h1>
+      <p>{page.introduction}</p>
       <ul className={styles.list}>
         {CREDITS.map((credit) => (
           <li key={credit.title}>

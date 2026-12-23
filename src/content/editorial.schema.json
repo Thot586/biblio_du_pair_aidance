@@ -1,0 +1,1393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contenu éditorial du DU de pair-aidance",
+  "description": "Version 1. Les blocs et contenus sont des données. Les moteurs des scènes et des outils sont fournis par le site React.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/text"
+        },
+        "fullTitle": {
+          "$ref": "#/$defs/text"
+        },
+        "shortTitle": {
+          "$ref": "#/$defs/text"
+        },
+        "lastChecked": {
+          "$ref": "#/$defs/text"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": ["title", "subtitle", "fullTitle", "shortTitle", "lastChecked", "authors"]
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "contacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/person"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "topics": {
+                "$ref": "#/$defs/text"
+              },
+              "details": {
+                "$ref": "#/$defs/text"
+              },
+              "people": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "$ref": "#/$defs/person"
+                }
+              }
+            },
+            "required": ["name", "topics", "people"]
+          }
+        }
+      },
+      "required": ["author", "places"]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 150,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "url": {
+            "$ref": "#/$defs/address"
+          },
+          "note": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": ["title"]
+      }
+    },
+    "shortcuts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "to": {
+            "$ref": "#/$defs/address"
+          }
+        },
+        "required": ["label", "to"]
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "$ref": "#/$defs/text"
+        },
+        "course": {
+          "$ref": "#/$defs/text"
+        },
+        "tools": {
+          "$ref": "#/$defs/text"
+        },
+        "glossary": {
+          "$ref": "#/$defs/text"
+        },
+        "help": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["brand", "course", "tools", "glossary", "help"]
+    },
+    "pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "home": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "shortcutsHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "courseHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "courseIntroduction": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "title",
+            "introduction",
+            "shortcutsHeading",
+            "courseHeading",
+            "courseIntroduction"
+          ]
+        },
+        "help": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "universityHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "universityIntroduction": {
+              "$ref": "#/$defs/text"
+            },
+            "universityLinks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 30,
+              "items": {
+                "$ref": "#/$defs/link"
+              }
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "title",
+            "introduction",
+            "universityHeading",
+            "universityIntroduction",
+            "universityLinks",
+            "searchDescription"
+          ]
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["title", "introduction", "searchDescription"]
+        },
+        "glossary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "filterLabel": {
+              "$ref": "#/$defs/text"
+            },
+            "empty": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["title", "introduction", "filterLabel", "empty"]
+        },
+        "tools": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["title", "introduction", "searchDescription"]
+        },
+        "about": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "authorsHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "authorsLabel": {
+              "$ref": "#/$defs/text"
+            },
+            "sources": {
+              "$ref": "#/$defs/text"
+            },
+            "privacyHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "privacySummary": {
+              "$ref": "#/$defs/text"
+            },
+            "localBeforeDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "localAfterDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "crossref": {
+              "$ref": "#/$defs/text"
+            },
+            "hosting": {
+              "$ref": "#/$defs/text"
+            },
+            "accessibilityHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "accessibilityBeforeDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "accessibilityAfterDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "updateHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "updateBeforeDate": {
+              "$ref": "#/$defs/text"
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            },
+            "searchKeywords": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "title",
+            "authorsHeading",
+            "authorsLabel",
+            "sources",
+            "privacyHeading",
+            "privacySummary",
+            "localBeforeDisplay",
+            "localAfterDisplay",
+            "crossref",
+            "hosting",
+            "accessibilityHeading",
+            "accessibilityBeforeDisplay",
+            "accessibilityAfterDisplay",
+            "updateHeading",
+            "updateBeforeDate",
+            "searchDescription",
+            "searchKeywords"
+          ]
+        }
+      },
+      "required": ["home", "help", "sources", "glossary", "tools", "about"]
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "atelier-question": {
+          "$ref": "#/$defs/toolText"
+        },
+        "constructeur-equation": {
+          "$ref": "#/$defs/toolText"
+        },
+        "choisir-outil": {
+          "$ref": "#/$defs/toolText"
+        },
+        "mise-en-forme-apa": {
+          "$ref": "#/$defs/toolText"
+        },
+        "verifier-reference": {
+          "$ref": "#/$defs/toolText"
+        },
+        "preparer-prompt": {
+          "$ref": "#/$defs/toolText"
+        },
+        "declaration-ia": {
+          "$ref": "#/$defs/toolText"
+        }
+      },
+      "required": [
+        "atelier-question",
+        "constructeur-equation",
+        "choisir-outil",
+        "mise-en-forme-apa",
+        "verifier-reference",
+        "preparer-prompt",
+        "declaration-ia"
+      ]
+    },
+    "toolGroups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "tools": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 7,
+            "items": {
+              "$ref": "#/$defs/toolId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": ["title", "tools"]
+      }
+    },
+    "scenes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actif": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "anatomie-reference": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "anonymiser": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "bruit-silence": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "cairn-lyon1": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "carte-mentale": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "citer-texte-liste": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "cycle-ia": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7
+                }
+              }
+            }
+          ]
+        },
+        "entonnoir": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "et-ou-sauf": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "fiabilite": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "guillemets-asterisque": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "hallucination": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "imrad": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "mot-suivant": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "pubmed": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "qqoqcp": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7
+                }
+              }
+            }
+          ]
+        },
+        "reference-piste": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "scholar": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "semantic-scholar": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "six-etapes": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7
+                }
+              }
+            }
+          ]
+        },
+        "traduire-mesh": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "zotero": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "actif",
+        "anatomie-reference",
+        "anonymiser",
+        "bruit-silence",
+        "cairn-lyon1",
+        "carte-mentale",
+        "citer-texte-liste",
+        "cycle-ia",
+        "entonnoir",
+        "et-ou-sauf",
+        "fiabilite",
+        "guillemets-asterisque",
+        "hallucination",
+        "imrad",
+        "mot-suivant",
+        "pubmed",
+        "qqoqcp",
+        "reference-piste",
+        "scholar",
+        "semantic-scholar",
+        "six-etapes",
+        "traduire-mesh",
+        "zotero"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "site",
+    "sections",
+    "glossary",
+    "contacts",
+    "sources",
+    "shortcuts",
+    "navigation",
+    "pages",
+    "tools",
+    "toolGroups",
+    "scenes"
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000,
+      "pattern": "\\S"
+    },
+    "slug": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "address": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^(?:https?://[^\\s\\\\<>]+|mailto:[^\\s\\\\<>]+|/(?!/)[^\\s\\\\<>]*)$"
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/address"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["label", "url"]
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "pattern": "^[a-zA-Z0-9._%+\\x2D]+@[a-zA-Z0-9.\\x2D]+\\.[a-zA-Z]{2,}$"
+        }
+      },
+      "required": ["name", "email"]
+    },
+    "toolId": {
+      "enum": [
+        "atelier-question",
+        "constructeur-equation",
+        "choisir-outil",
+        "mise-en-forme-apa",
+        "verifier-reference",
+        "preparer-prompt",
+        "declaration-ia"
+      ]
+    },
+    "sceneId": {
+      "enum": [
+        "actif",
+        "anatomie-reference",
+        "anonymiser",
+        "bruit-silence",
+        "cairn-lyon1",
+        "carte-mentale",
+        "citer-texte-liste",
+        "cycle-ia",
+        "entonnoir",
+        "et-ou-sauf",
+        "fiabilite",
+        "guillemets-asterisque",
+        "hallucination",
+        "imrad",
+        "mot-suivant",
+        "pubmed",
+        "qqoqcp",
+        "reference-piste",
+        "scholar",
+        "semantic-scholar",
+        "six-etapes",
+        "traduire-mesh",
+        "zotero"
+      ]
+    },
+    "toolText": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 25,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["title", "summary"]
+    },
+    "sceneText": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "legend": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "caption": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": ["caption"]
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["title", "legend", "steps", "conclusion"]
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "paragraph"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "text"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "heading"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "text"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "list"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 60,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "ordered": {
+              "type": "boolean"
+            }
+          },
+          "required": ["kind", "items"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "callout"
+            },
+            "tone": {
+              "enum": ["tip", "warning", "example", "rule"]
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "text": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 60,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              ]
+            }
+          },
+          "required": ["kind", "tone", "title", "text"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "more"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "blocks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/$defs/block"
+              }
+            }
+          },
+          "required": ["kind", "title", "blocks"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "scene"
+            },
+            "scene": {
+              "$ref": "#/$defs/sceneId"
+            }
+          },
+          "required": ["kind", "scene"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "tool"
+            },
+            "tool": {
+              "$ref": "#/$defs/toolId"
+            }
+          },
+          "required": ["kind", "tool"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "links"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "links": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 60,
+              "items": {
+                "$ref": "#/$defs/link"
+              }
+            }
+          },
+          "required": ["kind", "links"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "display"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "label"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "table"
+            },
+            "caption": {
+              "$ref": "#/$defs/text"
+            },
+            "headers": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          },
+          "required": ["kind", "caption", "headers", "rows"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "compare"
+            },
+            "before": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/text"
+                },
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": ["label", "text"]
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/text"
+                },
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": ["label", "text"]
+            },
+            "why": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "before", "after"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "reference"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "reference": {
+              "$ref": "#/$defs/text"
+            },
+            "inText": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "reference"]
+        }
+      ]
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "takeaways": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": ["slug", "question", "summary", "minutes", "blocks", "takeaways"]
+    },
+    "quizQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9À-ÖØ-öø-ÿ]+(?:[-_][a-zA-Z0-9À-ÖØ-öø-ÿ]+)*$",
+          "maxLength": 100
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "correct": {
+                "type": "boolean"
+              },
+              "feedback": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": ["text", "correct", "feedback"]
+          }
+        }
+      },
+      "required": ["id", "prompt", "choices"]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "shortTitle": {
+          "$ref": "#/$defs/text"
+        },
+        "promise": {
+          "$ref": "#/$defs/text"
+        },
+        "lessons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/lesson"
+          }
+        },
+        "quiz": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 60,
+          "items": {
+            "$ref": "#/$defs/quizQuestion"
+          }
+        }
+      },
+      "required": ["id", "slug", "question", "shortTitle", "promise", "lessons", "quiz"]
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "term": {
+          "$ref": "#/$defs/text"
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "detail": {
+          "$ref": "#/$defs/text"
+        },
+        "forms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": ["id", "term", "definition", "detail", "forms"]
+    }
+  }
+}

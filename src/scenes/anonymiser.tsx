@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Card, Label, lerp, sceneColor, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -98,31 +99,7 @@ function AnonymizeVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'anonymiser',
-  title: 'Comment anonymiser une note avant de la confier à une IA ?',
-  legend: 'En couleur : les informations remplacées par des termes plus généraux.',
-  note: 'Sam et la note : cas fictif.',
-  steps: [
-    {
-      caption: 'Voici une note fictive. Sam aimerait l’aide d’une IA, mais pas dans cet état.',
-    },
-    {
-      caption: 'D’abord, le nom. Même une initiale peut suffire à reconnaître quelqu’un.',
-    },
-    {
-      caption: 'L’âge exact devient une tranche d’âge.',
-    },
-    {
-      caption: 'Le lieu et la date deviennent généraux.',
-    },
-    {
-      caption: 'Le métier rare disparaît, car il rend la personne reconnaissable.',
-    },
-    {
-      caption:
-        'Dernière question : quelqu’un qui la connaît pourrait-il la reconnaître ? Si le doute reste, on n’envoie rien.',
-    },
-  ],
-  conclusion: 'Si quelqu’un pourrait reconnaître la personne, on n’envoie rien.',
+  ...editorial.scenes['anonymiser'],
   Visual: AnonymizeVisual,
 };
 

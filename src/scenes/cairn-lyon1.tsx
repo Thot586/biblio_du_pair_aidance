@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Browser,
@@ -172,19 +173,7 @@ function CairnVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'cairn-lyon1',
-  title: 'Comment ouvrir Cairn avec son compte Lyon 1 ?',
-  legend: 'Écrans du portail de Lyon 1, puis de Cairn.',
-  note: 'Sam : cas fictif. Écrans redessinés et simplifiés, identifiants fictifs.',
-  steps: [
-    {
-      caption: 'Sam ouvre le portail des bibliothèques de Lyon 1, puis la bibliothèque en ligne.',
-    },
-    { caption: 'Sam y trouve Cairn, dans la liste des ressources.' },
-    { caption: 'Une page demande de se connecter avec son compte Lyon 1.' },
-    { caption: 'Cairn s’ouvre, et Sam tape son mot de recherche.' },
-    { caption: 'Quand un texte est accessible, Sam peut le lire en entier.' },
-  ],
-  conclusion: 'Par le portail de Lyon 1, Cairn ouvre ses textes intégraux.',
+  ...editorial.scenes['cairn-lyon1'],
   Visual: CairnVisual,
 };
 

@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Card,
@@ -72,29 +73,7 @@ function FunnelVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'entonnoir',
-  title: 'Comment resserrer un sujet trop large ?',
-  legend: 'Chaque bande précise le sujet de Sam. En bas, la question qui en sort.',
-  note: 'Sam : cas fictif.',
-  steps: [
-    {
-      caption:
-        'Au départ, Sam a un sujet très large : la pair-aidance. Trop large pour un mémoire de 25 à 30 pages.',
-    },
-    {
-      caption: 'Sam choisit d’abord un domaine bien connu : l’addictologie, son lieu de travail.',
-    },
-    {
-      caption: 'Puis Sam précise le cadre : le travail au sein d’une équipe.',
-    },
-    {
-      caption:
-        'Enfin, Sam choisit un moment : l’arrivée dans cette équipe, et les premiers mois qui suivent.',
-    },
-    {
-      caption: 'Sam a maintenant une question précise : elle dit quoi chercher, et quoi lire.',
-    },
-  ],
-  conclusion: 'Un domaine, un cadre, un moment : le sujet devient une question précise.',
+  ...editorial.scenes['entonnoir'],
   Visual: FunnelVisual,
 };
 
