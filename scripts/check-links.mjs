@@ -16,7 +16,7 @@ function files(directory) {
   return readdirSync(directory).flatMap((name) => {
     const path = join(directory, name);
     if (statSync(path).isDirectory()) return files(path);
-    const estDuContenu = name === 'editorial.json';
+    const estDuContenu = name === 'editorial.json' || name === 'editorial.defaults.json';
     return (estDuContenu || /\.(ts|tsx)$/.test(name)) && !name.includes('.test.') ? [path] : [];
   });
 }

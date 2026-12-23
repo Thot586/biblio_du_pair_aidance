@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { normalizeForSearch } from '@/shared/lib/text';
 
 /** Une idée de la question, avec ses mots en français et en anglais, séparés par des virgules. */
@@ -147,41 +148,14 @@ export function otherLinks(ideas: readonly Idea[]): SearchLink[] {
 }
 
 /** Traductions fréquentes dans le champ de la pair-aidance. */
-const LEXICON: readonly (readonly [string, string])[] = [
-  ['pair-aidance', 'peer support'],
-  ['pair-aidant', 'peer support worker'],
-  ['pair aidant', 'peer support worker'],
-  ['médiateur de santé pair', 'peer support worker'],
-  ['travailleur pair', 'peer support worker'],
-  ['addictologie', 'substance-related disorders'],
-  ['addiction', 'substance use'],
-  ['rétablissement', 'mental health recovery'],
-  ['santé mentale', 'mental health'],
-  ['stigmatisation', 'social stigma'],
-  ['pouvoir d’agir', 'empowerment'],
-  ['schizophrénie', 'schizophrenia'],
-  ['bipolaire', 'bipolar disorder'],
-  ['dépression', 'depression'],
-  ['autisme', 'autism spectrum disorder'],
-  ['tdah', 'attention deficit disorder with hyperactivity'],
-  ['équipe', 'patient care team'],
-  ['soignant', 'health personnel'],
-  ['aidant', 'caregivers'],
-  ['proche', 'caregivers'],
-  ['suicide', 'suicide'],
-  ['logement', 'housing'],
-  ['emploi', 'supported employment'],
-  ['hospitalisation', 'hospitalization'],
-  ['psychiatrie', 'psychiatry'],
-  ['neurodiversité', 'neurodiversity'],
-];
+const LEXICON = editorial.toolContent['constructeur-equation'].lexicon;
 
 /** Propose des mots anglais pour les mots français reconnus. */
 export function suggestEnglish(french: string): string[] {
   const suggestions = parseWords(french).flatMap((word) => {
     const needle = normalizeForSearch(word);
-    return LEXICON.filter(([known]) => needle.includes(normalizeForSearch(known))).map(
-      ([, english]) => english,
+    return LEXICON.filter(({ french }) => needle.includes(normalizeForSearch(french))).map(
+      ({ english }) => english,
     );
   });
   return [...new Set(suggestions)];

@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { useState, type SyntheticEvent } from 'react';
 import {
   extractDoi,
@@ -14,6 +15,8 @@ import { Term } from '@/shared/ui/Term';
 import panel from '@/shared/ui/Panel.module.css';
 
 type Status = 'idle' | 'loading' | 'notFound' | 'error';
+
+const textes = editorial.toolContent['mise-en-forme-apa'];
 
 function describeWork(work: CrossrefWork): string {
   const year = work.issued?.['date-parts']?.[0]?.[0];
@@ -58,7 +61,7 @@ export function QuickFill({ onFill }: { onFill: (entry: ReferenceEntry) => void 
             Vous avez un <Term id="doi" /> ou un titre ? Collez-le ici
           </>
         }
-        hint="Nous chercherons la référence dans Crossref, une grande base internationale. Cela marche très bien pour les articles, moins bien pour les livres français."
+        hint={textes.quickHint}
         value={text}
         onChange={setText}
       />
@@ -69,23 +72,13 @@ export function QuickFill({ onFill }: { onFill: (entry: ReferenceEntry) => void 
       </div>
 
       <div role="status">
-        {status === 'notFound' && (
-          <p>
-            Rien de trouvé dans Crossref, ce qui arrive souvent pour les documents français.
-            Remplissez le formulaire ci-dessous.
-          </p>
-        )}
-        {status === 'error' && (
-          <p>
-            La recherche n’a pas abouti. Vérifiez votre connexion et réessayez, ou remplissez le
-            formulaire à la main.
-          </p>
-        )}
+        {status === 'notFound' && <p>{textes.quickNoResult}</p>}
+        {status === 'error' && <p>{textes.quickConnectionAdvice}</p>}
       </div>
 
       {candidates.length > 0 && (
         <div className={panel.step}>
-          <p>Lequel de ces documents est le vôtre ?</p>
+          <p>{textes.quickChooseDocument}</p>
           <ul className={panel.choices}>
             {candidates.map((work) => (
               <li key={work.DOI}>

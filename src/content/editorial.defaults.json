@@ -1,0 +1,780 @@
+{
+  "toolContent": {
+    "atelier-question": {
+      "answerHeading": "1. Répondez à ce que vous pouvez",
+      "answerIntro": "Écrivez quelques mots, sans chercher la bonne formule. Rien n’est envoyé.",
+      "suggestionsHeading": "2. Choisissez un point de départ",
+      "suggestionsEmpty": "Remplissez au moins « Quoi ? » et « Qui ? » pour voir des idées.",
+      "suggestionsIntro": "Ce sont des brouillons. Choisissez le plus proche de votre idée.",
+      "writeHeading": "3. Écrivez-la avec vos mots",
+      "writeHint": "Commencez par exemple par « Comment » ou « En quoi ».",
+      "checkHeading": "4. Vérifiez-la",
+      "deviceNote": "Votre question reste sur cet appareil. Vous pourrez la reformuler après vos lectures.",
+      "fields": {
+        "what": {
+          "label": "Quoi ?",
+          "hint": "Quel est votre thème ?",
+          "example": "la pair-aidance en addictologie"
+        },
+        "who": {
+          "label": "Qui ?",
+          "hint": "Quelles personnes sont concernées ?",
+          "example": "les équipes soignantes"
+        },
+        "where": {
+          "label": "Où ?",
+          "hint": "Dans quel lieu ou quel territoire ?",
+          "example": "dans un service hospitalier"
+        },
+        "when": {
+          "label": "Quand ?",
+          "hint": "À quel moment, sur quelle période ?",
+          "example": "à l’arrivée dans l’équipe"
+        },
+        "how": {
+          "label": "Comment ?",
+          "hint": "Quel point de vue vous intéresse ?",
+          "example": "à partir de témoignages"
+        },
+        "why": {
+          "label": "Pourquoi ?",
+          "hint": "Pourquoi ce sujet compte-t-il pour vous ?",
+          "example": "pour mieux préparer l’accueil"
+        }
+      },
+      "selfChecks": [
+        "Une personne de ma promotion la comprend sans explication.",
+        "Elle ne contient pas déjà ma réponse.",
+        "Je peux trouver des sources dans le temps que j’ai.",
+        "Elle me donne envie de chercher."
+      ]
+    },
+    "preparer-prompt": {
+      "inputHeading": "1. Remplissez ce qui vous est utile",
+      "askQuestions": "Demander à l’IA de me poser des questions d’abord",
+      "resultHeading": "2. Votre demande",
+      "resultEmpty": "Elle s’écrira ici au fur et à mesure.",
+      "fields": {
+        "action": {
+          "label": "A comme Action",
+          "hint": "Que voulez-vous obtenir ?",
+          "example": "Propose-moi dix mots-clés en français et en anglais"
+        },
+        "context": {
+          "label": "C comme Contexte",
+          "hint": "Qu’est-ce que l’IA doit savoir de votre travail ?",
+          "example": "Je prépare un mémoire de DU sur l’arrivée d’une personne pair-aidante en équipe"
+        },
+        "tone": {
+          "label": "T comme Tonalité",
+          "hint": "Quel style souhaitez-vous ?",
+          "example": "simple et clair"
+        },
+        "identity": {
+          "label": "I comme Identité",
+          "hint": "Quel rôle donnez-vous à l’IA ?",
+          "example": "documentaliste en santé mentale"
+        },
+        "format": {
+          "label": "F comme Format",
+          "hint": "Quelle forme doit prendre la réponse ?",
+          "example": "un tableau à deux colonnes"
+        }
+      },
+      "inputIntro": "Préparez ici votre [[prompt|demande]] à l’IA. Vous n’avez pas besoin de tout remplir. Ce que vous écrivez ici n’est pas envoyé.",
+      "proofreadAdvice": "Ce contrôle automatique ne voit pas tout. Relisez votre demande : quelqu’un pourrait-il reconnaître une personne, un service ou un lieu ? Si le doute reste, [[anonymisation|anonymisez]] encore."
+    },
+    "declaration-ia": {
+      "recordHeading": "1. Ajoutez chaque usage",
+      "recordIntro": "Ajoutez une ligne dès que vous vous servez d’une IA, sans attendre la fin du mémoire. Vos lignes restent sur cet appareil.",
+      "toolExample": "Le Chat, ChatGPT, Perplexity…",
+      "promptHint": "Vous pouvez la résumer.",
+      "verificationExample": "J’ai gardé quatre mots-clés, vérifiés dans PubMed.",
+      "tableHeading": "2. Votre tableau pour l’annexe",
+      "tableEmpty": "Votre tableau apparaîtra ici.",
+      "appendixAdvice": "Collez ce tableau dans une annexe de votre mémoire, pas dans la bibliographie. La BU de Lyon 1 demande d’indiquer le type d’usage, le nom de l’outil et la demande.",
+      "tableHeaders": [
+        "Outil utilisé",
+        "Étape",
+        "Demande utilisée",
+        "Ce que j’ai vérifié ou modifié"
+      ]
+    },
+    "constructeur-equation": {
+      "ideasHeading": "1. Notez les idées de votre question",
+      "ideasIntro": "Gardez deux ou trois idées. Pour chacune, écrivez plusieurs mots, séparés par des virgules. Par exemple, Sam écrit « pair-aidance, médiateur de santé pair », puis « addictologie, addiction ».",
+      "englishHint": "Facultatif, mais nécessaire pour PubMed.",
+      "logAdvice": "Gardez-la dans votre journal de bord, avec le nom de l’outil et la date.",
+      "equationEmpty": "Elle apparaîtra ici dès que vous aurez écrit un mot.",
+      "searchHeading": "3. Lancez la recherche",
+      "searchEmpty": "Les liens apparaîtront ici. Chacun s’ouvre dans un nouvel onglet.",
+      "searchAdvice": "Chaque outil a son propre langage : nous avons adapté votre recherche pour vous. Si vous avez trop ou trop peu de résultats, revenez ici et ajustez vos mots.",
+      "otherSearches": "Chercher ailleurs : thèses, mémoires, archives",
+      "deviceNote": "Vos mots restent sur cet appareil jusqu’à ce que vous cliquiez sur un lien. N’y mettez jamais de nom de personne.",
+      "lexicon": [
+        {
+          "french": "pair-aidance",
+          "english": "peer support"
+        },
+        {
+          "french": "pair-aidant",
+          "english": "peer support worker"
+        },
+        {
+          "french": "pair aidant",
+          "english": "peer support worker"
+        },
+        {
+          "french": "médiateur de santé pair",
+          "english": "peer support worker"
+        },
+        {
+          "french": "travailleur pair",
+          "english": "peer support worker"
+        },
+        {
+          "french": "addictologie",
+          "english": "substance-related disorders"
+        },
+        {
+          "french": "addiction",
+          "english": "substance use"
+        },
+        {
+          "french": "rétablissement",
+          "english": "mental health recovery"
+        },
+        {
+          "french": "santé mentale",
+          "english": "mental health"
+        },
+        {
+          "french": "stigmatisation",
+          "english": "social stigma"
+        },
+        {
+          "french": "pouvoir d’agir",
+          "english": "empowerment"
+        },
+        {
+          "french": "schizophrénie",
+          "english": "schizophrenia"
+        },
+        {
+          "french": "bipolaire",
+          "english": "bipolar disorder"
+        },
+        {
+          "french": "dépression",
+          "english": "depression"
+        },
+        {
+          "french": "autisme",
+          "english": "autism spectrum disorder"
+        },
+        {
+          "french": "tdah",
+          "english": "attention deficit disorder with hyperactivity"
+        },
+        {
+          "french": "équipe",
+          "english": "patient care team"
+        },
+        {
+          "french": "soignant",
+          "english": "health personnel"
+        },
+        {
+          "french": "aidant",
+          "english": "caregivers"
+        },
+        {
+          "french": "proche",
+          "english": "caregivers"
+        },
+        {
+          "french": "suicide",
+          "english": "suicide"
+        },
+        {
+          "french": "logement",
+          "english": "housing"
+        },
+        {
+          "french": "emploi",
+          "english": "supported employment"
+        },
+        {
+          "french": "hospitalisation",
+          "english": "hospitalization"
+        },
+        {
+          "french": "psychiatrie",
+          "english": "psychiatry"
+        },
+        {
+          "french": "neurodiversité",
+          "english": "neurodiversity"
+        }
+      ]
+    },
+    "choisir-outil": {
+      "question": "Que cherchez-vous en ce moment ?",
+      "adviceHeading": "Par où commencer",
+      "needs": [
+        {
+          "id": "decouvrir",
+          "label": "Je découvre le sujet",
+          "advice": "Lisez d’abord deux ou trois textes généraux, puis cherchez plus précisément.",
+          "tools": [
+            {
+              "name": "Bibliothèque du CRR",
+              "url": "https://centre-ressource-rehabilitation.org/nos-actions/la-bibliotheque/article/la-bibliotheque",
+              "why": "Elle est spécialisée en pair-aidance et en réhabilitation."
+            },
+            {
+              "name": "Google Scholar",
+              "url": "https://scholar.google.com/?hl=fr",
+              "why": "Il ratisse large, en français comme en anglais."
+            },
+            {
+              "name": "CNRTL",
+              "url": "https://www.cnrtl.fr/",
+              "why": "Il donne les définitions et les synonymes des mots de votre sujet."
+            }
+          ],
+          "lesson": {
+            "label": "Quels mots utiliser pour chercher ?",
+            "to": "/mots"
+          }
+        },
+        {
+          "id": "articles-fr",
+          "label": "Je cherche des articles en français",
+          "advice": "Ces trois outils rassemblent des revues françaises de votre domaine.",
+          "tools": [
+            {
+              "name": "SantéPsy",
+              "url": "https://santepsy.ascodocpsy.org/",
+              "why": "C’est la base française en psychiatrie et en santé mentale."
+            },
+            {
+              "name": "Cairn, par Lyon 1",
+              "url": "https://docelec.univ-lyon1.fr/login?url=https://shs.cairn.info/",
+              "why": "Il rassemble les revues françaises de sciences humaines."
+            },
+            {
+              "name": "LiSSa",
+              "url": "https://www.lissa.fr/dc/#env=lissa",
+              "why": "Il recense la littérature de santé en français."
+            }
+          ],
+          "lesson": {
+            "label": "Comment chercher en français ?",
+            "to": "/ou-chercher/en-francais"
+          }
+        },
+        {
+          "id": "etudes",
+          "label": "Je cherche des études internationales",
+          "advice": "Il vous faudra quelques mots d’anglais. Commencez par \"peer support\".",
+          "tools": [
+            {
+              "name": "PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/",
+              "why": "C’est la grande base internationale en santé."
+            },
+            {
+              "name": "Semantic Scholar",
+              "url": "https://www.semanticscholar.org/",
+              "why": "Il aide à repérer vite les articles les plus cités."
+            },
+            {
+              "name": "Google Scholar",
+              "url": "https://scholar.google.com/?hl=fr",
+              "why": "Il ratisse large, en français comme en anglais."
+            }
+          ],
+          "lesson": {
+            "label": "Comment utiliser PubMed ?",
+            "to": "/ou-chercher/pubmed"
+          }
+        },
+        {
+          "id": "livres",
+          "label": "Je cherche un livre",
+          "advice": "Demandez d’abord à la bibliothèque du CRR : elle prête ses ouvrages gratuitement.",
+          "tools": [
+            {
+              "name": "Bibliothèque du CRR",
+              "url": "https://centre-ressource-rehabilitation.org/nos-actions/la-bibliotheque/article/la-bibliotheque",
+              "why": "Elle est spécialisée en pair-aidance et en réhabilitation."
+            },
+            {
+              "name": "Portail des BU de Lyon 1",
+              "url": "https://portaildoc.univ-lyon1.fr/",
+              "why": "Il donne accès au catalogue et aux livres numériques de Lyon 1."
+            },
+            {
+              "name": "Sudoc",
+              "url": "https://www.sudoc.abes.fr/cbs/",
+              "why": "Il indique dans quelle bibliothèque se trouve un document."
+            }
+          ],
+          "lesson": {
+            "label": "Comment chercher en français ?",
+            "to": "/ou-chercher/en-francais"
+          }
+        },
+        {
+          "id": "memoires",
+          "label": "Je cherche des mémoires ou des thèses",
+          "advice": "Lire d’anciens mémoires est très utile pour voir ce que le DU attend de vous.",
+          "tools": [
+            {
+              "name": "Bibliothèque du CRR",
+              "url": "https://centre-ressource-rehabilitation.org/nos-actions/la-bibliotheque/article/la-bibliotheque",
+              "why": "Elle est spécialisée en pair-aidance et en réhabilitation."
+            },
+            {
+              "name": "DUMAS",
+              "url": "https://dumas.ccsd.cnrs.fr/",
+              "why": "Il propose des mémoires et des thèses d’exercice en accès libre."
+            },
+            {
+              "name": "theses.fr",
+              "url": "https://theses.fr/",
+              "why": "Il recense les thèses soutenues en France depuis 1985."
+            }
+          ],
+          "lesson": {
+            "label": "Où trouver des mémoires, des thèses et des rapports ?",
+            "to": "/ou-chercher/memoires-theses"
+          }
+        },
+        {
+          "id": "temoignages",
+          "label": "Je cherche des témoignages, des guides ou des rapports",
+          "advice": "Vérifiez bien qui parle, et quand : ces documents ne sont pas relus comme un article.",
+          "tools": [
+            {
+              "name": "Bibliothèque du CRR",
+              "url": "https://centre-ressource-rehabilitation.org/nos-actions/la-bibliotheque/article/la-bibliotheque",
+              "why": "Elle est spécialisée en pair-aidance et en réhabilitation."
+            },
+            {
+              "name": "SantéPsy",
+              "url": "https://santepsy.ascodocpsy.org/",
+              "why": "C’est la base française en psychiatrie et en santé mentale."
+            },
+            {
+              "name": "Allo la doc ?",
+              "url": "https://www.ascodocpsy.org/allo-la-doc/",
+              "why": "Ces guides expliquent comment repérer une information fiable."
+            }
+          ],
+          "lesson": {
+            "label": "Comment savoir si une source est fiable ?",
+            "to": "/trier/fiable"
+          }
+        },
+        {
+          "id": "loi",
+          "label": "Je cherche un texte de loi",
+          "advice": "Passez par le site officiel : c’est la seule version qui fait foi.",
+          "tools": [
+            {
+              "name": "Légifrance",
+              "url": "https://www.legifrance.gouv.fr/",
+              "why": "C’est le site officiel du droit français."
+            }
+          ],
+          "lesson": {
+            "label": "À quoi ressemble chaque type de référence ?",
+            "to": "/citer/exemples"
+          }
+        }
+      ]
+    },
+    "verifier-reference": {
+      "crossrefHint": "Seul ce texte est envoyé à Crossref, une grande base internationale de références.",
+      "connectionAdvice": "La vérification n’a pas abouti. Vérifiez votre connexion et réessayez, ou cherchez le titre dans Google Scholar.",
+      "noResultHeading": "Rien de trouvé dans Crossref",
+      "checkElsewhere": "Faites encore ces deux vérifications avant de l’écarter.",
+      "resultAdvice": "Si c’est le bon document, ouvrez-le et vérifiez qu’il dit bien ce que l’IA affirme.",
+      "metadataAdvice": "**Regardez bien :** une référence inventée emprunte souvent de vrais noms ou une vraie revue. Vérifiez que le titre, les auteurs et l’année correspondent tous."
+    },
+    "mise-en-forme-apa": {
+      "yearExample": "2020",
+      "spokenAdvice": "Un entretien, une discussion ou ce qu’une personne a dit en cours ne peuvent pas être retrouvés par votre lecteur. Cela ne va donc pas dans la bibliographie : vous le citez seulement dans votre texte, de cette façon.",
+      "personExample": "A. Martin",
+      "dateExample": "3 mars 2026",
+      "appendixAdvice": "Si l’entretien figure en annexe de votre mémoire, renvoyez plutôt à l’annexe : « Selon la personne interrogée B. (Annexe 1)… ». Pensez à l’anonymat des personnes.",
+      "quickHeading": "Le plus rapide",
+      "typeHeading": "1. Qu’avez-vous entre les mains ?",
+      "typeAdvice": "La façon d’écrire une référence dépend du type de document. Si vous hésitez, regardez les indices sous chaque choix.",
+      "otherTypes": "Voir les autres types de documents",
+      "spokenHeading": "C’est un entretien, un témoignage oral ou un cours",
+      "aiHeading": "C’est une réponse donnée par une IA",
+      "aiAdvice": "Une IA n’est pas une source : sa réponse ne peut être ni retrouvée ni vérifiée. Elle ne va donc pas dans la bibliographie. Vous déclarez plutôt votre usage en annexe.",
+      "fieldsHeading": "2. Recopiez les informations",
+      "fieldsIntro": "Remplissez ce que vous trouvez. La référence se construit au fur et à mesure.",
+      "editedBookAdvice": "Ces personnes dirigent un livre collectif, elles n’écrivent pas tout le livre.",
+      "resultHeading": "3. Votre référence",
+      "resultEmpty": "Votre référence apparaîtra ici dès que vous aurez écrit un titre.",
+      "proofreadAdvice": "Relisez toujours le résultat, en particulier les majuscules du titre et l’orthographe des noms.",
+      "citationHeading": "4. Comment le citer dans votre texte",
+      "quoteAdvice": "La page est obligatoire pour une citation exacte, entre guillemets.",
+      "pageExample": "12",
+      "listHeading": "Ma liste de références",
+      "quickHint": "Nous chercherons la référence dans Crossref, une grande base internationale. Cela marche très bien pour les articles, moins bien pour les livres français.",
+      "quickNoResult": "Rien de trouvé dans Crossref, ce qui arrive souvent pour les documents français. Remplissez le formulaire ci-dessous.",
+      "quickConnectionAdvice": "La recherche n’a pas abouti. Vérifiez votre connexion et réessayez, ou remplissez le formulaire à la main.",
+      "quickChooseDocument": "Lequel de ces documents est le vôtre ?",
+      "givenNameAdvice": "Il deviendra une initiale.",
+      "organizationExample": "Haute Autorité de santé",
+      "acronymHint": "S’il en a un.",
+      "acronymExample": "HAS",
+      "listEmpty": "Votre liste est vide pour l’instant. Quand une référence vous convient, cliquez sur « Ajouter à ma liste » : elle viendra se ranger ici, par ordre alphabétique.",
+      "listAdvice": "Votre liste reste dans ce navigateur. Pensez à la copier dans votre mémoire : si vous changez d’appareil ou videz votre navigateur, elle disparaît.",
+      "documentTypes": {
+        "article": {
+          "label": "Un article de revue",
+          "clue": "Il paraît dans une revue, avec un numéro et des pages. Il a souvent un DOI.",
+          "creatorsLabel": "Auteurs de l’article",
+          "fields": {
+            "title": {
+              "label": "Titre de l’article"
+            },
+            "container": {
+              "label": "Nom de la revue",
+              "placeholder": "L’information psychiatrique"
+            },
+            "volume": {
+              "label": "Volume",
+              "hint": "Le chiffre seul, s’il y en a un.",
+              "placeholder": "89"
+            },
+            "issue": {
+              "label": "Numéro",
+              "hint": "Le chiffre seul, sans « n° ».",
+              "placeholder": "5"
+            },
+            "pages": {
+              "label": "Pages",
+              "placeholder": "365-370"
+            },
+            "doi": {
+              "label": "DOI",
+              "hint": "Si le document en a un. Il commence par 10.",
+              "placeholder": "10.1684/ipe.2013.1070"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "book": {
+          "label": "Un livre",
+          "clue": "Il a un éditeur et un ISBN.",
+          "creatorsLabel": "Auteurs du livre",
+          "fields": {
+            "title": {
+              "label": "Titre du livre"
+            },
+            "edition": {
+              "label": "Édition",
+              "hint": "Seulement si ce n’est pas la première.",
+              "placeholder": "2e éd."
+            },
+            "publisher": {
+              "label": "Maison d’édition",
+              "placeholder": "Elsevier Masson"
+            },
+            "originalYear": {
+              "label": "Année de la première parution",
+              "hint": "Pour un livre traduit ou réédité."
+            },
+            "doi": {
+              "label": "DOI",
+              "hint": "Si le document en a un. Il commence par 10.",
+              "placeholder": "10.1684/ipe.2013.1070"
+            },
+            "url": {
+              "label": "Adresse web",
+              "hint": "Pour un livre numérique.",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "chapter": {
+          "label": "Un chapitre de livre",
+          "clue": "C’est une partie d’un livre, avec son propre titre et ses propres pages.",
+          "creatorsLabel": "Auteurs du chapitre",
+          "fields": {
+            "title": {
+              "label": "Titre du chapitre"
+            },
+            "container": {
+              "label": "Titre du livre"
+            },
+            "pages": {
+              "label": "Pages du chapitre",
+              "placeholder": "47-60"
+            },
+            "publisher": {
+              "label": "Maison d’édition"
+            },
+            "doi": {
+              "label": "DOI",
+              "hint": "Si le document en a un. Il commence par 10.",
+              "placeholder": "10.1684/ipe.2013.1070"
+            }
+          }
+        },
+        "thesis": {
+          "label": "Un mémoire ou une thèse",
+          "clue": "C’est un travail universitaire, souvent en ligne sur DUMAS, HAL ou le Sudoc.",
+          "creatorsLabel": "Auteur ou autrice",
+          "fields": {
+            "title": {
+              "label": "Titre"
+            },
+            "degree": {
+              "label": "Type de travail",
+              "placeholder": "Thèse de psychologie"
+            },
+            "university": {
+              "label": "Université",
+              "placeholder": "Université Lyon 1"
+            },
+            "archive": {
+              "label": "Site où vous l’avez trouvé",
+              "hint": "Par exemple DUMAS, HAL ou Sudoc. Laissez vide pour une version papier."
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "report": {
+          "label": "Un rapport ou un guide",
+          "clue": "Il est publié par une institution ou une association, en dehors des éditeurs classiques.",
+          "creatorsLabel": "Organisme ou auteurs",
+          "fields": {
+            "title": {
+              "label": "Titre du rapport"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "webpage": {
+          "label": "Une page web",
+          "clue": "À choisir seulement si aucun autre type ne convient.",
+          "creatorsLabel": "Auteur ou organisme",
+          "fields": {
+            "title": {
+              "label": "Titre de la page"
+            },
+            "container": {
+              "label": "Nom du site",
+              "placeholder": "Organisation mondiale de la Santé"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            },
+            "consulted": {
+              "label": "Date à laquelle vous avez consulté la page",
+              "hint": "Utile seulement si le document n’a pas de date.",
+              "placeholder": "31 octobre 2026"
+            }
+          }
+        },
+        "legal": {
+          "label": "Une loi ou un décret",
+          "clue": "Un texte officiel, le plus souvent publié sur Légifrance.",
+          "fields": {
+            "title": {
+              "label": "Nom complet du texte",
+              "placeholder": "Loi n° 2005-102 du 11 février 2005 pour l’égalité des droits…"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "video": {
+          "label": "Une vidéo",
+          "clue": "Une vidéo en ligne, par exemple sur YouTube.",
+          "creatorsLabel": "Auteur ou chaîne",
+          "fields": {
+            "title": {
+              "label": "Titre de la vidéo"
+            },
+            "mediaLabel": {
+              "label": "Support",
+              "placeholder": "Vidéo"
+            },
+            "container": {
+              "label": "Plateforme",
+              "placeholder": "YouTube"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "broadcast": {
+          "label": "Un podcast ou une émission de radio",
+          "clue": "Un épisode à écouter, souvent sur le site de la station.",
+          "creatorsLabel": "Personne qui produit ou anime",
+          "fields": {
+            "title": {
+              "label": "Titre de l’épisode"
+            },
+            "mediaLabel": {
+              "label": "Support",
+              "placeholder": "Émission de radio"
+            },
+            "container": {
+              "label": "Nom de l’émission"
+            },
+            "publisher": {
+              "label": "Station ou plateforme",
+              "placeholder": "France Culture"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "conference": {
+          "label": "Une intervention dans un colloque",
+          "clue": "Une conférence ou un poster, non publié dans une revue.",
+          "creatorsLabel": "Personnes qui interviennent",
+          "fields": {
+            "title": {
+              "label": "Titre de l’intervention"
+            },
+            "container": {
+              "label": "Nom du colloque"
+            },
+            "place": {
+              "label": "Ville"
+            },
+            "doi": {
+              "label": "DOI",
+              "hint": "Si le document en a un. Il commence par 10.",
+              "placeholder": "10.1684/ipe.2013.1070"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        },
+        "dictionary": {
+          "label": "Une définition de dictionnaire en ligne",
+          "clue": "Par exemple sur le CNRTL ou Larousse.",
+          "creatorsLabel": "Auteur ou organisme",
+          "fields": {
+            "title": {
+              "label": "Mot défini"
+            },
+            "container": {
+              "label": "Nom du dictionnaire"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            },
+            "consulted": {
+              "label": "Date à laquelle vous avez consulté la page",
+              "hint": "Utile seulement si le document n’a pas de date.",
+              "placeholder": "31 octobre 2026"
+            }
+          }
+        },
+        "other": {
+          "label": "Autre chose : MOOC, logiciel, image, jeu",
+          "clue": "Pour tout autre support. Dites entre crochets de quoi il s’agit.",
+          "creatorsLabel": "Auteur ou organisme",
+          "fields": {
+            "title": {
+              "label": "Titre"
+            },
+            "mediaLabel": {
+              "label": "Type de support",
+              "placeholder": "Cours en ligne"
+            },
+            "container": {
+              "label": "Éditeur ou plateforme"
+            },
+            "url": {
+              "label": "Adresse web",
+              "placeholder": "https://"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pageBlocks": {
+    "home": [],
+    "help": [],
+    "sources": [],
+    "glossary": [],
+    "tools": [],
+    "about": []
+  },
+  "pageMetadata": {
+    "browserTitle": "Support pédagogique pour la recherche bibliographique et l'utilisation de l'IA dans le cadre du DU de pair aidance",
+    "browserDescription": "Un guide pas à pas pour trouver sa question de recherche, chercher des sources, les citer en APA et utiliser l'IA avec prudence. Pour les étudiantes et étudiants du DU de pair-aidance."
+  },
+  "sceneVisuals": {
+    "entonnoir": {
+      "theme": "La pair-aidance",
+      "domaine": "en addictologie",
+      "cadre": "dans une équipe",
+      "moment": "à son arrivée",
+      "questionLigneUne": "Comment une personne pair-aidante",
+      "questionLigneDeux": "trouve-t-elle sa place dans l’équipe ?"
+    },
+    "actif": {
+      "action": "Propose-moi des mots-clés.",
+      "contexte": "Mémoire sur la pair-aidance.",
+      "tonalite": "Emploie un langage simple.",
+      "identite": "Agis comme un documentaliste.",
+      "format": "Présente-les dans un tableau."
+    },
+    "traduire-mesh": {
+      "saisie": "stigmatisation",
+      "termeFrancais": "Stigmatisation sociale",
+      "termeAnglais": "Social Stigma"
+    },
+    "qqoqcp": {
+      "theme": "La pair-aidance en addictologie",
+      "quoiUn": "La place de",
+      "quoiDeux": "la pair-aidance",
+      "quiUn": "Personne pair-aidante",
+      "quiDeux": "et équipe soignante",
+      "ou": "Service d’addictologie",
+      "quandUn": "Les premiers mois",
+      "quandDeux": "après l’arrivée",
+      "commentUn": "À partir de ce que",
+      "commentDeux": "vivent les personnes",
+      "pourquoiUn": "Mieux accueillir",
+      "pourquoiDeux": "les pair-aidants",
+      "conclusion": "Un sujet bien précis"
+    }
+  }
+}

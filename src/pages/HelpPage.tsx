@@ -1,3 +1,4 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { CONTACT_PLACES } from '@/content/contacts';
 import { editorial } from '@/content/editorial';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
@@ -38,6 +39,7 @@ export function HelpPage() {
           ))}
         </ul>
       </section>
+      <PageBlocks page="help" />
     </article>
   );
 }

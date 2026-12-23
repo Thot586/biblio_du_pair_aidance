@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import type { ReferenceEntry, SourceType } from './types';
 
 export type TextFieldKey =
@@ -44,277 +45,333 @@ export interface SourceTypeDefinition {
   fields: readonly FieldSpec[];
 }
 
-const DOI_FIELD: FieldSpec = {
-  key: 'doi',
-  label: 'DOI',
-  hint: 'Si le document en a un. Il commence par 10.',
-  placeholder: '10.1684/ipe.2013.1070',
-};
-
-const URL_FIELD: FieldSpec = {
-  key: 'url',
-  label: 'Adresse web',
-  placeholder: 'https://',
-};
-
-const CONSULTED_FIELD: FieldSpec = {
-  key: 'consulted',
-  label: 'Date à laquelle vous avez consulté la page',
-  hint: 'Utile seulement si le document n’a pas de date.',
-  placeholder: '31 octobre 2026',
-};
-
-export const SOURCE_TYPES: readonly SourceTypeDefinition[] = [
+/** Les champs et leurs contraintes suivent le moteur APA. Aude choisit leurs textes. */
+const FORMATS = [
   {
     id: 'article',
-    label: 'Un article de revue',
-    clue: 'Il paraît dans une revue, avec un numéro et des pages. Il a souvent un DOI.',
-    frequent: true,
-    creatorsLabel: 'Auteurs de l’article',
     hasCreators: true,
-    fullDate: false,
-    hasEditors: false,
-    canBeEdited: false,
-    fields: [
-      { key: 'title', label: 'Titre de l’article', required: true },
-      {
-        key: 'container',
-        label: 'Nom de la revue',
-        placeholder: 'L’information psychiatrique',
-        required: true,
-      },
-      {
-        key: 'volume',
-        label: 'Volume',
-        hint: 'Le chiffre seul, s’il y en a un.',
-        placeholder: '89',
-      },
-      { key: 'issue', label: 'Numéro', hint: 'Le chiffre seul, sans « n° ».', placeholder: '5' },
-      { key: 'pages', label: 'Pages', placeholder: '365-370' },
-      DOI_FIELD,
-      URL_FIELD,
-    ],
-  },
-  {
-    id: 'book',
-    label: 'Un livre',
-    clue: 'Il a un éditeur et un ISBN.',
     frequent: true,
-    creatorsLabel: 'Auteurs du livre',
-    hasCreators: true,
-    fullDate: false,
-    hasEditors: false,
-    canBeEdited: true,
-    fields: [
-      { key: 'title', label: 'Titre du livre', required: true },
-      {
-        key: 'edition',
-        label: 'Édition',
-        hint: 'Seulement si ce n’est pas la première.',
-        placeholder: '2e éd.',
-      },
-      {
-        key: 'publisher',
-        label: 'Maison d’édition',
-        placeholder: 'Elsevier Masson',
-        required: true,
-      },
-      {
-        key: 'originalYear',
-        label: 'Année de la première parution',
-        hint: 'Pour un livre traduit ou réédité.',
-      },
-      DOI_FIELD,
-      { ...URL_FIELD, hint: 'Pour un livre numérique.' },
-    ],
-  },
-  {
-    id: 'chapter',
-    label: 'Un chapitre de livre',
-    clue: 'C’est une partie d’un livre, avec son propre titre et ses propres pages.',
-    frequent: true,
-    creatorsLabel: 'Auteurs du chapitre',
-    hasCreators: true,
-    fullDate: false,
-    hasEditors: true,
-    canBeEdited: false,
-    fields: [
-      { key: 'title', label: 'Titre du chapitre', required: true },
-      { key: 'container', label: 'Titre du livre', required: true },
-      { key: 'pages', label: 'Pages du chapitre', placeholder: '47-60', required: true },
-      { key: 'publisher', label: 'Maison d’édition', required: true },
-      DOI_FIELD,
-    ],
-  },
-  {
-    id: 'thesis',
-    label: 'Un mémoire ou une thèse',
-    clue: 'C’est un travail universitaire, souvent en ligne sur DUMAS, HAL ou le Sudoc.',
-    frequent: true,
-    creatorsLabel: 'Auteur ou autrice',
-    hasCreators: true,
-    fullDate: false,
-    hasEditors: false,
-    canBeEdited: false,
-    fields: [
-      { key: 'title', label: 'Titre', required: true },
-      {
-        key: 'degree',
-        label: 'Type de travail',
-        placeholder: 'Thèse de psychologie',
-        required: true,
-      },
-      { key: 'university', label: 'Université', placeholder: 'Université Lyon 1', required: true },
-      {
-        key: 'archive',
-        label: 'Site où vous l’avez trouvé',
-        hint: 'Par exemple DUMAS, HAL ou Sudoc. Laissez vide pour une version papier.',
-      },
-      URL_FIELD,
-    ],
-  },
-  {
-    id: 'report',
-    label: 'Un rapport ou un guide',
-    clue: 'Il est publié par une institution ou une association, en dehors des éditeurs classiques.',
-    frequent: true,
-    creatorsLabel: 'Organisme ou auteurs',
-    hasCreators: true,
-    fullDate: false,
-    hasEditors: false,
-    canBeEdited: false,
-    fields: [{ key: 'title', label: 'Titre du rapport', required: true }, URL_FIELD],
-  },
-  {
-    id: 'webpage',
-    label: 'Une page web',
-    clue: 'À choisir seulement si aucun autre type ne convient.',
-    frequent: true,
-    creatorsLabel: 'Auteur ou organisme',
-    hasCreators: true,
-    fullDate: true,
-    hasEditors: false,
-    canBeEdited: false,
-    fields: [
-      { key: 'title', label: 'Titre de la page', required: true },
-      { key: 'container', label: 'Nom du site', placeholder: 'Organisation mondiale de la Santé' },
-      { ...URL_FIELD, required: true },
-      CONSULTED_FIELD,
-    ],
-  },
-  {
-    id: 'legal',
-    label: 'Une loi ou un décret',
-    clue: 'Un texte officiel, le plus souvent publié sur Légifrance.',
-    frequent: false,
-    creatorsLabel: '',
-    hasCreators: false,
     fullDate: false,
     hasEditors: false,
     canBeEdited: false,
     fields: [
       {
         key: 'title',
-        label: 'Nom complet du texte',
-        placeholder: 'Loi n° 2005-102 du 11 février 2005 pour l’égalité des droits…',
         required: true,
       },
-      URL_FIELD,
+      {
+        key: 'container',
+        required: true,
+      },
+      {
+        key: 'volume',
+      },
+      {
+        key: 'issue',
+      },
+      {
+        key: 'pages',
+      },
+      {
+        key: 'doi',
+      },
+      {
+        key: 'url',
+      },
+    ],
+  },
+  {
+    id: 'book',
+    hasCreators: true,
+    frequent: true,
+    fullDate: false,
+    hasEditors: false,
+    canBeEdited: true,
+    fields: [
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'edition',
+      },
+      {
+        key: 'publisher',
+        required: true,
+      },
+      {
+        key: 'originalYear',
+      },
+      {
+        key: 'doi',
+      },
+      {
+        key: 'url',
+      },
+    ],
+  },
+  {
+    id: 'chapter',
+    hasCreators: true,
+    frequent: true,
+    fullDate: false,
+    hasEditors: true,
+    canBeEdited: false,
+    fields: [
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'container',
+        required: true,
+      },
+      {
+        key: 'pages',
+        required: true,
+      },
+      {
+        key: 'publisher',
+        required: true,
+      },
+      {
+        key: 'doi',
+      },
+    ],
+  },
+  {
+    id: 'thesis',
+    hasCreators: true,
+    frequent: true,
+    fullDate: false,
+    hasEditors: false,
+    canBeEdited: false,
+    fields: [
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'degree',
+        required: true,
+      },
+      {
+        key: 'university',
+        required: true,
+      },
+      {
+        key: 'archive',
+      },
+      {
+        key: 'url',
+      },
+    ],
+  },
+  {
+    id: 'report',
+    hasCreators: true,
+    frequent: true,
+    fullDate: false,
+    hasEditors: false,
+    canBeEdited: false,
+    fields: [
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'url',
+      },
+    ],
+  },
+  {
+    id: 'webpage',
+    hasCreators: true,
+    frequent: true,
+    fullDate: true,
+    hasEditors: false,
+    canBeEdited: false,
+    fields: [
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'container',
+      },
+      {
+        key: 'url',
+        required: true,
+      },
+      {
+        key: 'consulted',
+      },
+    ],
+  },
+  {
+    id: 'legal',
+    hasCreators: false,
+    frequent: false,
+    fullDate: false,
+    hasEditors: false,
+    canBeEdited: false,
+    fields: [
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'url',
+      },
     ],
   },
   {
     id: 'video',
-    label: 'Une vidéo',
-    clue: 'Une vidéo en ligne, par exemple sur YouTube.',
-    frequent: false,
-    creatorsLabel: 'Auteur ou chaîne',
     hasCreators: true,
+    frequent: false,
     fullDate: true,
     hasEditors: false,
     canBeEdited: false,
     fields: [
-      { key: 'title', label: 'Titre de la vidéo', required: true },
-      { key: 'mediaLabel', label: 'Support', placeholder: 'Vidéo', required: true },
-      { key: 'container', label: 'Plateforme', placeholder: 'YouTube' },
-      { ...URL_FIELD, required: true },
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'mediaLabel',
+        required: true,
+      },
+      {
+        key: 'container',
+      },
+      {
+        key: 'url',
+        required: true,
+      },
     ],
   },
   {
     id: 'broadcast',
-    label: 'Un podcast ou une émission de radio',
-    clue: 'Un épisode à écouter, souvent sur le site de la station.',
-    frequent: false,
-    creatorsLabel: 'Personne qui produit ou anime',
     hasCreators: true,
+    frequent: false,
     fullDate: true,
     hasEditors: false,
     canBeEdited: false,
     fields: [
-      { key: 'title', label: 'Titre de l’épisode', required: true },
-      { key: 'mediaLabel', label: 'Support', placeholder: 'Émission de radio', required: true },
-      { key: 'container', label: 'Nom de l’émission' },
-      { key: 'publisher', label: 'Station ou plateforme', placeholder: 'France Culture' },
-      URL_FIELD,
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'mediaLabel',
+        required: true,
+      },
+      {
+        key: 'container',
+      },
+      {
+        key: 'publisher',
+      },
+      {
+        key: 'url',
+      },
     ],
   },
   {
     id: 'conference',
-    label: 'Une intervention dans un colloque',
-    clue: 'Une conférence ou un poster, non publié dans une revue.',
-    frequent: false,
-    creatorsLabel: 'Personnes qui interviennent',
     hasCreators: true,
+    frequent: false,
     fullDate: true,
     hasEditors: false,
     canBeEdited: false,
     fields: [
-      { key: 'title', label: 'Titre de l’intervention', required: true },
-      { key: 'container', label: 'Nom du colloque', required: true },
-      { key: 'place', label: 'Ville' },
-      DOI_FIELD,
-      URL_FIELD,
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'container',
+        required: true,
+      },
+      {
+        key: 'place',
+      },
+      {
+        key: 'doi',
+      },
+      {
+        key: 'url',
+      },
     ],
   },
   {
     id: 'dictionary',
-    label: 'Une définition de dictionnaire en ligne',
-    clue: 'Par exemple sur le CNRTL ou Larousse.',
-    frequent: false,
-    creatorsLabel: 'Auteur ou organisme',
     hasCreators: true,
+    frequent: false,
     fullDate: false,
     hasEditors: false,
     canBeEdited: false,
     fields: [
-      { key: 'title', label: 'Mot défini', required: true },
-      { key: 'container', label: 'Nom du dictionnaire', required: true },
-      { ...URL_FIELD, required: true },
-      CONSULTED_FIELD,
+      {
+        key: 'title',
+        required: true,
+      },
+      {
+        key: 'container',
+        required: true,
+      },
+      {
+        key: 'url',
+        required: true,
+      },
+      {
+        key: 'consulted',
+      },
     ],
   },
   {
     id: 'other',
-    label: 'Autre chose : MOOC, logiciel, image, jeu',
-    clue: 'Pour tout autre support. Dites entre crochets de quoi il s’agit.',
-    frequent: false,
-    creatorsLabel: 'Auteur ou organisme',
     hasCreators: true,
+    frequent: false,
     fullDate: false,
     hasEditors: false,
     canBeEdited: false,
     fields: [
-      { key: 'title', label: 'Titre', required: true },
       {
-        key: 'mediaLabel',
-        label: 'Type de support',
-        placeholder: 'Cours en ligne',
+        key: 'title',
         required: true,
       },
-      { key: 'container', label: 'Éditeur ou plateforme' },
-      URL_FIELD,
+      {
+        key: 'mediaLabel',
+        required: true,
+      },
+      {
+        key: 'container',
+      },
+      {
+        key: 'url',
+      },
     ],
   },
-];
+] as const;
+
+export const SOURCE_TYPES: readonly SourceTypeDefinition[] = FORMATS.map(
+  ({ id, fields, ...format }) => {
+    const { fields: textes, ...presentation } =
+      editorial.toolContent['mise-en-forme-apa'].documentTypes[id];
+    return {
+      id,
+      ...format,
+      ...presentation,
+      creatorsLabel: 'creatorsLabel' in presentation ? presentation.creatorsLabel : '',
+      fields: fields.map(({ key, ...specification }) => ({
+        key,
+        ...specification,
+        ...textes[key as keyof typeof textes],
+      })),
+    };
+  },
+);
 
 export function sourceTypeDefinition(type: SourceType): SourceTypeDefinition {
   const definition = SOURCE_TYPES.find((candidate) => candidate.id === type);

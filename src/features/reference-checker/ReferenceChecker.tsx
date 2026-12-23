@@ -1,3 +1,5 @@
+import { InlineText } from '@/shared/ui/InlineText';
+import { editorial } from '@/content/editorial';
 import { useState, type SyntheticEvent } from 'react';
 import { Link } from 'react-router';
 import {
@@ -14,6 +16,8 @@ import { Term } from '@/shared/ui/Term';
 import panel from '@/shared/ui/Panel.module.css';
 
 type Status = 'idle' | 'loading' | 'done' | 'error';
+
+const textes = editorial.toolContent['verifier-reference'];
 
 function WorkSummary({ work }: { work: CrossrefWork }) {
   const year = work.issued?.['date-parts']?.[0]?.[0];
@@ -67,7 +71,7 @@ export function ReferenceChecker() {
               Collez la référence, son titre ou son <Term id="doi" />
             </>
           }
-          hint="Seul ce texte est envoyé à Crossref, une grande base internationale de références."
+          hint={textes.crossrefHint}
           value={text}
           onChange={setText}
         />
@@ -79,21 +83,16 @@ export function ReferenceChecker() {
       </form>
 
       <div aria-live="polite">
-        {status === 'error' && (
-          <p>
-            La vérification n’a pas abouti. Vérifiez votre connexion et réessayez, ou cherchez le
-            titre dans Google Scholar.
-          </p>
-        )}
+        {status === 'error' && <p>{textes.connectionAdvice}</p>}
 
         {status === 'done' && works.length === 0 && (
           <section className={panel.result}>
-            <h2 className={panel.stepTitle}>Rien de trouvé dans Crossref</h2>
+            <h2 className={panel.stepTitle}>{textes.noResultHeading}</h2>
             <p>
               {askedDoi
                 ? 'Ce DOI n’existe pas dans Crossref. C’est souvent le signe d’une référence inventée.'
                 : 'Cela ne prouve pas que la référence est fausse : Crossref ne contient pas tout, surtout pour les documents français.'}{' '}
-              Faites encore ces deux vérifications avant de l’écarter.
+              {textes.checkElsewhere}
             </p>
             <ul className={panel.choices}>
               <li>
@@ -122,12 +121,9 @@ export function ReferenceChecker() {
               ))}
             </ul>
             <p>
-              <strong>Regardez bien :</strong> une référence inventée emprunte souvent de vrais noms
-              ou une vraie revue. Vérifiez que le titre, les auteurs et l’année correspondent tous.
+              <InlineText text={textes.metadataAdvice} />
             </p>
-            <p>
-              Si c’est le bon document, ouvrez-le et vérifiez qu’il dit bien ce que l’IA affirme.
-            </p>
+            <p>{textes.resultAdvice}</p>
           </section>
         )}
       </div>

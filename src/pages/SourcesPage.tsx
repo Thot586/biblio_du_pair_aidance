@@ -1,3 +1,4 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { editorial } from '@/content/editorial';
 import { CREDITS } from '@/content/sources';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
@@ -25,6 +26,7 @@ export function SourcesPage() {
           </li>
         ))}
       </ul>
+      <PageBlocks page="sources" />
     </article>
   );
 }

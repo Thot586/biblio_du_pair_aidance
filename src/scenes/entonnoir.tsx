@@ -10,6 +10,8 @@ import {
 } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
+const exemples = editorial.sceneVisuals['entonnoir'];
+
 interface Layer {
   text: string;
   width: number;
@@ -19,10 +21,10 @@ interface Layer {
 }
 
 const LAYERS: readonly Layer[] = [
-  { text: 'La pair-aidance', width: 560, y: 34, fill: 'soft', textColor: 'ink' },
-  { text: 'en addictologie', width: 450, y: 104, fill: 'accentSoft', textColor: 'ink' },
-  { text: 'dans une équipe', width: 350, y: 174, fill: 'line', textColor: 'ink' },
-  { text: 'à son arrivée', width: 260, y: 244, fill: 'accent', textColor: 'paper' },
+  { text: exemples.theme, width: 560, y: 34, fill: 'soft', textColor: 'ink' },
+  { text: exemples.domaine, width: 450, y: 104, fill: 'accentSoft', textColor: 'ink' },
+  { text: exemples.cadre, width: 350, y: 174, fill: 'line', textColor: 'ink' },
+  { text: exemples.moment, width: 260, y: 244, fill: 'accent', textColor: 'paper' },
 ];
 
 function FunnelVisual(frame: SceneFrame) {
@@ -63,7 +65,7 @@ function FunnelVisual(frame: SceneFrame) {
           anchor="middle"
           size={24}
           weight={700}
-          lines={['Comment une personne pair-aidante', 'trouve-t-elle sa place dans l’équipe ?']}
+          lines={[exemples.questionLigneUne, exemples.questionLigneDeux]}
           display
         />
       </Card>

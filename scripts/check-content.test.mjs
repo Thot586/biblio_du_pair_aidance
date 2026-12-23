@@ -1,5 +1,6 @@
 import { deepEqual, match, ok } from 'node:assert/strict';
 import test from 'node:test';
+import defaults from '../src/content/editorial.defaults.json' with { type: 'json' };
 import contenu from '../src/content/editorial.json' with { type: 'json' };
 import { controlerContenu } from './check-content.mjs';
 
@@ -42,4 +43,16 @@ test('refuse les liens hors périmètre et laisse les caractères visibles ordin
   match(erreurs, /pages\/about\/sources : l’adresse interne/);
   match(erreurs, /pages\/about\/crossref : le type de lien/);
   match(erreurs, /pages\/home\/title : le texte contient/);
+});
+
+test('accepte les rubriques éditoriales et contrôle les nouveaux renvois', () => {
+  const exportDu = { ...structuredClone(contenu), ...structuredClone(defaults) };
+  exportDu.toolContent['atelier-question'].fields.what.example = 'Exemple éditorial';
+  exportDu.pageBlocks.about.push({
+    kind: 'paragraph',
+    text: 'Documentation : [voir les sources](/sources).',
+  });
+  deepEqual(controlerContenu(exportDu), []);
+  exportDu.toolContent['choisir-outil'].needs[0].lesson.to = '/inconnue';
+  match(controlerContenu(exportDu).join('\n'), /toolContent\/choisir-outil\/needs\/0\/lesson\/to/);
 });

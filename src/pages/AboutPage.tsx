@@ -1,3 +1,4 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { AUTHOR_CONTACT } from '@/content/contacts';
 import { editorial } from '@/content/editorial';
 import { AUTHORS, LAST_CHECKED, SITE_FULL_TITLE } from '@/content/site';
@@ -50,6 +51,7 @@ export function AboutPage() {
       <p>
         {page.updateBeforeDate} {LAST_CHECKED}.
       </p>
+      <PageBlocks page="about" />
     </article>
   );
 }

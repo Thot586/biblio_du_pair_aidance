@@ -1,3 +1,4 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { editorial } from '@/content/editorial';
 import { SITE_SUBTITLE, SITE_TITLE } from '@/content/site';
 import { Mosaic } from '@/features/mosaic/Mosaic';
@@ -32,6 +33,7 @@ export function HomePage() {
         <p className={styles.intro}>{page.courseIntroduction}</p>
         <Mosaic />
       </section>
+      <PageBlocks page="home" />
     </>
   );
 }

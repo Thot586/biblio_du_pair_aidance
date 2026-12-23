@@ -124,8 +124,9 @@ function termDocuments(): SearchDocument[] {
 
 const { about, glossary: glossaryPage, help, sources, tools } = editorial.pages;
 
-const PAGE_DOCUMENTS: readonly SearchDocument[] = [
+const PAGE_DOCUMENTS: readonly (SearchDocument & { page: keyof typeof editorial.pageBlocks })[] = [
   {
+    page: 'help',
     id: 'page:aide',
     kind: 'page',
     to: '/aide',
@@ -143,6 +144,7 @@ const PAGE_DOCUMENTS: readonly SearchDocument[] = [
     ].join(' '),
   },
   {
+    page: 'tools',
     id: 'page:outils',
     kind: 'page',
     to: '/outils',
@@ -152,6 +154,7 @@ const PAGE_DOCUMENTS: readonly SearchDocument[] = [
     body: tools.introduction,
   },
   {
+    page: 'glossary',
     id: 'page:glossaire',
     kind: 'page',
     to: '/glossaire',
@@ -161,6 +164,7 @@ const PAGE_DOCUMENTS: readonly SearchDocument[] = [
     body: '',
   },
   {
+    page: 'sources',
     id: 'page:sources',
     kind: 'page',
     to: '/sources',
@@ -173,6 +177,7 @@ const PAGE_DOCUMENTS: readonly SearchDocument[] = [
     ].join(' '),
   },
   {
+    page: 'about',
     id: 'page:a-propos',
     kind: 'page',
     to: '/a-propos',
@@ -189,6 +194,25 @@ export function buildSearchDocuments(): SearchDocument[] {
     ...course.flatMap(sectionDocuments),
     ...toolDocuments(),
     ...termDocuments(),
-    ...PAGE_DOCUMENTS,
+    ...PAGE_DOCUMENTS.map(({ page, ...document }) => {
+      const complement = editorial.pageBlocks[page].map(blockText).join(' ');
+      return {
+        ...document,
+        body: [document.body, stripInline(complement)].filter(Boolean).join(' '),
+      };
+    }),
+    ...(editorial.pageBlocks.home.length
+      ? [
+          {
+            id: 'page:accueil',
+            kind: 'page' as const,
+            to: '/',
+            title: editorial.pages.home.title,
+            excerpt: editorial.pages.home.introduction,
+            keywords: 'accueil',
+            body: stripInline(editorial.pageBlocks.home.map(blockText).join(' ')),
+          },
+        ]
+      : []),
   ];
 }

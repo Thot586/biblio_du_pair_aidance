@@ -14,6 +14,8 @@ import {
 } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
+const exemples = editorial.sceneVisuals['traduire-mesh'];
+
 const CONTENT_X = 44;
 const CONTENT_WIDTH = 552;
 
@@ -35,7 +37,7 @@ function TranslateVisual(frame: SceneFrame) {
           width={CONTENT_WIDTH}
           height={48}
           size={22}
-          text={typed('stigmatisation', appear(frame, 0, 0.15, 0.75))}
+          text={typed(exemples.saisie, appear(frame, 0, 0.15, 0.75))}
         />
         <Card
           x={CONTENT_X}
@@ -50,14 +52,14 @@ function TranslateVisual(frame: SceneFrame) {
             Terme officiel
           </Label>
           <Label x={64} y={250} size={28} weight={700}>
-            Stigmatisation sociale
+            {exemples.termeFrancais}
           </Label>
         </Card>
         <Label x={64} y={296} size={22} weight={500} color="muted" opacity={english}>
           En anglais
         </Label>
         <Label x={64} y={336} size={28} weight={700} color="accent" opacity={english}>
-          Social Stigma
+          {exemples.termeAnglais}
         </Label>
         <Marker x={54} y={308} width={296} height={42} progress={appear(frame, 2, 0.25, 0.85)} />
         <Arrow from={[358, 330]} to={[408, 330]} progress={nextTool} />

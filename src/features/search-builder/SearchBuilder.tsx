@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { Term } from '@/shared/ui/Term';
 import { createStore, useStore } from '@/shared/lib/createStore';
 import { Button } from '@/shared/ui/Button';
@@ -15,6 +16,8 @@ import {
   type Idea,
   type SearchLink,
 } from './searchLogic';
+
+const textes = editorial.toolContent['constructeur-equation'];
 
 const EMPTY_IDEA: Idea = { french: '', english: '' };
 const MAXIMUM_IDEAS = 3;
@@ -56,13 +59,9 @@ export function SearchBuilder() {
     <div className={panel.tool}>
       <section className={panel.step} aria-labelledby="mots-idees">
         <h2 id="mots-idees" className={panel.stepTitle}>
-          1. Notez les idées de votre question
+          {textes.ideasHeading}
         </h2>
-        <p>
-          Gardez deux ou trois idées. Pour chacune, écrivez plusieurs mots, séparés par des
-          virgules. Par exemple, Sam écrit « pair-aidance, médiateur de santé pair », puis «
-          addictologie, addiction ».
-        </p>
+        <p>{textes.ideasIntro}</p>
         {ideas.map((idea, index) => {
           const suggestions = suggestEnglish(idea.french).filter(
             (word) => !parseWords(idea.english).includes(word),
@@ -77,7 +76,7 @@ export function SearchBuilder() {
               />
               <Field
                 label="Mes mots en anglais"
-                hint="Facultatif, mais nécessaire pour PubMed."
+                hint={textes.englishHint}
                 value={idea.english}
                 onChange={(english) => update(index, { english })}
               />
@@ -120,39 +119,31 @@ export function SearchBuilder() {
             <div className={panel.actions}>
               <CopyButton label="Copier mon équation" html={equation} text={equation} />
             </div>
-            <p className={panel.note}>
-              Gardez-la dans votre journal de bord, avec le nom de l’outil et la date.
-            </p>
+            <p className={panel.note}>{textes.logAdvice}</p>
           </div>
         ) : (
-          <p>Elle apparaîtra ici dès que vous aurez écrit un mot.</p>
+          <p>{textes.equationEmpty}</p>
         )}
       </section>
 
       <section className={panel.step} aria-labelledby="mots-lancer">
         <h2 id="mots-lancer" className={panel.stepTitle}>
-          3. Lancez la recherche
+          {textes.searchHeading}
         </h2>
         {main.length === 0 ? (
-          <p>Les liens apparaîtront ici. Chacun s’ouvre dans un nouvel onglet.</p>
+          <p>{textes.searchEmpty}</p>
         ) : (
           <>
-            <p>
-              Chaque outil a son propre langage : nous avons adapté votre recherche pour vous. Si
-              vous avez trop ou trop peu de résultats, revenez ici et ajustez vos mots.
-            </p>
+            <p>{textes.searchAdvice}</p>
             <LinkList links={main} />
             {others.length > 0 && (
-              <MoreDetails title="Chercher ailleurs : thèses, mémoires, archives">
+              <MoreDetails title={textes.otherSearches}>
                 <LinkList links={others} />
               </MoreDetails>
             )}
           </>
         )}
-        <p className={panel.note}>
-          Vos mots restent sur cet appareil jusqu’à ce que vous cliquiez sur un lien. N’y mettez
-          jamais de nom de personne.
-        </p>
+        <p className={panel.note}>{textes.deviceNote}</p>
       </section>
     </div>
   );

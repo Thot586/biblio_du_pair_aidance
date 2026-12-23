@@ -1,3 +1,5 @@
+import { editorial } from '@/content/editorial';
+
 export interface SubjectAnswers {
   what: string;
   who: string;
@@ -16,49 +18,12 @@ export const EMPTY_ANSWERS: SubjectAnswers = {
   why: '',
 };
 
-export const SUBJECT_FIELDS: readonly {
-  key: keyof SubjectAnswers;
-  label: string;
-  hint: string;
-  example: string;
-}[] = [
-  {
-    key: 'what',
-    label: 'Quoi ?',
-    hint: 'Quel est votre thème ?',
-    example: 'la pair-aidance en addictologie',
-  },
-  {
-    key: 'who',
-    label: 'Qui ?',
-    hint: 'Quelles personnes sont concernées ?',
-    example: 'les équipes soignantes',
-  },
-  {
-    key: 'where',
-    label: 'Où ?',
-    hint: 'Dans quel lieu ou quel territoire ?',
-    example: 'dans un service hospitalier',
-  },
-  {
-    key: 'when',
-    label: 'Quand ?',
-    hint: 'À quel moment, sur quelle période ?',
-    example: 'à l’arrivée dans l’équipe',
-  },
-  {
-    key: 'how',
-    label: 'Comment ?',
-    hint: 'Quel point de vue vous intéresse ?',
-    example: 'à partir de témoignages',
-  },
-  {
-    key: 'why',
-    label: 'Pourquoi ?',
-    hint: 'Pourquoi ce sujet compte-t-il pour vous ?',
-    example: 'pour mieux préparer l’accueil',
-  },
-];
+export const SUBJECT_FIELDS = (Object.keys(EMPTY_ANSWERS) as (keyof SubjectAnswers)[]).map(
+  (key) => ({
+    key,
+    ...editorial.toolContent['atelier-question'].fields[key],
+  }),
+);
 
 /** « de la pair-aidance », « du soutien », « des pairs », « d'un groupe ». */
 export function withDe(phrase: string): string {

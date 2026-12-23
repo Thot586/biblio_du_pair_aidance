@@ -2,6 +2,8 @@ import { editorial } from '@/content/editorial';
 import { appear, Card, during, Label, Lines, lerp, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
+const exemples = editorial.sceneVisuals['qqoqcp'];
+
 interface Question {
   word: string;
   x: number;
@@ -22,13 +24,13 @@ const QUESTIONS: readonly Question[] = [
 
 /** Une réponse courte par étape, coupée à la main pour tenir dans la carte centrale. */
 const ANSWERS: readonly (readonly string[])[] = [
-  ['La place de', 'la pair-aidance'],
-  ['Personne pair-aidante', 'et équipe soignante'],
-  ['Service d’addictologie'],
-  ['Les premiers mois', 'après l’arrivée'],
-  ['À partir de ce que', 'vivent les personnes'],
-  ['Mieux accueillir', 'les pair-aidants'],
-  ['Un sujet bien précis'],
+  [exemples.quoiUn, exemples.quoiDeux],
+  [exemples.quiUn, exemples.quiDeux],
+  [exemples.ou],
+  [exemples.quandUn, exemples.quandDeux],
+  [exemples.commentUn, exemples.commentDeux],
+  [exemples.pourquoiUn, exemples.pourquoiDeux],
+  [exemples.conclusion],
 ];
 
 const LAST_STEP = 6;
@@ -39,7 +41,7 @@ function QuestionsVisual(frame: SceneFrame) {
     <Stage>
       <Card x={40} y={112} width={560} height={216} stroke="line" corner={28}>
         <Label x={320} y={160} anchor="middle" size={24} weight={700} display>
-          La pair-aidance en addictologie
+          {exemples.theme}
         </Label>
         <line x1={80} y1={182} x2={560} y2={182} stroke="var(--scene-line)" strokeWidth={2} />
         {ANSWERS.map((lines, index) => (

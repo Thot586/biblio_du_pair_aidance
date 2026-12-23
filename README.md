@@ -31,6 +31,12 @@ sans le recopier dans le site, lancez `npm run check:contenu -- chemin/vers/cont
 Pour construire le site avec cet export, placez le JSON validé à la place du fichier éditorial.
 Les dessins des animations, le nombre de leurs étapes et les moteurs des outils relèvent du code.
 
+Les textes d’aide et les exemples des outils, ainsi que certains exemples dans les dessins,
+sont dans `src/content/editorial.defaults.json`. Un export de l’atelier peut contenir ses propres
+valeurs, qui priment sur ces défauts. Les exports plus anciens récupèrent les rubriques manquantes.
+Aude peut aussi ajouter des blocs aux pages existantes : paragraphes, encadrés, listes, animations
+ou liens et documents. Le format définit les longueurs des textes placés dans les dessins.
+
 Les règles de rédaction sont dans `docs/PLAN.md`, le parcours et la navigation dans
 `docs/PARCOURS.md`, les scénarios des animations dans `docs/SCENES.md`.
 

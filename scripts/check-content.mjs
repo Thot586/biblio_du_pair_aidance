@@ -4,6 +4,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import { TOOL_ROUTES } from '../src/content/addresses.ts';
 import { linkTarget } from '../src/shared/lib/linkTarget.ts';
 import { parseInline } from '../src/shared/ui/inlineText/parseInline.ts';
+import defaults from '../src/content/editorial.defaults.json' with { type: 'json' };
 import schema from '../src/content/editorial.schema.json' with { type: 'json' };
 
 const validerLeSchema = new Ajv2020({ allErrors: true }).compile(schema);
@@ -50,6 +51,18 @@ function controlerStructure(contenu, erreurs) {
     '/glossary/id',
     erreurs,
   );
+  const besoins = contenu.toolContent['choisir-outil'].needs;
+  controlerUnicite(
+    besoins.map(({ id }) => id),
+    '/toolContent/choisir-outil/needs/id',
+    erreurs,
+  );
+  for (const [index, besoin] of besoins.entries()) {
+    if (linkTarget(besoin.lesson.to) !== 'internal')
+      erreurs.push(
+        `/toolContent/choisir-outil/needs/${index}/lesson/to : le lien doit rester dans le site.`,
+      );
+  }
   const groupes = contenu.toolGroups.flatMap(({ tools }) => tools);
   const outils = controlerUnicite(groupes, '/toolGroups/tools', erreurs);
   for (const outil of Object.keys(contenu.tools)) {
@@ -149,15 +162,19 @@ function controlerTextes(valeur, chemin, registre, erreurs) {
 
 export function controlerContenu(contenu) {
   if (!controleProfondeur(contenu)) return ['Le contenu est imbriqué trop profondément.'];
-  if (!validerLeSchema(contenu)) {
+  const complet =
+    contenu !== null && typeof contenu === 'object' && !Array.isArray(contenu)
+      ? { ...defaults, ...contenu }
+      : contenu;
+  if (!validerLeSchema(complet)) {
     return validerLeSchema.errors.map(({ instancePath, message, params }) => {
       const champ = params.missingProperty ?? params.additionalProperty ?? '';
       return `${instancePath || '/'}${champ ? ` (${champ})` : ''} : ${message}`;
     });
   }
   const erreurs = [];
-  const registre = controlerStructure(contenu, erreurs);
-  controlerTextes(contenu, '', registre, erreurs);
+  const registre = controlerStructure(complet, erreurs);
+  controlerTextes(complet, '', registre, erreurs);
   return erreurs;
 }
 

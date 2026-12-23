@@ -1,3 +1,4 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { useMemo, useState } from 'react';
 import { editorial } from '@/content/editorial';
 import { glossary } from '@/content/glossary';
@@ -42,6 +43,7 @@ export function GlossaryPage() {
           ))}
         </dl>
       )}
+      <PageBlocks page="glossary" />
     </article>
   );
 }

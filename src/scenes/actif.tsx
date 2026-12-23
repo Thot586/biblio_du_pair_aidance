@@ -10,6 +10,8 @@ import {
 } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
+const exemples = editorial.sceneVisuals['actif'];
+
 const TILE_SIZE = 66;
 const TILE_LEFT = 24;
 const LINE_LEFT = 110;
@@ -23,17 +25,17 @@ interface Row {
 }
 
 const ROWS: readonly Row[] = [
-  { letter: 'A', text: 'Propose-moi des mots-clés.', y: 31, fill: 'accent', textColor: 'paper' },
-  { letter: 'C', text: 'Mémoire sur la pair-aidance.', y: 109, fill: 'warm', textColor: 'paper' },
-  { letter: 'T', text: 'Emploie un langage simple.', y: 187, fill: 'soft', textColor: 'ink' },
+  { letter: 'A', text: exemples.action, y: 31, fill: 'accent', textColor: 'paper' },
+  { letter: 'C', text: exemples.contexte, y: 109, fill: 'warm', textColor: 'paper' },
+  { letter: 'T', text: exemples.tonalite, y: 187, fill: 'soft', textColor: 'ink' },
   {
     letter: 'I',
-    text: 'Agis comme un documentaliste.',
+    text: exemples.identite,
     y: 265,
     fill: 'accentSoft',
     textColor: 'ink',
   },
-  { letter: 'F', text: 'Présente-les dans un tableau.', y: 343, fill: 'line', textColor: 'ink' },
+  { letter: 'F', text: exemples.format, y: 343, fill: 'line', textColor: 'ink' },
 ];
 
 function ActifVisual(frame: SceneFrame) {

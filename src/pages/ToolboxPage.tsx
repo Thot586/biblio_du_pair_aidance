@@ -1,3 +1,4 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { editorial } from '@/content/editorial';
 import { TOOL_GROUPS } from '@/features/tools/catalog';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
@@ -27,6 +28,7 @@ export function ToolboxPage() {
           </LinkRowList>
         </section>
       ))}
+      <PageBlocks page="tools" />
     </article>
   );
 }
