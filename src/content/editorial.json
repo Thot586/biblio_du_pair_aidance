@@ -788,7 +788,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Cela dépend de l’outil. Les outils français acceptent en général ET, OU, SAUF. PubMed attend AND, OR, NOT, en majuscules. Sur Google et Google Scholar, un simple espace vaut ET, et le signe moins remplace SAUF."
+                  "text": "Cela dépend de l’outil. Les outils français acceptent en général ET, OU, SAUF. Dans la barre de recherche de Cairn, écrivez SANS à la place de SAUF. PubMed attend AND, OR, NOT, en majuscules. Sur Google et Google Scholar, un simple espace vaut ET, et le signe moins remplace SAUF."
                 },
                 {
                   "kind": "paragraph",
@@ -1163,7 +1163,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Vous verrez peut-être cet [[operateurs|opérateur]] dans d’anciens supports. Il ne figure pas dans l’aide de Google Scholar, et nos essais n’ont montré aucun effet clair. Préférez les guillemets, ou le champ « dans le titre » de la recherche avancée."
+                  "text": "Vous verrez peut-être cet [[operateurs|opérateur]] dans d’anciens supports. Il ne figure pas dans l’aide de Google Scholar. Son effet n’est pas garanti. Préférez les guillemets, ou le champ « dans le titre » de la recherche avancée."
                 }
               ]
             },
@@ -2478,7 +2478,7 @@
               "rows": [
                 [
                   "Discuter, trouver des idées",
-                  "ChatGPT, Le Chat (Mistral), Gemini, Claude, Copilot",
+                  "ChatGPT, Vibe de Mistral (ancien Le Chat), Gemini, Claude, Copilot",
                   "Souvent oui par défaut : vérifiez vos réglages"
                 ],
                 [
@@ -2493,8 +2493,8 @@
                 ],
                 [
                   "Interroger vos propres documents",
-                  "NotebookLM, SciSpace, Humata",
-                  "NotebookLM et SciSpace annoncent que non"
+                  "Gemini Notebook (ancien NotebookLM), SciSpace, Humata",
+                  "SciSpace annonce que non. Gemini Notebook aussi, sauf si vous envoyez un avis"
                 ],
                 [
                   "Corriger votre français",
@@ -2692,7 +2692,7 @@
               "kind": "callout",
               "tone": "rule",
               "title": "Ce que dit la CNIL",
-              "text": "Selon la CNIL, on ne soumet à un outil d’IA que ce qu’on est autorisé à partager. Sa fiche grand public déconseille d’y saisir son nom, son adresse, ses mots de passe, ses données bancaires ou ses problèmes personnels."
+              "text": "La CNIL déconseille de saisir des informations privées dans une IA. Par exemple : nom, adresse, mots de passe, données bancaires, problèmes personnels. Ne soumettez que ce que vous êtes autorisé à partager."
             },
             {
               "kind": "paragraph",
@@ -2745,7 +2745,7 @@
             },
             {
               "kind": "paragraph",
-              "text": "Dans une étude menée auprès de lycéens, ceux qui s’entraînaient avec GPT-4 réussissaient mieux pendant l’exercice, puis moins bien que les autres une fois l’outil retiré (Bastani et al., 2025). Ces résultats concernent des lycéens. Ils suggèrent tout de même qu’on apprend moins quand l’outil fait le travail à notre place. Or votre mémoire vous prépare aussi à votre métier."
+              "text": "Dans une étude menée auprès de lycéens, certains s’entraînaient avec un outil proche de ChatGPT. Ils réussissaient mieux pendant l’exercice. Une fois l’outil retiré, ils réussissaient moins bien que les autres (Bastani et al., 2025). Avec une version réglée pour guider l’élève, ce recul disparaissait en grande partie. Ces résultats concernent des lycéens. Ils suggèrent tout de même que vous apprenez moins quand l’outil fait le travail à votre place. Or votre mémoire vous prépare aussi à votre métier."
             },
             {
               "kind": "heading",
@@ -2759,7 +2759,7 @@
               "kind": "callout",
               "tone": "warning",
               "title": "Si vous allez mal",
-              "text": "Parlez-en à une personne de confiance ou à un soignant. Si vous pensez au suicide, ou si vous vous inquiétez pour quelqu’un, le **3114** est le numéro national de prévention du suicide : il est gratuit, ouvert 24 heures sur 24 et 7 jours sur 7. Plus d’informations sur [3114.fr](https://3114.fr/)."
+              "text": "Parlez-en à une personne de confiance ou à un soignant. Si vous pensez au suicide, ou si vous vous inquiétez pour quelqu’un, le **3114** est le numéro national de prévention du suicide : il est gratuit, ouvert 24 heures sur 24 et 7 jours sur 7. En cas de danger immédiat, appelez le 15 ou le 112. Plus d’informations sur [3114.fr](https://3114.fr/)."
             },
             {
               "kind": "heading",
@@ -2775,7 +2775,7 @@
             },
             {
               "kind": "paragraph",
-              "text": "Une demande simple consommerait de l’ordre de 0,24 à 0,55 Wh selon les estimations, soit à peu près autant qu’une recherche Google estimée en 2009. Les demandes longues, le raisonnement approfondi et la vidéo coûtent bien plus. À grande échelle, les centres de données représentaient environ 1,5 % de l’électricité mondiale en 2024, et pourraient plus que doubler d’ici 2030 (Agence internationale de l’énergie, 2025)."
+              "text": "Une demande simple consommerait de l’ordre de 0,24 à 0,42 Wh selon les estimations, soit à peu près autant qu’une recherche Google estimée en 2009. Les demandes longues, le raisonnement approfondi et la vidéo coûtent bien plus. À grande échelle, les centres de données représentaient environ 1,5 % de l’électricité mondiale en 2024, et pourraient plus que doubler d’ici 2030 (Agence internationale de l’énergie, 2025)."
             },
             {
               "kind": "callout",
@@ -2878,7 +2878,7 @@
           "blocks": [
             {
               "kind": "paragraph",
-              "text": "Votre lecteur ne pourrait pas vérifier une réponse d’IA : la même question donne une réponse différente à chaque fois. La BU de Lyon 1 recommande donc une déclaration d’usage, sous forme de tableau en annexe."
+              "text": "Votre lecteur ne pourrait pas vérifier une réponse d’IA : la même question peut donner une réponse différente. La BU de Lyon 1 recommande donc une déclaration d’usage, sous forme de tableau en annexe."
             },
             {
               "kind": "table",
@@ -2886,7 +2886,7 @@
               "headers": ["Outil", "Étape", "Demande utilisée", "Ce que j’ai vérifié ou modifié"],
               "rows": [
                 [
-                  "Le Chat",
+                  "Vibe",
                   "Trouver des [[mot-cle|mots-clés]]",
                   "Propose dix mots-clés sur…",
                   "J’ai gardé quatre mots, vérifiés dans PubMed"
@@ -3158,7 +3158,7 @@
       "id": "ia-generative",
       "term": "IA générative",
       "definition": "Un programme qui produit du texte ou des images à partir d’une demande écrite.",
-      "detail": "ChatGPT, Le Chat, Claude, Gemini ou Copilot en sont des exemples. Ces outils prédisent la suite la plus probable d’un texte. Ils ne vérifient pas si c’est vrai.",
+      "detail": "ChatGPT, Vibe (ancien Le Chat), Claude, Gemini ou Copilot en sont des exemples. Ces outils prédisent la suite la plus probable d’un texte. Ils ne vérifient pas si c’est vrai.",
       "forms": ["IA générative", "IA génératives"]
     },
     {

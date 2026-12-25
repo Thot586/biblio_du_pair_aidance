@@ -11,9 +11,12 @@ export interface InTextCitation {
   firstMention?: string;
 }
 
+/** Une œuvre traduite ou republiée porte 2 années : « 1963/1975 ». */
 function yearOf(entry: ReferenceEntry): string {
   const year = entry.date?.year.trim();
-  return year ? year : formatDate(undefined);
+  if (!year) return formatDate(undefined);
+  const original = entry.type === 'book' ? entry.originalYear?.trim() : '';
+  return original ? `${original}/${year}` : year;
 }
 
 function nameFor(creators: readonly Creator[], connector: string): string {

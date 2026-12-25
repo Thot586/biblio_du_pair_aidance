@@ -29,6 +29,12 @@ describe('citeInText', () => {
     ).toBe('(A et al., 2020)');
   });
 
+  it('donne les 2 années d’un livre traduit, la première d’abord', () => {
+    expect(citeInText({ ...base, type: 'book', originalYear: '1963' }).parenthetical).toBe(
+      '(Castro, 1963/2020)',
+    );
+  });
+
   it('écrit « s. d. » sans date', () => {
     const { date: _date, ...undated } = base;
     expect(citeInText(undated).parenthetical).toBe('(Castro, s. d.)');

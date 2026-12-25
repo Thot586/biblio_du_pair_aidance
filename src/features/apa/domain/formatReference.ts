@@ -113,7 +113,7 @@ function bookSegments(entry: ReferenceEntry): Segment[] {
     opening(entry),
     titleBlock(entry),
     sentence(entry.publisher, 'container'),
-    original ? [piece(`(Ouvrage original publié en ${original})`, 'details')] : [],
+    original ? [piece(`(Œuvre originale publiée en ${original})`, 'details')] : [],
     link(entry),
   );
 }

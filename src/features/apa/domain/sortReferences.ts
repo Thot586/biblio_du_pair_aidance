@@ -1,10 +1,27 @@
 import { compareFrench } from '@/shared/lib/text';
-import { sortingName } from './names';
+import { initials, sortingName } from './names';
 import type { ReferenceEntry } from './types';
 
-function nameKey(entry: ReferenceEntry): string {
-  const [first] = entry.creators;
-  return first ? sortingName(first) : entry.title;
+/** Une clé par auteur : le nom puis les initiales. Sans auteur, le titre. */
+function nameKeys(entry: ReferenceEntry): string[] {
+  if (entry.creators.length === 0) return [entry.title];
+  return entry.creators.map((creator) =>
+    creator.kind === 'person'
+      ? `${sortingName(creator)}, ${initials(creator.given)}`
+      : sortingName(creator),
+  );
+}
+
+/** Auteur après auteur : à égalité, la liste la plus courte passe devant. */
+function compareNames(a: ReferenceEntry, b: ReferenceEntry): number {
+  const others = nameKeys(b);
+  for (const [index, name] of nameKeys(a).entries()) {
+    const other = others[index];
+    if (other === undefined) break;
+    const order = compareFrench(name, other);
+    if (order !== 0) return order;
+  }
+  return a.creators.length - b.creators.length;
 }
 
 function yearKey(entry: ReferenceEntry): number {
@@ -15,8 +32,7 @@ function yearKey(entry: ReferenceEntry): number {
 /** Ordre de la liste : alphabétique, un auteur seul avant ses cosignatures, puis par date. */
 export function compareReferences(a: ReferenceEntry, b: ReferenceEntry): number {
   return (
-    compareFrench(nameKey(a), nameKey(b)) ||
-    a.creators.length - b.creators.length ||
+    compareNames(a, b) ||
     yearKey(a) - yearKey(b) ||
     compareFrench(a.title, b.title)
   );

@@ -120,7 +120,7 @@ describe('formatReference', () => {
         originalYear: '1963',
       }),
     ).toBe(
-      'Goffman, E. (1975). Stigmate (A. Kihm, Trad.). Minuit. (Ouvrage original publié en 1963)',
+      'Goffman, E. (1975). Stigmate (A. Kihm, Trad.). Minuit. (Œuvre originale publiée en 1963)',
     );
   });
 
