@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Browser,
@@ -182,25 +183,7 @@ function PubmedVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'pubmed',
-  title: 'Comment faire une première recherche sur PubMed ?',
-  legend: 'Écran de PubMed. Encadrés rouges : ce que Sam utilise.',
-  note: 'Sam : cas fictif. Écran redessiné et simplifié.',
-  steps: [
-    {
-      caption:
-        'Sam ouvre PubMed et tape "peer support"[tiab]. [tiab] cherche dans le titre et le résumé.',
-    },
-    { caption: 'Les résultats s’affichent, en anglais.' },
-    {
-      caption: 'À gauche, Sam coche le filtre Free full text pour voir les textes gratuits.',
-    },
-    { caption: 'Sam garde les dix dernières années, avec le filtre de dates.' },
-    {
-      caption: 'Le bouton Cite donne la référence en [[apa|APA]]. Sam vérifie les majuscules.',
-    },
-  ],
-  conclusion:
-    'Des mots anglais, deux filtres, puis le bouton Cite : la référence reste à vérifier.',
+  ...editorial.scenes['pubmed'],
   Visual: PubmedVisual,
 };
 

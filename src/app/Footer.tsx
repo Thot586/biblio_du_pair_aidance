@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { editorial } from '@/content/editorial';
 import { AUTHORS, SITE_FULL_TITLE } from '@/content/site';
 import { DisplaySettingsLink } from '@/features/preferences/DisplaySettingsLink';
 import styles from './Footer.module.css';
@@ -33,11 +34,13 @@ export function Footer() {
       <div className={styles.inner}>
         <div className={styles.text}>
           <p className={styles.title}>{SITE_FULL_TITLE}</p>
-          <p>Conception : {AUTHORS.join(' et ')}.</p>
+          <p>
+            {editorial.pages.about.authorsLabel} : {AUTHORS.join(' et ')}.
+          </p>
           <p className={styles.links}>
-            <Link to="/sources">Sources</Link>
-            <Link to="/aide">Qui peut m’aider ?</Link>
-            <Link to="/a-propos">À propos et confidentialité</Link>
+            <Link to="/sources">{editorial.pages.sources.title}</Link>
+            <Link to="/aide">{editorial.pages.help.title}</Link>
+            <Link to="/a-propos">{editorial.pages.about.title}</Link>
             <DisplaySettingsLink>Affichage : texte, police, couleurs</DisplaySettingsLink>
           </p>
         </div>

@@ -20,10 +20,31 @@ Aucun compte, aucune mesure d'audience : la progression reste dans le navigateur
 
 ## Modifier le contenu
 
-Le contenu est dans `src/content/`, séparé du code. Pour corriger une phrase, modifiez le fichier de
-la section dans `src/content/sections/`. Les règles de rédaction sont dans `docs/PLAN.md`, le
-parcours et la navigation dans `docs/PARCOURS.md`, les scénarios des animations dans
-`docs/SCENES.md`.
+Le contenu se modifie dans le portail `espace.fenohasina.fr`. Le site demande la version en ligne
+au démarrage (`/du/publication.json`, 3 secondes au plus) et l'affiche tout de suite. Si le portail
+ne répond pas, ou répond autre chose que prévu, le site affiche `src/content/editorial.json`.
+Le portail montre aussi le brouillon dans un cadre, à l'adresse du site suivie de `?apercu=1`.
+
+Chaque construction en ligne (envoi sur `main`, bouton, puis une fois par semaine) reprend la
+publication comme contenu de secours, après contrôle. Ce remplacement vaut pour la construction
+seulement : le fichier du dépôt ne change pas.
+
+Le format est dans `src/content/editorial.schema.json`, le même que dans le portail. Pour contrôler
+un export : `npm run check:contenu -- chemin/vers/contenu.json`. Dans `editorial.json`, le tableau
+`sections` fixe l'ordre du parcours. Conservez les `id` et `slug` des sections et les `slug` des
+leçons déjà publiées : les liens et la progression les utilisent.
+
+Une section peut avoir une couleur (`aubergine`, `sarcelle`, `rose`, `cerise`) et n'avoir aucun
+quiz. Une page peut montrer une image ou un document : leurs adresses mènent seulement à
+`fichiers.fenohasina.fr`.
+
+Les textes d'aide et les exemples des outils, ainsi que certains exemples dans les dessins, sont
+dans `src/content/editorial.defaults.json`. Un export du portail peut contenir ses propres valeurs,
+qui passent devant. Les dessins des animations, le nombre de leurs étapes et les moteurs des outils
+relèvent du code.
+
+Les règles de rédaction sont dans `docs/PLAN.md`, le parcours et la navigation dans
+`docs/PARCOURS.md`, les scénarios des animations dans `docs/SCENES.md`.
 
 Dans les textes :
 
@@ -44,9 +65,9 @@ npm run check:liens  # liens externes
 
 ## Publication
 
-Le site est publié sur GitHub Pages à chaque envoi sur `main`. Le workflow
-`.github/workflows/pages.yml` lance `npm run check` puis `npm run build`, et ne publie que si le
-contrôle passe. Dans les réglages du dépôt, Pages doit avoir pour source « GitHub Actions ». Pour
+Le site est publié sur GitHub Pages à chaque envoi sur `main`, et une fois par semaine. Le workflow
+`.github/workflows/pages.yml` lance `npm run check`, reprend la publication du portail, construit,
+et ne publie que si le contrôle passe. Dans les réglages du dépôt, Pages doit avoir pour source « GitHub Actions ». Pour
 republier sans modification : onglet Actions, « Publier le site », « Run workflow ».
 
 ## Technique

@@ -53,3 +53,17 @@
     justify-content: space-between;
   }
 }
+
+.section[data-section-color] .top {
+  border-left: 5px solid var(--section-color);
+  padding-left: var(--space-3);
+}
+
+.section[data-section-color] .meta {
+  font-weight: 700;
+  color: var(--section-color);
+}
+
+.section[data-section-color] .mark[data-done='false'] {
+  color: var(--section-color);
+}

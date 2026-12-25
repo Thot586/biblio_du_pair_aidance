@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import type { ReactNode } from 'react';
 import {
   appear,
@@ -173,22 +174,7 @@ function ZoteroVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'zotero',
-  title: 'Comment Zotero aide-t-il à citer ?',
-  legend: 'Écrans du navigateur, de Zotero et de Word.',
-  note: 'Sam : cas fictif. Écrans redessinés et simplifiés.',
-  steps: [
-    { caption: 'Sam ouvre un article dans son navigateur.' },
-    {
-      caption: 'Un clic sur le bouton de [[zotero|Zotero]] enregistre la référence.',
-    },
-    { caption: 'Sam la retrouve dans sa bibliothèque Zotero, avec les autres.' },
-    { caption: 'Dans Word, Sam insère la citation en deux clics.' },
-    {
-      caption: 'Zotero écrit la [[bibliographie|bibliographie]] tout seul. Il reste à la relire.',
-    },
-  ],
-  conclusion:
-    'Zotero enregistre la référence, l’insère dans le texte et écrit la bibliographie. Il reste à la relire.',
+  ...editorial.scenes['zotero'],
   Visual: ZoteroVisual,
 };
 

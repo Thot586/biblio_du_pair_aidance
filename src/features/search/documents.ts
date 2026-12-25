@@ -1,5 +1,6 @@
 import { CONTACT_PLACES } from '@/content/contacts';
 import { course } from '@/content/course';
+import { editorial } from '@/content/editorial';
 import { glossary } from '@/content/glossary';
 import { SHORTCUTS } from '@/content/shortcuts';
 import type { Block, Lesson, Section } from '@/content/types';
@@ -40,6 +41,10 @@ function blockText(block: Block): string {
       return [block.before.text, block.after.text, block.why ?? ''].join(' ');
     case 'display':
       return block.label;
+    case 'image':
+      return [block.alt, block.caption, block.credit].join(' ');
+    case 'document':
+      return [block.title, block.description, block.credit].join(' ');
     case 'reference':
     case 'scene':
     case 'tool':
@@ -78,15 +83,19 @@ function sectionDocuments(section: Section): SearchDocument[] {
       keywords: section.shortTitle,
       body: '',
     },
-    {
-      id: `quiz:${section.slug}`,
-      kind: 'course',
-      to: `/${section.slug}/quiz`,
-      title: `Le quiz : ${section.shortTitle}`,
-      excerpt: 'Pour vérifier ce que vous avez compris, sans note.',
-      keywords: 'quiz test exercice',
-      body: '',
-    },
+    ...(section.quiz.length > 0
+      ? [
+          {
+            id: `quiz:${section.slug}`,
+            kind: 'course' as const,
+            to: `/${section.slug}/quiz`,
+            title: `Le quiz : ${section.shortTitle}`,
+            excerpt: 'Pour vérifier ce que vous avez compris, sans note.',
+            keywords: 'quiz test exercice',
+            body: '',
+          },
+        ]
+      : []),
     ...section.lessons.map((lesson) => lessonDocument(section, lesson)),
   ];
 }
@@ -121,54 +130,69 @@ function termDocuments(): SearchDocument[] {
   }));
 }
 
-const PAGE_DOCUMENTS: readonly SearchDocument[] = [
+const { about, glossary: glossaryPage, help, sources, tools } = editorial.pages;
+
+const PAGE_DOCUMENTS: readonly (SearchDocument & { page: keyof typeof editorial.pageBlocks })[] = [
   {
+    page: 'help',
     id: 'page:aide',
     kind: 'page',
     to: '/aide',
-    title: 'Qui peut m’aider ?',
-    excerpt: 'Les documentalistes et les bibliothèques qui peuvent vous accompagner.',
+    title: help.title,
+    excerpt: help.searchDescription,
     keywords: 'aide contact documentaliste bibliothèque bibliothécaire personne',
-    body: CONTACT_PLACES.map(
-      (place) =>
-        `${place.name} ${place.topics} ${place.people.map((person) => person.name).join(' ')}`,
-    ).join(' '),
+    body: [
+      help.introduction,
+      help.universityIntroduction,
+      ...CONTACT_PLACES.map((place) =>
+        [place.name, place.topics, place.details, ...place.people.map(({ name }) => name)].join(
+          ' ',
+        ),
+      ),
+    ].join(' '),
   },
   {
+    page: 'tools',
     id: 'page:outils',
     kind: 'page',
     to: '/outils',
-    title: 'Boîte à outils',
-    excerpt: 'Tous les outils du site, rangés selon ce que vous voulez faire.',
+    title: tools.title,
+    excerpt: tools.searchDescription,
     keywords: 'outils',
-    body: '',
+    body: tools.introduction,
   },
   {
+    page: 'glossary',
     id: 'page:glossaire',
     kind: 'page',
     to: '/glossaire',
-    title: 'Glossaire',
-    excerpt: 'Les mots de la recherche, expliqués simplement.',
+    title: glossaryPage.title,
+    excerpt: glossaryPage.introduction,
     keywords: 'mots définition vocabulaire lexique',
     body: '',
   },
   {
+    page: 'sources',
     id: 'page:sources',
     kind: 'page',
     to: '/sources',
-    title: 'Sources',
-    excerpt: 'Les documents sur lesquels s’appuie ce support.',
+    title: sources.title,
+    excerpt: sources.searchDescription,
     keywords: 'sources références',
-    body: '',
+    body: [
+      sources.introduction,
+      ...editorial.sources.map(({ title, note }) => [title, note].join(' ')),
+    ].join(' '),
   },
   {
+    page: 'about',
     id: 'page:a-propos',
     kind: 'page',
     to: '/a-propos',
-    title: 'À propos et confidentialité',
-    excerpt: 'Qui a conçu ce support, et ce que deviennent vos données.',
+    title: about.title,
+    excerpt: about.searchDescription,
     keywords: 'confidentialité données auteurs conception',
-    body: 'accessibilité affichage taille du texte police dyslexie OpenDyslexic couleurs thème sombre mouvements animations lecteur d’écran',
+    body: stripInline(Object.values(about).join(' ')),
   },
 ];
 
@@ -178,6 +202,25 @@ export function buildSearchDocuments(): SearchDocument[] {
     ...course.flatMap(sectionDocuments),
     ...toolDocuments(),
     ...termDocuments(),
-    ...PAGE_DOCUMENTS,
+    ...PAGE_DOCUMENTS.map(({ page, ...document }) => {
+      const complement = editorial.pageBlocks[page].map(blockText).join(' ');
+      return {
+        ...document,
+        body: [document.body, stripInline(complement)].filter(Boolean).join(' '),
+      };
+    }),
+    ...(editorial.pageBlocks.home.length
+      ? [
+          {
+            id: 'page:accueil',
+            kind: 'page' as const,
+            to: '/',
+            title: editorial.pages.home.title,
+            excerpt: editorial.pages.home.introduction,
+            keywords: 'accueil',
+            body: stripInline(editorial.pageBlocks.home.map(blockText).join(' ')),
+          },
+        ]
+      : []),
   ];
 }

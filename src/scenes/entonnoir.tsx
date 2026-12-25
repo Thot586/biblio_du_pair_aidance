@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Card,
@@ -9,6 +10,8 @@ import {
 } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
+const exemples = editorial.sceneVisuals['entonnoir'];
+
 interface Layer {
   text: string;
   width: number;
@@ -18,10 +21,10 @@ interface Layer {
 }
 
 const LAYERS: readonly Layer[] = [
-  { text: 'La pair-aidance', width: 560, y: 34, fill: 'soft', textColor: 'ink' },
-  { text: 'en addictologie', width: 450, y: 104, fill: 'accentSoft', textColor: 'ink' },
-  { text: 'dans une équipe', width: 350, y: 174, fill: 'line', textColor: 'ink' },
-  { text: 'à son arrivée', width: 260, y: 244, fill: 'accent', textColor: 'paper' },
+  { text: exemples.theme, width: 560, y: 34, fill: 'soft', textColor: 'ink' },
+  { text: exemples.domaine, width: 450, y: 104, fill: 'accentSoft', textColor: 'ink' },
+  { text: exemples.cadre, width: 350, y: 174, fill: 'line', textColor: 'ink' },
+  { text: exemples.moment, width: 260, y: 244, fill: 'accent', textColor: 'paper' },
 ];
 
 function FunnelVisual(frame: SceneFrame) {
@@ -62,7 +65,7 @@ function FunnelVisual(frame: SceneFrame) {
           anchor="middle"
           size={24}
           weight={700}
-          lines={['Comment une personne pair-aidante', 'trouve-t-elle sa place dans l’équipe ?']}
+          lines={[exemples.questionLigneUne, exemples.questionLigneDeux]}
           display
         />
       </Card>
@@ -72,29 +75,7 @@ function FunnelVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'entonnoir',
-  title: 'Comment resserrer un sujet trop large ?',
-  legend: 'Chaque bande précise le sujet de Sam. En bas, la question qui en sort.',
-  note: 'Sam : cas fictif.',
-  steps: [
-    {
-      caption:
-        'Au départ, Sam a un sujet très large : la pair-aidance. Trop large pour un mémoire de 25 à 30 pages.',
-    },
-    {
-      caption: 'Sam choisit d’abord un domaine bien connu : l’addictologie, son lieu de travail.',
-    },
-    {
-      caption: 'Puis Sam précise le cadre : le travail au sein d’une équipe.',
-    },
-    {
-      caption:
-        'Enfin, Sam choisit un moment : l’arrivée dans cette équipe, et les premiers mois qui suivent.',
-    },
-    {
-      caption: 'Sam a maintenant une question précise : elle dit quoi chercher, et quoi lire.',
-    },
-  ],
-  conclusion: 'Un domaine, un cadre, un moment : le sujet devient une question précise.',
+  ...editorial.scenes['entonnoir'],
   Visual: FunnelVisual,
 };
 

@@ -6,7 +6,7 @@
   "description": "Support pédagogique pour la recherche bibliographique et l'utilisation de l'IA dans le cadre du DU de pair aidance",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run check:contenu && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
@@ -14,8 +14,10 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run lint && npm run test",
-    "check:liens": "node scripts/check-links.mjs"
+    "check": "npm run check:contenu && npm run typecheck && npm run lint && npm run test && node --experimental-strip-types --test scripts/check-content.test.mjs scripts/publication.test.mjs scripts/colors.test.mjs",
+    "check:liens": "node scripts/check-links.mjs",
+    "contenu:portail": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/publication.mjs",
+    "check:contenu": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
@@ -35,6 +37,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "ajv": "^8.20.0",
     "axe-core": "^4.14.0",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",

@@ -1,18 +1,19 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
+import { editorial } from '@/content/editorial';
 import { TOOL_GROUPS } from '@/features/tools/catalog';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { LinkRow, LinkRowList } from '@/shared/ui/LinkRow';
 import styles from './ToolboxPage.module.css';
 
+const page = editorial.pages.tools;
+
 export function ToolboxPage() {
-  usePageTitle('Boîte à outils');
+  usePageTitle(page.title);
 
   return (
     <article className={styles.page}>
-      <h1>Boîte à outils</h1>
-      <p className={styles.lead}>
-        Que voulez-vous faire ? Ces outils fonctionnent dans votre navigateur : ce que vous écrivez
-        reste sur votre appareil.
-      </p>
+      <h1>{page.title}</h1>
+      <p className={styles.lead}>{page.introduction}</p>
       {TOOL_GROUPS.map((group) => (
         <section key={group.title} className={styles.group}>
           <h2>{group.title}</h2>
@@ -27,6 +28,7 @@ export function ToolboxPage() {
           </LinkRowList>
         </section>
       ))}
+      <PageBlocks page="tools" />
     </article>
   );
 }

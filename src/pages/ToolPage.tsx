@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { useParams } from 'react-router';
+import { editorial } from '@/content/editorial';
 import { TOOLS } from '@/features/tools/catalog';
 import { ToolView } from '@/features/tools/ToolView';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
@@ -16,7 +17,9 @@ export function ToolPage() {
 
   return (
     <article className={styles.page}>
-      <Breadcrumb crumbs={[{ label: 'Boîte à outils', to: '/outils' }, { label: tool.title }]} />
+      <Breadcrumb
+        crumbs={[{ label: editorial.pages.tools.title, to: '/outils' }, { label: tool.title }]}
+      />
       <h1>{tool.title}</h1>
       <p>{tool.summary}</p>
       <Suspense fallback={<p>Chargement de l’outil.</p>}>

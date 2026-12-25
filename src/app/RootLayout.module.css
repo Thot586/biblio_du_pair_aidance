@@ -31,3 +31,12 @@
 .skipLink:focus {
   top: var(--space-2);
 }
+
+.draft {
+  padding: var(--space-1) var(--gutter);
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  background: var(--color-warning-bg);
+  border-bottom: 1px solid var(--color-border);
+}

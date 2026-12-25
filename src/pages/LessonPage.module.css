@@ -127,6 +127,24 @@
   border-left-color: var(--color-primary);
 }
 
+.layout[data-section-color] .top,
+.layout[data-section-color] .essential {
+  border-left: 5px solid var(--section-color);
+}
+
+.layout[data-section-color] .top {
+  padding-left: var(--space-3);
+}
+
+.layout[data-section-color] .meta {
+  font-weight: 700;
+  color: var(--section-color);
+}
+
+.layout[data-section-color] .pageList a[aria-current='page'] {
+  border-left-color: var(--section-color);
+}
+
 @media (min-width: 40rem) {
   .pager {
     flex-direction: row;

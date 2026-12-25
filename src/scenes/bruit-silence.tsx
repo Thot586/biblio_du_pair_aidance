@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import type { ReactNode } from 'react';
 import {
   appear,
@@ -137,30 +138,7 @@ function NoiseSilenceVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'bruit-silence',
-  title: 'Trop de résultats, ou presque rien : que faire ?',
-  legend: 'Chaque carré : un résultat. En couleur : les résultats utiles.',
-  note: 'Chiffres illustratifs.',
-  steps: [
-    {
-      caption:
-        'Une recherche trop large donne du [[bruit|bruit]] : beaucoup de résultats, mais peu d’utiles.',
-    },
-    {
-      caption: 'Pour réduire le bruit, on resserre : ET, guillemets, filtre de date.',
-    },
-    {
-      caption:
-        'À l’inverse, une recherche trop étroite donne du [[silence|silence]] : presque rien.',
-    },
-    {
-      caption: 'Pour réduire le silence, on élargit : OU, synonymes, anglais, autre outil.',
-    },
-    {
-      caption: 'On ajuste ainsi plusieurs fois, jusqu’à obtenir des résultats vraiment utiles.',
-    },
-  ],
-  conclusion:
-    'Trop de bruit : on resserre. Trop de silence : on élargit. On ajuste jusqu’à des résultats utiles.',
+  ...editorial.scenes['bruit-silence'],
   Visual: NoiseSilenceVisual,
 };
 

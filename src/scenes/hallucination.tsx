@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Card,
@@ -151,24 +152,7 @@ function HallucinationVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'hallucination',
-  title: 'Pourquoi vérifier une référence donnée par une IA ?',
-  legend:
-    'Coche : l’article existe. Croix : il est inventé. Point d’interrogation : il existe, mais ne dit pas ce qu’affirme l’IA.',
-  note: 'Sam : cas fictif. Articles fictifs.',
-  steps: [
-    { caption: 'Sam demande à une IA trois articles sur son sujet.' },
-    { caption: 'L’IA répond avec assurance : auteurs, titre, revue, année.' },
-    { caption: 'Sam vérifie le premier article : il existe bien.' },
-    {
-      caption:
-        'Le deuxième est introuvable. Il a été inventé, et il semblait pourtant très crédible.',
-    },
-    { caption: 'Le troisième existe, mais il ne dit pas ce que l’IA affirme.' },
-    {
-      caption: 'Sur les trois articles, Sam ne garde que le premier, et le lit avant de le citer.',
-    },
-  ],
-  conclusion: 'On vérifie chaque référence, et on lit le document avant de le citer.',
+  ...editorial.scenes['hallucination'],
   Visual: HallucinationVisual,
 };
 

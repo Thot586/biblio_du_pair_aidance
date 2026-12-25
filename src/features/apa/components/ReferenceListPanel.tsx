@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { formatReference } from '../domain/formatReference';
 import {
   listSizeStatus,
@@ -20,6 +21,8 @@ import { ReferenceText } from './ReferenceText';
 import panel from '@/shared/ui/Panel.module.css';
 import styles from './ApaFormatter.module.css';
 
+const textes = editorial.toolContent['mise-en-forme-apa'];
+
 const SIZE_MESSAGES: Record<ListSizeStatus, string> = {
   tooFew: `Le DU demande au moins ${REFERENCES_MINIMUM} références. Continuez, vous êtes sur la bonne voie.`,
   good: `C’est dans les attentes du DU : entre ${REFERENCES_MINIMUM} et ${REFERENCES_TARGET_MAXIMUM} références.`,
@@ -31,12 +34,7 @@ export function ReferenceListPanel() {
   const list = useReferenceList();
 
   if (list.length === 0) {
-    return (
-      <p>
-        Votre liste est vide pour l’instant. Quand une référence vous convient, cliquez sur «
-        Ajouter à ma liste » : elle viendra se ranger ici, par ordre alphabétique.
-      </p>
-    );
+    return <p>{textes.listEmpty}</p>;
   }
 
   return (
@@ -70,10 +68,7 @@ export function ReferenceListPanel() {
           Vider ma liste
         </Button>
       </div>
-      <p className={panel.note}>
-        Votre liste reste dans ce navigateur. Pensez à la copier dans votre mémoire : si vous
-        changez d’appareil ou videz votre navigateur, elle disparaît.
-      </p>
+      <p className={panel.note}>{textes.listAdvice}</p>
     </div>
   );
 }

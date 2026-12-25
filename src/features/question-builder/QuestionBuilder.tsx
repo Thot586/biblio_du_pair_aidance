@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { createStore, useStore } from '@/shared/lib/createStore';
@@ -13,6 +14,8 @@ import {
   type SubjectAnswers,
 } from './questionLogic';
 
+const textes = editorial.toolContent['atelier-question'];
+
 interface Workshop {
   answers: SubjectAnswers;
   question: string;
@@ -23,12 +26,7 @@ const workshopStore = createStore<Workshop>('biblio-du:atelier-question:v1', {
   question: '',
 });
 
-const SELF_CHECKS = [
-  'Une personne de ma promotion la comprend sans explication.',
-  'Elle ne contient pas déjà ma réponse.',
-  'Je peux trouver des sources dans le temps que j’ai.',
-  'Elle me donne envie de chercher.',
-] as const;
+const SELF_CHECKS = textes.selfChecks;
 
 export function QuestionBuilder() {
   const { answers, question } = useStore(workshopStore);
@@ -48,9 +46,9 @@ export function QuestionBuilder() {
     <div className={panel.tool}>
       <section className={panel.step} aria-labelledby="etape-reponses">
         <h2 id="etape-reponses" className={panel.stepTitle}>
-          1. Répondez à ce que vous pouvez
+          {textes.answerHeading}
         </h2>
-        <p>Écrivez quelques mots, sans chercher la bonne formule. Rien n’est envoyé.</p>
+        <p>{textes.answerIntro}</p>
         {SUBJECT_FIELDS.map((field) => (
           <Field
             key={field.key}
@@ -65,13 +63,13 @@ export function QuestionBuilder() {
 
       <section className={panel.step} aria-labelledby="etape-idees">
         <h2 id="etape-idees" className={panel.stepTitle}>
-          2. Choisissez un point de départ
+          {textes.suggestionsHeading}
         </h2>
         {suggestions.length === 0 ? (
-          <p>Remplissez au moins « Quoi ? » et « Qui ? » pour voir des idées.</p>
+          <p>{textes.suggestionsEmpty}</p>
         ) : (
           <>
-            <p>Ce sont des brouillons. Choisissez le plus proche de votre idée.</p>
+            <p>{textes.suggestionsIntro}</p>
             <ul className={panel.choices}>
               {suggestions.map((suggestion) => (
                 <li key={suggestion}>
@@ -87,12 +85,12 @@ export function QuestionBuilder() {
 
       <section className={panel.step} aria-labelledby="etape-question">
         <h2 id="etape-question" className={panel.stepTitle}>
-          3. Écrivez-la avec vos mots
+          {textes.writeHeading}
         </h2>
         <Field
           multiline
           label="Ma question de recherche"
-          hint="Commencez par exemple par « Comment » ou « En quoi »."
+          hint={textes.writeHint}
           value={question}
           onChange={setQuestion}
         />
@@ -110,7 +108,7 @@ export function QuestionBuilder() {
 
       <section className={panel.step} aria-labelledby="etape-verifier">
         <h2 id="etape-verifier" className={panel.stepTitle}>
-          4. Vérifiez-la
+          {textes.checkHeading}
         </h2>
         <ul className={panel.choices}>
           {SELF_CHECKS.map((check, index) => (
@@ -142,9 +140,7 @@ export function QuestionBuilder() {
             </div>
           </div>
         )}
-        <p className={panel.note}>
-          Votre question reste sur cet appareil. Vous pourrez la reformuler après vos lectures.
-        </p>
+        <p className={panel.note}>{textes.deviceNote}</p>
       </section>
     </div>
   );

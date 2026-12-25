@@ -1,6 +1,6 @@
 /**
- * Modèle du contenu pédagogique. Le contenu est de la donnée pure : pour corriger un
- * texte, on édite les fichiers de `src/content/sections`, sans toucher aux composants.
+ * Modèle du contenu pédagogique. Le contenu est de la donnée pure : il se corrige dans le portail
+ * ou dans `src/content/editorial.json`, sans toucher aux composants.
  *
  * Mini-syntaxe des textes (`InlineText`) :
  *   **gras**   *italique*   [[doi]] ou [[doi|le DOI]] pour un terme du glossaire
@@ -8,9 +8,6 @@
  * Un terme ou un lien peut se trouver à l'intérieur d'un gras ou d'une italique.
  */
 export type InlineText = string;
-
-export type SectionId =
-  'commencer' | 'question' | 'mots' | 'ou-chercher' | 'trier' | 'citer' | 'ia';
 
 export type SceneId =
   | 'six-etapes'
@@ -131,6 +128,24 @@ export interface HeadingBlock {
   text: string;
 }
 
+/** Une image passée par le portail : antivirus, refaite, relue. */
+export interface ImageBlock {
+  kind: 'image';
+  url: string;
+  alt: InlineText;
+  caption?: InlineText;
+  credit?: InlineText;
+}
+
+/** Un fichier à télécharger ou à ouvrir, passé par le même circuit que les images. */
+export interface DocumentBlock {
+  kind: 'document';
+  title: InlineText;
+  url: string;
+  description?: InlineText;
+  credit?: InlineText;
+}
+
 export type Block =
   | ParagraphBlock
   | HeadingBlock
@@ -143,7 +158,9 @@ export type Block =
   | DisplayBlock
   | TableBlock
   | CompareBlock
-  | ReferenceExampleBlock;
+  | ReferenceExampleBlock
+  | ImageBlock
+  | DocumentBlock;
 
 export interface Lesson {
   slug: string;
@@ -172,15 +189,20 @@ export interface QuizQuestion {
   choices: QuizChoice[];
 }
 
+/** Les couleurs de la charte qu'une section peut porter. Elles ne disent rien à elles seules. */
+export type SectionColor = 'aubergine' | 'sarcelle' | 'rose' | 'cerise';
+
 export interface Section {
-  id: SectionId;
+  id: string;
   slug: string;
   question: string;
   /** Un ou deux mots : le fil d'Ariane ne doit jamais passer à la ligne. */
   shortTitle: string;
+  color?: SectionColor;
   /** Ce que la personne saura faire à la fin. */
   promise: InlineText;
   lessons: Lesson[];
+  /** Vide : la section n'a pas de quiz. */
   quiz: QuizQuestion[];
 }
 

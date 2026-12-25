@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { appear, Card, during, Label, sceneColor, Stage } from '@/features/scene-player/kit';
 import type { SceneDefinition, SceneFrame } from '@/features/scene-player/types';
 
@@ -97,31 +98,7 @@ function ArticlePlanVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'imrad',
-  title: 'Comment est construit un article ?',
-  legend:
-    'Les quatre parties d’un article, sous son résumé. Numéros rouges : l’ordre de lecture conseillé.',
-  steps: [
-    {
-      caption: 'La plupart des articles suivent le même plan, en quatre parties.',
-    },
-    {
-      caption: 'L’introduction explique pourquoi cette recherche a été faite.',
-    },
-    {
-      caption: 'La méthode dit comment : avec qui, où, de quelle façon.',
-    },
-    {
-      caption: 'Les résultats présentent ce qui a été trouvé.',
-    },
-    {
-      caption: 'La discussion dit ce qu’il faut en retenir, et quelles sont les limites.',
-    },
-    {
-      caption: 'Ordre de lecture conseillé : le résumé, puis la discussion, puis la méthode.',
-    },
-  ],
-  conclusion:
-    'Un article suit quatre parties. Lisez d’abord le résumé, puis la discussion, puis la méthode.',
+  ...editorial.scenes['imrad'],
   Visual: ArticlePlanVisual,
 };
 

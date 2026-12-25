@@ -1,0 +1,71 @@
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  justify-items: start;
+}
+
+.figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.missing {
+  padding: var(--space-4);
+  border: 2px dashed var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.legend {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.credit {
+  color: var(--color-text-muted);
+}
+
+/* Toute la ligne ouvre le fichier ; les liens de la description restent cliquables au-dessus. */
+.document {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+/* Souligné au survol seulement, comme les titres des autres lignes. */
+.link {
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.document a:not(.link),
+.document button {
+  position: relative;
+  z-index: 1;
+}
+
+.format {
+  font-weight: 400;
+}
+
+.icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-link);
+}

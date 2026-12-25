@@ -1,12 +1,16 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { useMemo, useState } from 'react';
+import { editorial } from '@/content/editorial';
 import { glossary } from '@/content/glossary';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { normalizeForSearch } from '@/shared/lib/text';
 import { InlineText } from '@/shared/ui/InlineText';
 import styles from './GlossaryPage.module.css';
 
+const page = editorial.pages.glossary;
+
 export function GlossaryPage() {
-  usePageTitle('Glossaire');
+  usePageTitle(page.title);
   const [search, setSearch] = useState('');
 
   const entries = useMemo(() => {
@@ -19,14 +23,14 @@ export function GlossaryPage() {
 
   return (
     <article className={styles.page}>
-      <h1>Glossaire</h1>
-      <p>Les mots de la recherche, expliqués simplement.</p>
+      <h1>{page.title}</h1>
+      <p>{page.introduction}</p>
       <label className={styles.search}>
-        Filtrer cette liste
+        {page.filterLabel}
         <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
       </label>
       {entries.length === 0 ? (
-        <p>Ce mot n’est pas encore dans le glossaire. Essayez un autre mot, plus court.</p>
+        <p>{page.empty}</p>
       ) : (
         <dl className={styles.list}>
           {entries.map((entry) => (
@@ -39,6 +43,7 @@ export function GlossaryPage() {
           ))}
         </dl>
       )}
+      <PageBlocks page="glossary" />
     </article>
   );
 }

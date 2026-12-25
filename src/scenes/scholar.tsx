@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Arrow,
@@ -160,22 +161,7 @@ function ScholarVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'scholar',
-  title: 'Comment régler et utiliser Google Scholar ?',
-  legend: 'Écran de Google Scholar. Encadrés rouges : les liens que Sam utilise.',
-  note: 'Sam : cas fictif. Écran redessiné et simplifié, chiffres illustratifs.',
-  steps: [
-    { caption: 'Sam ouvre Google Scholar, puis le menu des paramètres.' },
-    { caption: 'Dans « Liens vers des bibliothèques », Sam ajoute Lyon 1.' },
-    { caption: 'Sam lance sa recherche, et lit les premiers résultats.' },
-    {
-      caption: 'Sous un résultat, « Cité par » mène à des travaux plus récents sur le même sujet.',
-    },
-    {
-      caption: 'Le bouton « Citer » donne la référence en [[apa|APA]]. Il faudra la relire.',
-    },
-  ],
-  conclusion:
-    'Lyon 1 dans les réglages, « Cité par » pour des travaux plus récents, « Citer » pour la référence, à relire.',
+  ...editorial.scenes['scholar'],
   Visual: ScholarVisual,
 };
 

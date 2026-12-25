@@ -1,8 +1,11 @@
+import { editorial } from '@/content/editorial';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
 import panel from '@/shared/ui/Panel.module.css';
 import { NEEDS } from './needs';
+
+const textes = editorial.toolContent['choisir-outil'];
 
 export function ToolChooser() {
   const [needId, setNeedId] = useState<string | null>(null);
@@ -11,7 +14,7 @@ export function ToolChooser() {
   return (
     <div className={panel.tool}>
       <fieldset className={panel.step}>
-        <legend className={panel.stepTitle}>Que cherchez-vous en ce moment ?</legend>
+        <legend className={panel.stepTitle}>{textes.question}</legend>
         <ul className={panel.choices}>
           {NEEDS.map((option) => (
             <li key={option.id}>
@@ -32,7 +35,7 @@ export function ToolChooser() {
       <div aria-live="polite">
         {need && (
           <section className={panel.result}>
-            <h2 className={panel.stepTitle}>Par où commencer</h2>
+            <h2 className={panel.stepTitle}>{textes.adviceHeading}</h2>
             <p>{need.advice}</p>
             <ul className={panel.choices}>
               {need.tools.map((tool) => (

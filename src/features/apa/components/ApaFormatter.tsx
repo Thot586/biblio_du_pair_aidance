@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { citeInText, personalCommunication, withPage } from '../domain/citeInText';
@@ -21,6 +22,8 @@ import { ReferenceLegend, ReferenceText } from './ReferenceText';
 import { ReferenceListPanel } from './ReferenceListPanel';
 import panel from '@/shared/ui/Panel.module.css';
 import styles from './ApaFormatter.module.css';
+
+const textes = editorial.toolContent['mise-en-forme-apa'];
 
 const EMPTY_PERSON: Creator = { kind: 'person', family: '', given: '' };
 
@@ -92,7 +95,7 @@ function DateFields({
         label="Année"
         hint={fullDate ? 'Laissez vide s’il n’y a pas de date.' : undefined}
         inputMode="numeric"
-        placeholder="2020"
+        placeholder={textes.yearExample}
         value={date.year}
         onChange={(year) => onChange({ ...date, year })}
       />
@@ -131,18 +134,16 @@ function SpokenSourceHelper() {
   const citation = personalCommunication(person || 'A. Martin', date || '3 mars 2026');
   return (
     <div className={panel.step}>
-      <p>
-        Un entretien, une discussion ou ce qu’une personne a dit en cours ne peuvent pas être
-        retrouvés par votre lecteur. Cela ne va donc pas dans la bibliographie : vous le citez
-        seulement dans votre texte, de cette façon.
-      </p>
-      <Field label="Initiale et nom" placeholder="A. Martin" value={person} onChange={setPerson} />
-      <Field label="Date" placeholder="3 mars 2026" value={date} onChange={setDate} />
+      <p>{textes.spokenAdvice}</p>
+      <Field
+        label="Initiale et nom"
+        placeholder={textes.personExample}
+        value={person}
+        onChange={setPerson}
+      />
+      <Field label="Date" placeholder={textes.dateExample} value={date} onChange={setDate} />
       <p className={styles.citation}>{citation}</p>
-      <p className={panel.note}>
-        Si l’entretien figure en annexe de votre mémoire, renvoyez plutôt à l’annexe : « Selon la
-        personne interrogée B. (Annexe 1)… ». Pensez à l’anonymat des personnes.
-      </p>
+      <p className={panel.note}>{textes.appendixAdvice}</p>
     </div>
   );
 }
@@ -170,19 +171,16 @@ export function ApaFormatter() {
     <div className={panel.tool}>
       <section className={panel.step} aria-labelledby="etape-raccourci">
         <h2 id="etape-raccourci" className={panel.stepTitle}>
-          Le plus rapide
+          {textes.quickHeading}
         </h2>
         <QuickFill onFill={change} />
       </section>
 
       <section className={panel.step} aria-labelledby="etape-type">
         <h2 id="etape-type" className={panel.stepTitle}>
-          1. Qu’avez-vous entre les mains ?
+          {textes.typeHeading}
         </h2>
-        <p>
-          La façon d’écrire une référence dépend du type de document. Si vous hésitez, regardez les
-          indices sous chaque choix.
-        </p>
+        <p>{textes.typeAdvice}</p>
         <div className={styles.types}>
           {SOURCE_TYPES.filter((type) => type.frequent).map((type) => (
             <TypeChoice
@@ -193,7 +191,7 @@ export function ApaFormatter() {
             />
           ))}
         </div>
-        <MoreDetails title="Voir les autres types de documents">
+        <MoreDetails title={textes.otherTypes}>
           <div className={styles.types}>
             {SOURCE_TYPES.filter((type) => !type.frequent).map((type) => (
               <TypeChoice
@@ -205,14 +203,11 @@ export function ApaFormatter() {
             ))}
           </div>
         </MoreDetails>
-        <MoreDetails title="C’est un entretien, un témoignage oral ou un cours">
+        <MoreDetails title={textes.spokenHeading}>
           <SpokenSourceHelper />
         </MoreDetails>
-        <MoreDetails title="C’est une réponse donnée par une IA">
-          <p>
-            Une IA n’est pas une source : sa réponse ne peut être ni retrouvée ni vérifiée. Elle ne
-            va donc pas dans la bibliographie. Vous déclarez plutôt votre usage en annexe.
-          </p>
+        <MoreDetails title={textes.aiHeading}>
+          <p>{textes.aiAdvice}</p>
           <p>
             <Link to="/outils/declaration-ia">Préparer ma déclaration d’usage de l’IA</Link>
           </p>
@@ -221,9 +216,9 @@ export function ApaFormatter() {
 
       <section className={panel.step} aria-labelledby="etape-champs">
         <h2 id="etape-champs" className={panel.stepTitle}>
-          2. Recopiez les informations
+          {textes.fieldsHeading}
         </h2>
-        <p>Remplissez ce que vous trouvez. La référence se construit au fur et à mesure.</p>
+        <p>{textes.fieldsIntro}</p>
 
         {definition.hasCreators && (
           <CreatorsEditor
@@ -239,7 +234,7 @@ export function ApaFormatter() {
               checked={Boolean(entry.creatorsAreEditors)}
               onChange={(event) => change({ ...entry, creatorsAreEditors: event.target.checked })}
             />
-            Ces personnes dirigent un livre collectif, elles n’écrivent pas tout le livre.
+            {textes.editedBookAdvice}
           </label>
         )}
         <DateFields
@@ -269,10 +264,10 @@ export function ApaFormatter() {
 
       <section className={panel.step} aria-labelledby="etape-resultat" aria-live="polite">
         <h2 id="etape-resultat" className={panel.stepTitle}>
-          3. Votre référence
+          {textes.resultHeading}
         </h2>
         {!hasContent ? (
-          <p>Votre référence apparaîtra ici dès que vous aurez écrit un titre.</p>
+          <p>{textes.resultEmpty}</p>
         ) : (
           <div className={panel.result}>
             <ReferenceText segments={segments} />
@@ -292,10 +287,7 @@ export function ApaFormatter() {
                 {added ? 'Ajoutée à ma liste' : 'Ajouter à ma liste'}
               </Button>
             </div>
-            <p className={panel.note}>
-              Relisez toujours le résultat, en particulier les majuscules du titre et l’orthographe
-              des noms.
-            </p>
+            <p className={panel.note}>{textes.proofreadAdvice}</p>
           </div>
         )}
       </section>
@@ -303,7 +295,7 @@ export function ApaFormatter() {
       {hasContent && (
         <section className={panel.step} aria-labelledby="etape-texte">
           <h2 id="etape-texte" className={panel.stepTitle}>
-            4. Comment le citer dans votre texte
+            {textes.citationHeading}
           </h2>
           <ul className={styles.citations}>
             {citation.firstMention && (
@@ -322,8 +314,8 @@ export function ApaFormatter() {
           </ul>
           <Field
             label="Vous recopiez une phrase mot pour mot ? Indiquez la page"
-            hint="La page est obligatoire pour une citation exacte, entre guillemets."
-            placeholder="12"
+            hint={textes.quoteAdvice}
+            placeholder={textes.pageExample}
             value={page}
             onChange={setPage}
           />
@@ -332,7 +324,7 @@ export function ApaFormatter() {
 
       <section className={panel.step} aria-labelledby="etape-liste">
         <h2 id="etape-liste" className={panel.stepTitle}>
-          Ma liste de références
+          {textes.listHeading}
         </h2>
         <ReferenceListPanel />
       </section>

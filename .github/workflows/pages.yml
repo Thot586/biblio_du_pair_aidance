@@ -1,4 +1,4 @@
-# Publie le site sur GitHub Pages à chaque envoi sur `main`.
+# Publie le site sur GitHub Pages à chaque envoi sur `main`, et une fois par semaine.
 # Réglage du dépôt : Settings > Pages > Source = « GitHub Actions ».
 name: Publier le site
 
@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Chaque semaine : le contenu de secours reprend la dernière publication du portail.
+  schedule:
+    - cron: '17 4 * * 1'
 
 permissions:
   contents: read
@@ -26,8 +29,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Les types et les essais portent sur le fichier du dépôt, avant qu'il soit remplacé.
       - run: npm run check
-      - run: npm run build
+      - name: Reprendre la publication du portail
+        run: npm run contenu:portail
+      # Pas de `npm run build` : ses types se déduisent du fichier du dépôt, déjà contrôlés plus haut.
+      # Une publication valide mais de forme un peu différente ne doit pas arrêter la construction.
+      - run: npm run check:contenu && npx vite build
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

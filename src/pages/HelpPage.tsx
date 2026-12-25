@@ -1,18 +1,19 @@
+import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { CONTACT_PLACES } from '@/content/contacts';
+import { editorial } from '@/content/editorial';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
 import styles from './SimplePage.module.css';
 
+const page = editorial.pages.help;
+
 export function HelpPage() {
-  usePageTitle('Qui peut m’aider ?');
+  usePageTitle(page.title);
 
   return (
     <article className={styles.page}>
-      <h1>Qui peut m’aider ?</h1>
-      <p>
-        Les documentalistes aident à chercher, à trouver un document et à faire sa bibliographie.
-        Écrivez-leur dès qu’une étape vous bloque.
-      </p>
+      <h1>{page.title}</h1>
+      <p>{page.introduction}</p>
       {CONTACT_PLACES.map((place) => (
         <section key={place.name}>
           <h2>{place.name}</h2>
@@ -28,24 +29,17 @@ export function HelpPage() {
         </section>
       ))}
       <section>
-        <h2>À l’Université Lyon 1</h2>
-        <p>
-          Le portail des bibliothèques propose des ressources à distance, des tutoriels et des
-          ateliers Zotero.
-        </p>
+        <h2>{page.universityHeading}</h2>
+        <p>{page.universityIntroduction}</p>
         <ul className={styles.list}>
-          <li>
-            <ExternalLink href="https://portaildoc.univ-lyon1.fr/">
-              Portail des bibliothèques de Lyon 1
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink href="https://portaildoc.univ-lyon1.fr/se-former/ateliers-de-formation/les-ateliers-zotero">
-              Ateliers Zotero
-            </ExternalLink>
-          </li>
+          {page.universityLinks.map(({ label, url }) => (
+            <li key={url}>
+              <ExternalLink href={url}>{label}</ExternalLink>
+            </li>
+          ))}
         </ul>
       </section>
+      <PageBlocks page="help" />
     </article>
   );
 }

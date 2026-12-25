@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import { useState } from 'react';
 import { createStore, useStore } from '@/shared/lib/createStore';
 import { Button } from '@/shared/ui/Button';
@@ -12,6 +13,8 @@ import {
   type DeclarationRow,
 } from './declaration';
 import styles from './AiDeclaration.module.css';
+
+const textes = editorial.toolContent['declaration-ia'];
 
 const rowsStore = createStore<DeclarationRow[]>('biblio-du:declaration-ia:v1', []);
 
@@ -32,15 +35,12 @@ export function AiDeclaration() {
     <div className={panel.tool}>
       <section className={panel.step} aria-labelledby="declaration-ajouter">
         <h2 id="declaration-ajouter" className={panel.stepTitle}>
-          1. Ajoutez chaque usage
+          {textes.recordHeading}
         </h2>
-        <p>
-          Ajoutez une ligne dès que vous vous servez d’une IA, sans attendre la fin du mémoire. Vos
-          lignes restent sur cet appareil.
-        </p>
+        <p>{textes.recordIntro}</p>
         <Field
           label="Quel outil ?"
-          placeholder="Le Chat, ChatGPT, Perplexity…"
+          placeholder={textes.toolExample}
           value={draft.tool}
           onChange={(tool) => setDraft({ ...draft, tool })}
         />
@@ -61,14 +61,14 @@ export function AiDeclaration() {
         <Field
           multiline
           label="Quelle demande avez-vous écrite ?"
-          hint="Vous pouvez la résumer."
+          hint={textes.promptHint}
           value={draft.prompt}
           onChange={(prompt) => setDraft({ ...draft, prompt })}
         />
         <Field
           multiline
           label="Qu’avez-vous vérifié ou modifié ?"
-          placeholder="J’ai gardé quatre mots-clés, vérifiés dans PubMed."
+          placeholder={textes.verificationExample}
           value={draft.check}
           onChange={(check) => setDraft({ ...draft, check })}
         />
@@ -87,10 +87,10 @@ export function AiDeclaration() {
 
       <section className={panel.step} aria-labelledby="declaration-tableau">
         <h2 id="declaration-tableau" className={panel.stepTitle}>
-          2. Votre tableau pour l’annexe
+          {textes.tableHeading}
         </h2>
         {rows.length === 0 ? (
-          <p>Votre tableau apparaîtra ici.</p>
+          <p>{textes.tableEmpty}</p>
         ) : (
           <>
             <ul className={styles.rows}>
@@ -121,10 +121,7 @@ export function AiDeclaration() {
             </div>
           </>
         )}
-        <p className={panel.note}>
-          Collez ce tableau dans une annexe de votre mémoire, pas dans la bibliographie. La BU de
-          Lyon 1 demande d’indiquer le type d’usage, le nom de l’outil et la demande.
-        </p>
+        <p className={panel.note}>{textes.appendixAdvice}</p>
       </section>
     </div>
   );

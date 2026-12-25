@@ -30,7 +30,7 @@ export function Mosaic() {
   return (
     <LinkRowList ordered columns={2}>
       {course.map((section, index) => (
-        <li key={section.id}>
+        <li key={section.id} className={styles.item} data-section-color={section.color}>
           <LinkRow
             to={`/${section.slug}`}
             title={`${index + 1}. ${section.question}`}

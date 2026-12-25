@@ -1,7 +1,10 @@
+import { editorial } from '@/content/editorial';
 import type { Creator, PersonName } from '../domain/types';
 import { Button } from '@/shared/ui/Button';
 import { Field } from '@/shared/ui/Field';
 import styles from './ApaFormatter.module.css';
+
+const textes = editorial.toolContent['mise-en-forme-apa'];
 
 const EMPTY_PERSON: PersonName = { kind: 'person', family: '', given: '' };
 
@@ -36,7 +39,7 @@ export function CreatorsEditor({
               />
               <Field
                 label="Prénom"
-                hint="Il deviendra une initiale."
+                hint={textes.givenNameAdvice}
                 value={creator.given}
                 onChange={(given) => replace(index, { ...creator, given })}
               />
@@ -45,14 +48,14 @@ export function CreatorsEditor({
             <>
               <Field
                 label={`Organisme ${creators.length > 1 ? index + 1 : ''}`}
-                placeholder="Haute Autorité de santé"
+                placeholder={textes.organizationExample}
                 value={creator.name}
                 onChange={(name) => replace(index, { ...creator, name })}
               />
               <Field
                 label="Sigle"
-                hint="S’il en a un."
-                placeholder="HAS"
+                hint={textes.acronymHint}
+                placeholder={textes.acronymExample}
                 value={creator.abbreviation ?? ''}
                 onChange={(abbreviation) => replace(index, { ...creator, abbreviation })}
               />

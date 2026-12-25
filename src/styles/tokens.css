@@ -36,6 +36,12 @@
   --tile-b: var(--sarcelle);
   --tile-c: var(--rose);
 
+  /* Les 4 couleurs de section, lisibles en texte sur les 3 fonds (essai : scripts/colors.test.mjs). */
+  --section-aubergine: var(--aubergine);
+  --section-sarcelle: var(--sarcelle-fonce);
+  --section-rose: #a8328a;
+  --section-cerise: var(--cerise);
+
   --scene-bg: #f6f2f9;
   --scene-ink: var(--aubergine);
   --scene-muted: #6b5a7b;
@@ -147,6 +153,11 @@ html[data-menu-wrapped] {
   --tile-empty: #3b2a4a;
   --tile-a: #b79ccf;
 
+  --section-aubergine: #b79ccf;
+  --section-sarcelle: var(--sarcelle-clair);
+  --section-rose: #f7a8dc;
+  --section-cerise: #ff8095;
+
   --scene-bg: #2a1a38;
   --scene-ink: #f2ecf6;
   --scene-muted: #c6b8d2;
@@ -163,4 +174,31 @@ html[data-menu-wrapped] {
   --relief-flottant: 0 4px 8px rgb(0 0 0 / 0.5), 0 18px 36px -10px rgb(0 0 0 / 0.7);
   --relief-enfonce: inset 0 2px 5px rgb(0 0 0 / 0.5);
   --grain: none;
+}
+
+/*
+ * La couleur d'une section, posée par `data-section-color`. Sans elle, rien ne change. Elle ne porte
+ * jamais seule un sens : les numéros et les titres disent la même chose.
+ */
+[data-section-color='aubergine'] {
+  --section-color: var(--section-aubergine);
+}
+
+[data-section-color='sarcelle'] {
+  --section-color: var(--section-sarcelle);
+}
+
+[data-section-color='rose'] {
+  --section-color: var(--section-rose);
+}
+
+[data-section-color='cerise'] {
+  --section-color: var(--section-cerise);
+}
+
+/* La tuile d'une section colorée : sa couleur en 3 forces. */
+[data-section-color] {
+  --tile-a: var(--section-color);
+  --tile-b: color-mix(in srgb, var(--section-color) 65%, var(--color-surface));
+  --tile-c: color-mix(in srgb, var(--section-color) 35%, var(--color-surface));
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { course } from '@/content/course';
+import { editorial } from '@/content/editorial';
 import { onOpenDisplaySettings } from '@/features/preferences/displaySettings';
 import { PreferencesDialog } from '@/features/preferences/PreferencesDialog';
 import { SiteSearch } from '@/features/search/SiteSearch';
@@ -9,9 +10,9 @@ import styles from './Header.module.css';
 import { useMenuFit } from './useMenuFit';
 
 const NAV_ITEMS = [
-  { to: '/outils', label: 'Boîte à outils' },
-  { to: '/glossaire', label: 'Glossaire' },
-  { to: '/aide', label: 'Aide' },
+  { to: '/outils', label: editorial.navigation.tools },
+  { to: '/glossaire', label: editorial.navigation.glossary },
+  { to: '/aide', label: editorial.navigation.help },
 ] as const;
 
 /** L'accueil, les sections et leurs leçons forment le parcours : l'onglet reste allumé. */
@@ -45,7 +46,7 @@ export function Header() {
             <path d="M0 32A32 32 0 0 1 32 0v32z" fill="var(--sarcelle)" />
             <circle cx="23" cy="9" r="5" fill="var(--rose)" />
           </svg>
-          <span className={styles.brandName}>Recherche documentaire et IA</span>
+          <span className={styles.brandName}>{editorial.navigation.brand}</span>
         </Link>
         <nav ref={menu} aria-label="Navigation principale" className={styles.nav}>
           <Link
@@ -53,7 +54,7 @@ export function Header() {
             className={styles.navLink}
             aria-current={isInCourse(pathname) ? 'true' : undefined}
           >
-            Parcours
+            {editorial.navigation.course}
           </Link>
           {NAV_ITEMS.map(({ to, label }) => (
             <NavLink key={to} to={to} className={styles.navLink}>

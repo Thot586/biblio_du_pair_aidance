@@ -50,6 +50,15 @@ export function SlidersIcon({ className }: IconProps) {
   );
 }
 
+/** Une feuille au coin plié : un fichier. */
+export function FileIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6" />
+    </Icon>
+  );
+}
+
 export function CheckIcon({ className }: IconProps) {
   return (
     <Icon className={className}>

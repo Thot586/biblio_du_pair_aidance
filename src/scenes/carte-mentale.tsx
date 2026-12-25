@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 import {
   appear,
   Card,
@@ -175,26 +176,7 @@ function MindMapVisual(frame: SceneFrame) {
 
 const scene: SceneDefinition = {
   id: 'carte-mentale',
-  title: 'Comment trouver des pistes avec une carte mentale ?',
-  legend:
-    'Au centre, le sujet de Sam, et quatre branches autour. Encadrés rouges : les mots que Sam retient.',
-  note: 'Sam : cas fictif.',
-  steps: [
-    {
-      caption: 'Sam écrit son sujet au milieu de la feuille.',
-    },
-    {
-      caption: 'Sam trace quatre branches : le sujet, les personnes, les outils, le contexte.',
-    },
-    {
-      caption: 'Sur chaque branche, Sam ajoute des mots, comme ils viennent, sans les trier.',
-    },
-    {
-      caption:
-        'Sam relit et encadre les mots qui l’intéressent le plus : ce sont ses pistes de lecture.',
-    },
-  ],
-  conclusion: 'Une carte mentale fait sortir des idées, puis des pistes de lecture.',
+  ...editorial.scenes['carte-mentale'],
   Visual: MindMapVisual,
 };
 

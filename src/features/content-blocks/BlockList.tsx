@@ -9,6 +9,7 @@ import { InlineText } from '@/shared/ui/InlineText';
 import { MoreDetails } from '@/shared/ui/MoreDetails';
 import { SceneBlockView } from './SceneBlockView';
 import styles from './BlockList.module.css';
+import { DocumentView, ImageView } from './FileBlocks';
 
 export function BlockList({ blocks }: { blocks: readonly Block[] }) {
   return (
@@ -79,6 +80,10 @@ function BlockView({ block }: { block: Block }) {
           </ul>
         </div>
       );
+    case 'image':
+      return <ImageView key={block.url} block={block} />;
+    case 'document':
+      return <DocumentView block={block} />;
     case 'display':
       return (
         <div className={styles.action}>

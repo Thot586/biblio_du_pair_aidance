@@ -1,0 +1,3977 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contenu éditorial du DU de pair-aidance",
+  "description": "Version 1. Les blocs et contenus sont des données. Les moteurs des scènes et des outils sont fournis par le site React.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/text"
+        },
+        "fullTitle": {
+          "$ref": "#/$defs/text"
+        },
+        "shortTitle": {
+          "$ref": "#/$defs/text"
+        },
+        "lastChecked": {
+          "$ref": "#/$defs/text"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": ["title", "subtitle", "fullTitle", "shortTitle", "lastChecked", "authors"]
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "contacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/person"
+        },
+        "places": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "topics": {
+                "$ref": "#/$defs/text"
+              },
+              "details": {
+                "$ref": "#/$defs/text"
+              },
+              "people": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "$ref": "#/$defs/person"
+                }
+              }
+            },
+            "required": ["name", "topics", "people"]
+          }
+        }
+      },
+      "required": ["author", "places"]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 150,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "url": {
+            "$ref": "#/$defs/address"
+          },
+          "note": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": ["title"]
+      }
+    },
+    "shortcuts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "to": {
+            "$ref": "#/$defs/address"
+          }
+        },
+        "required": ["label", "to"]
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "$ref": "#/$defs/text"
+        },
+        "course": {
+          "$ref": "#/$defs/text"
+        },
+        "tools": {
+          "$ref": "#/$defs/text"
+        },
+        "glossary": {
+          "$ref": "#/$defs/text"
+        },
+        "help": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["brand", "course", "tools", "glossary", "help"]
+    },
+    "pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "home": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "shortcutsHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "courseHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "courseIntroduction": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "title",
+            "introduction",
+            "shortcutsHeading",
+            "courseHeading",
+            "courseIntroduction"
+          ]
+        },
+        "help": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "universityHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "universityIntroduction": {
+              "$ref": "#/$defs/text"
+            },
+            "universityLinks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 30,
+              "items": {
+                "$ref": "#/$defs/link"
+              }
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "title",
+            "introduction",
+            "universityHeading",
+            "universityIntroduction",
+            "universityLinks",
+            "searchDescription"
+          ]
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["title", "introduction", "searchDescription"]
+        },
+        "glossary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "filterLabel": {
+              "$ref": "#/$defs/text"
+            },
+            "empty": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["title", "introduction", "filterLabel", "empty"]
+        },
+        "tools": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "introduction": {
+              "$ref": "#/$defs/text"
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["title", "introduction", "searchDescription"]
+        },
+        "about": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "authorsHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "authorsLabel": {
+              "$ref": "#/$defs/text"
+            },
+            "sources": {
+              "$ref": "#/$defs/text"
+            },
+            "privacyHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "privacySummary": {
+              "$ref": "#/$defs/text"
+            },
+            "localBeforeDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "localAfterDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "crossref": {
+              "$ref": "#/$defs/text"
+            },
+            "hosting": {
+              "$ref": "#/$defs/text"
+            },
+            "accessibilityHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "accessibilityBeforeDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "accessibilityAfterDisplay": {
+              "$ref": "#/$defs/text"
+            },
+            "updateHeading": {
+              "$ref": "#/$defs/text"
+            },
+            "updateBeforeDate": {
+              "$ref": "#/$defs/text"
+            },
+            "searchDescription": {
+              "$ref": "#/$defs/text"
+            },
+            "searchKeywords": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "title",
+            "authorsHeading",
+            "authorsLabel",
+            "sources",
+            "privacyHeading",
+            "privacySummary",
+            "localBeforeDisplay",
+            "localAfterDisplay",
+            "crossref",
+            "hosting",
+            "accessibilityHeading",
+            "accessibilityBeforeDisplay",
+            "accessibilityAfterDisplay",
+            "updateHeading",
+            "updateBeforeDate",
+            "searchDescription",
+            "searchKeywords"
+          ]
+        }
+      },
+      "required": ["home", "help", "sources", "glossary", "tools", "about"]
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "atelier-question": {
+          "$ref": "#/$defs/toolText"
+        },
+        "constructeur-equation": {
+          "$ref": "#/$defs/toolText"
+        },
+        "choisir-outil": {
+          "$ref": "#/$defs/toolText"
+        },
+        "mise-en-forme-apa": {
+          "$ref": "#/$defs/toolText"
+        },
+        "verifier-reference": {
+          "$ref": "#/$defs/toolText"
+        },
+        "preparer-prompt": {
+          "$ref": "#/$defs/toolText"
+        },
+        "declaration-ia": {
+          "$ref": "#/$defs/toolText"
+        }
+      },
+      "required": [
+        "atelier-question",
+        "constructeur-equation",
+        "choisir-outil",
+        "mise-en-forme-apa",
+        "verifier-reference",
+        "preparer-prompt",
+        "declaration-ia"
+      ]
+    },
+    "toolGroups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "tools": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 7,
+            "items": {
+              "$ref": "#/$defs/toolId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": ["title", "tools"]
+      }
+    },
+    "scenes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actif": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "anatomie-reference": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "anonymiser": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "bruit-silence": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "cairn-lyon1": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "carte-mentale": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "citer-texte-liste": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "cycle-ia": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7
+                }
+              }
+            }
+          ]
+        },
+        "entonnoir": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "et-ou-sauf": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "fiabilite": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "guillemets-asterisque": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "hallucination": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "imrad": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              }
+            }
+          ]
+        },
+        "mot-suivant": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "pubmed": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "qqoqcp": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7
+                }
+              }
+            }
+          ]
+        },
+        "reference-piste": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "scholar": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        },
+        "semantic-scholar": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "six-etapes": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 7,
+                  "maxItems": 7
+                }
+              }
+            }
+          ]
+        },
+        "traduire-mesh": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              }
+            }
+          ]
+        },
+        "zotero": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sceneText"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "actif",
+        "anatomie-reference",
+        "anonymiser",
+        "bruit-silence",
+        "cairn-lyon1",
+        "carte-mentale",
+        "citer-texte-liste",
+        "cycle-ia",
+        "entonnoir",
+        "et-ou-sauf",
+        "fiabilite",
+        "guillemets-asterisque",
+        "hallucination",
+        "imrad",
+        "mot-suivant",
+        "pubmed",
+        "qqoqcp",
+        "reference-piste",
+        "scholar",
+        "semantic-scholar",
+        "six-etapes",
+        "traduire-mesh",
+        "zotero"
+      ]
+    },
+    "toolContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "atelier-question": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answerHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du formulaire"
+            },
+            "answerIntro": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil avant de répondre"
+            },
+            "suggestionsHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre des suggestions"
+            },
+            "suggestionsEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Aide avant les suggestions"
+            },
+            "suggestionsIntro": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour choisir une suggestion"
+            },
+            "writeHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre de la reformulation"
+            },
+            "writeHint": {
+              "$ref": "#/$defs/text",
+              "title": "Aide à la reformulation"
+            },
+            "checkHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre de la vérification"
+            },
+            "deviceNote": {
+              "$ref": "#/$defs/text",
+              "title": "Note sur les données locales"
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "what": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Quoi ?"
+                },
+                "who": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Qui ?"
+                },
+                "where": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Où ?"
+                },
+                "when": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Quand ?"
+                },
+                "how": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Comment ?"
+                },
+                "why": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Pourquoi ?"
+                }
+              },
+              "required": ["what", "who", "where", "when", "how", "why"],
+              "title": "Questions et exemples du formulaire"
+            },
+            "selfChecks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "title": "Liste des vérifications"
+            }
+          },
+          "required": [
+            "answerHeading",
+            "answerIntro",
+            "suggestionsHeading",
+            "suggestionsEmpty",
+            "suggestionsIntro",
+            "writeHeading",
+            "writeHint",
+            "checkHeading",
+            "deviceNote",
+            "fields",
+            "selfChecks"
+          ],
+          "title": "Atelier de question de recherche"
+        },
+        "preparer-prompt": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "inputHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du formulaire"
+            },
+            "askQuestions": {
+              "$ref": "#/$defs/text",
+              "title": "Libellé de la demande de précisions"
+            },
+            "resultHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du résultat"
+            },
+            "resultEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Texte avant le résultat"
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Action"
+                },
+                "context": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Contexte"
+                },
+                "tone": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Tonalité"
+                },
+                "identity": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Identité"
+                },
+                "format": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "hint": {
+                      "$ref": "#/$defs/text",
+                      "title": "Aide à la saisie"
+                    },
+                    "example": {
+                      "$ref": "#/$defs/text",
+                      "title": "Exemple"
+                    }
+                  },
+                  "required": ["label", "hint", "example"],
+                  "title": "Format"
+                }
+              },
+              "required": ["action", "context", "tone", "identity", "format"],
+              "title": "Questions et exemples du formulaire"
+            },
+            "inputIntro": {
+              "$ref": "#/$defs/text",
+              "title": "Introduction"
+            },
+            "proofreadAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil de relecture"
+            }
+          },
+          "required": [
+            "inputHeading",
+            "askQuestions",
+            "resultHeading",
+            "resultEmpty",
+            "fields",
+            "inputIntro",
+            "proofreadAdvice"
+          ],
+          "title": "Préparer ma demande à une IA"
+        },
+        "declaration-ia": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "recordHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du formulaire"
+            },
+            "recordIntro": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour documenter ses usages"
+            },
+            "toolExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple de nom d’outil"
+            },
+            "promptHint": {
+              "$ref": "#/$defs/text",
+              "title": "Aide pour la demande"
+            },
+            "verificationExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple de vérification"
+            },
+            "tableHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du tableau"
+            },
+            "tableEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Texte affiché avant le tableau"
+            },
+            "appendixAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour l’annexe"
+            },
+            "tableHeaders": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "title": "En-têtes du tableau"
+            }
+          },
+          "required": [
+            "recordHeading",
+            "recordIntro",
+            "toolExample",
+            "promptHint",
+            "verificationExample",
+            "tableHeading",
+            "tableEmpty",
+            "appendixAdvice",
+            "tableHeaders"
+          ],
+          "title": "Ma déclaration d’usage de l’IA"
+        },
+        "constructeur-equation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ideasHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre de la saisie des idées"
+            },
+            "ideasIntro": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil et exemple de mots-clés"
+            },
+            "englishHint": {
+              "$ref": "#/$defs/text",
+              "title": "Aide à la saisie en anglais"
+            },
+            "logAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour le journal de recherche"
+            },
+            "equationEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Texte avant la construction de l’équation"
+            },
+            "searchHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre des liens de recherche"
+            },
+            "searchEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Texte avant les liens"
+            },
+            "searchAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour ajuster les mots"
+            },
+            "otherSearches": {
+              "$ref": "#/$defs/text",
+              "title": "Titre des autres recherches"
+            },
+            "deviceNote": {
+              "$ref": "#/$defs/text",
+              "title": "Note sur les données locales"
+            },
+            "lexicon": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "french": {
+                    "$ref": "#/$defs/text",
+                    "title": "Mot français"
+                  },
+                  "english": {
+                    "$ref": "#/$defs/text",
+                    "title": "Traduction anglaise"
+                  }
+                },
+                "required": ["french", "english"]
+              },
+              "minItems": 0,
+              "maxItems": 100,
+              "title": "Suggestions de traduction"
+            }
+          },
+          "required": [
+            "ideasHeading",
+            "ideasIntro",
+            "englishHint",
+            "logAdvice",
+            "equationEmpty",
+            "searchHeading",
+            "searchEmpty",
+            "searchAdvice",
+            "otherSearches",
+            "deviceNote",
+            "lexicon"
+          ],
+          "title": "Mes mots de recherche"
+        },
+        "choisir-outil": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "question": {
+              "$ref": "#/$defs/text",
+              "title": "Question de départ"
+            },
+            "adviceHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre des recommandations"
+            },
+            "needs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/slug",
+                    "title": "Identifiant"
+                  },
+                  "label": {
+                    "$ref": "#/$defs/text",
+                    "title": "Libellé"
+                  },
+                  "advice": {
+                    "$ref": "#/$defs/text",
+                    "title": "Conseil"
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "$ref": "#/$defs/text",
+                          "title": "Nom de la ressource"
+                        },
+                        "url": {
+                          "$ref": "#/$defs/address",
+                          "title": "Adresse Web"
+                        },
+                        "why": {
+                          "$ref": "#/$defs/text",
+                          "title": "Pourquoi ?"
+                        }
+                      },
+                      "required": ["name", "url", "why"]
+                    },
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "title": "Ressources conseillées"
+                  },
+                  "lesson": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "#/$defs/text",
+                        "title": "Libellé"
+                      },
+                      "to": {
+                        "$ref": "#/$defs/address",
+                        "title": "Lien interne"
+                      }
+                    },
+                    "required": ["label", "to"],
+                    "title": "Renvoi vers une leçon"
+                  }
+                },
+                "required": ["id", "label", "advice", "tools", "lesson"]
+              },
+              "minItems": 1,
+              "maxItems": 30,
+              "title": "Situations proposées"
+            }
+          },
+          "required": ["question", "adviceHeading", "needs"],
+          "title": "Quel outil choisir ?"
+        },
+        "verifier-reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crossrefHint": {
+              "$ref": "#/$defs/text",
+              "title": "Information sur Crossref"
+            },
+            "connectionAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil en cas de problème de connexion"
+            },
+            "noResultHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre en l’absence de résultat"
+            },
+            "checkElsewhere": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil de vérification complémentaire"
+            },
+            "resultAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil si le document est trouvé"
+            },
+            "metadataAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour comparer les références"
+            }
+          },
+          "required": [
+            "crossrefHint",
+            "connectionAdvice",
+            "noResultHeading",
+            "checkElsewhere",
+            "resultAdvice",
+            "metadataAdvice"
+          ],
+          "title": "Cette référence existe-t-elle ?"
+        },
+        "mise-en-forme-apa": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "yearExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple d’année"
+            },
+            "spokenAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour citer une source orale"
+            },
+            "personExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple de nom pour une source orale"
+            },
+            "dateExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple de date pour une source orale"
+            },
+            "appendixAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour l’annexe"
+            },
+            "quickHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre pour la saisie rapide"
+            },
+            "typeHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du choix du type"
+            },
+            "typeAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Aide au choix du type"
+            },
+            "otherTypes": {
+              "$ref": "#/$defs/text",
+              "title": "Libellé des autres types"
+            },
+            "spokenHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre pour les sources orales"
+            },
+            "aiHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre pour les réponses d’une IA"
+            },
+            "aiAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour les réponses d’une IA"
+            },
+            "fieldsHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre des informations à saisir"
+            },
+            "fieldsIntro": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil avant de saisir"
+            },
+            "editedBookAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Libellé pour un livre collectif"
+            },
+            "resultHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre du résultat"
+            },
+            "resultEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Texte avant le résultat"
+            },
+            "proofreadAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil de relecture"
+            },
+            "citationHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre de la citation dans le texte"
+            },
+            "quoteAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour une citation mot pour mot"
+            },
+            "pageExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple de numéro de page"
+            },
+            "listHeading": {
+              "$ref": "#/$defs/text",
+              "title": "Titre de la liste de références"
+            },
+            "quickHint": {
+              "$ref": "#/$defs/text",
+              "title": "Aide à la saisie rapide"
+            },
+            "quickNoResult": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil quand la recherche ne donne rien"
+            },
+            "quickConnectionAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil si la recherche échoue"
+            },
+            "quickChooseDocument": {
+              "$ref": "#/$defs/text",
+              "title": "Question pour départager les résultats"
+            },
+            "givenNameAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Aide pour le prénom"
+            },
+            "organizationExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple d’organisme"
+            },
+            "acronymHint": {
+              "$ref": "#/$defs/text",
+              "title": "Aide pour le sigle"
+            },
+            "acronymExample": {
+              "$ref": "#/$defs/text",
+              "title": "Exemple de sigle"
+            },
+            "listEmpty": {
+              "$ref": "#/$defs/text",
+              "title": "Texte avant la première référence"
+            },
+            "listAdvice": {
+              "$ref": "#/$defs/text",
+              "title": "Conseil pour conserver ses références"
+            },
+            "documentTypes": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "article": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "volume": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Volume"
+                        },
+                        "issue": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Numéro"
+                        },
+                        "pages": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Pagination"
+                        },
+                        "doi": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "DOI"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "container", "volume", "issue", "pages", "doi", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Article"
+                },
+                "book": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "edition": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Édition"
+                        },
+                        "publisher": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Maison d’édition"
+                        },
+                        "originalYear": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Année originale"
+                        },
+                        "doi": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "DOI"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "edition", "publisher", "originalYear", "doi", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Livre"
+                },
+                "chapter": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "pages": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Pagination"
+                        },
+                        "publisher": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Maison d’édition"
+                        },
+                        "doi": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "DOI"
+                        }
+                      },
+                      "required": ["title", "container", "pages", "publisher", "doi"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Chapitre"
+                },
+                "thesis": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "degree": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Type de travail"
+                        },
+                        "university": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Université"
+                        },
+                        "archive": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Archives"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "degree", "university", "archive", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Mémoire ou thèse"
+                },
+                "report": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Rapport ou guide"
+                },
+                "webpage": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        },
+                        "consulted": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Date de consultation"
+                        }
+                      },
+                      "required": ["title", "container", "url", "consulted"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Page Web"
+                },
+                "legal": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "fields"],
+                  "title": "Texte de loi"
+                },
+                "video": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "mediaLabel": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Type de support"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "mediaLabel", "container", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Vidéo"
+                },
+                "broadcast": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "mediaLabel": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Type de support"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "publisher": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Maison d’édition"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "mediaLabel", "container", "publisher", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Podcast ou émission"
+                },
+                "conference": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "place": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Lieu"
+                        },
+                        "doi": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "DOI"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "container", "place", "doi", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Colloque"
+                },
+                "dictionary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        },
+                        "consulted": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Date de consultation"
+                        }
+                      },
+                      "required": ["title", "container", "url", "consulted"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Dictionnaire"
+                },
+                "other": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé"
+                    },
+                    "clue": {
+                      "$ref": "#/$defs/text",
+                      "title": "Indice pour reconnaître le document"
+                    },
+                    "creatorsLabel": {
+                      "$ref": "#/$defs/text",
+                      "title": "Libellé des auteurs"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "title": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Titre"
+                        },
+                        "mediaLabel": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Type de support"
+                        },
+                        "container": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Revue, éditeur ou plateforme"
+                        },
+                        "url": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "$ref": "#/$defs/text",
+                              "title": "Libellé"
+                            },
+                            "hint": {
+                              "$ref": "#/$defs/text",
+                              "title": "Aide à la saisie"
+                            },
+                            "placeholder": {
+                              "$ref": "#/$defs/text",
+                              "title": "Exemple dans le champ"
+                            }
+                          },
+                          "required": ["label"],
+                          "title": "Adresse Web"
+                        }
+                      },
+                      "required": ["title", "mediaLabel", "container", "url"],
+                      "title": "Questions et exemples du formulaire"
+                    }
+                  },
+                  "required": ["label", "clue", "creatorsLabel", "fields"],
+                  "title": "Autre support"
+                }
+              },
+              "required": [
+                "article",
+                "book",
+                "chapter",
+                "thesis",
+                "report",
+                "webpage",
+                "legal",
+                "video",
+                "broadcast",
+                "conference",
+                "dictionary",
+                "other"
+              ],
+              "title": "Types de documents"
+            }
+          },
+          "required": [
+            "yearExample",
+            "spokenAdvice",
+            "personExample",
+            "dateExample",
+            "appendixAdvice",
+            "quickHeading",
+            "typeHeading",
+            "typeAdvice",
+            "otherTypes",
+            "spokenHeading",
+            "aiHeading",
+            "aiAdvice",
+            "fieldsHeading",
+            "fieldsIntro",
+            "editedBookAdvice",
+            "resultHeading",
+            "resultEmpty",
+            "proofreadAdvice",
+            "citationHeading",
+            "quoteAdvice",
+            "pageExample",
+            "listHeading",
+            "quickHint",
+            "quickNoResult",
+            "quickConnectionAdvice",
+            "quickChooseDocument",
+            "givenNameAdvice",
+            "organizationExample",
+            "acronymHint",
+            "acronymExample",
+            "listEmpty",
+            "listAdvice",
+            "documentTypes"
+          ],
+          "title": "Mettre ma référence en APA"
+        }
+      },
+      "required": [
+        "atelier-question",
+        "preparer-prompt",
+        "declaration-ia",
+        "constructeur-equation",
+        "choisir-outil",
+        "verifier-reference",
+        "mise-en-forme-apa"
+      ],
+      "title": "Textes et exemples des outils"
+    },
+    "pageBlocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "home": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "title": "Accueil"
+        },
+        "help": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "title": "Aide"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "title": "Sources"
+        },
+        "glossary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "title": "Glossaire"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "title": "Boîte à outils"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0,
+          "maxItems": 40,
+          "title": "À propos"
+        }
+      },
+      "required": ["home", "help", "sources", "glossary", "tools", "about"],
+      "title": "Blocs des pages du site"
+    },
+    "pageMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "browserTitle": {
+          "$ref": "#/$defs/text",
+          "title": "Titre initial de l’onglet"
+        },
+        "browserDescription": {
+          "$ref": "#/$defs/text",
+          "title": "Résumé pour les moteurs de recherche"
+        }
+      },
+      "required": ["browserTitle", "browserDescription"],
+      "title": "Présentation du site dans la recherche"
+    },
+    "sceneVisuals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entonnoir": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "theme": {
+              "type": "string",
+              "title": "Thème de départ",
+              "minLength": 1,
+              "maxLength": 34,
+              "pattern": "\\S"
+            },
+            "domaine": {
+              "type": "string",
+              "title": "Domaine",
+              "minLength": 1,
+              "maxLength": 28,
+              "pattern": "\\S"
+            },
+            "cadre": {
+              "type": "string",
+              "title": "Cadre",
+              "minLength": 1,
+              "maxLength": 23,
+              "pattern": "\\S"
+            },
+            "moment": {
+              "type": "string",
+              "title": "Moment",
+              "minLength": 1,
+              "maxLength": 17,
+              "pattern": "\\S"
+            },
+            "questionLigneUne": {
+              "type": "string",
+              "title": "Question finale, première ligne",
+              "minLength": 1,
+              "maxLength": 38,
+              "pattern": "\\S"
+            },
+            "questionLigneDeux": {
+              "type": "string",
+              "title": "Question finale, deuxième ligne",
+              "minLength": 1,
+              "maxLength": 42,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "theme",
+            "domaine",
+            "cadre",
+            "moment",
+            "questionLigneUne",
+            "questionLigneDeux"
+          ]
+        },
+        "actif": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "type": "string",
+              "title": "A, exemple d’action",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            "contexte": {
+              "type": "string",
+              "title": "C, exemple de contexte",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            "tonalite": {
+              "type": "string",
+              "title": "T, exemple de tonalité",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            "identite": {
+              "type": "string",
+              "title": "I, exemple d’identité",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            "format": {
+              "type": "string",
+              "title": "F, exemple de format",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            }
+          },
+          "required": ["action", "contexte", "tonalite", "identite", "format"]
+        },
+        "traduire-mesh": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "saisie": {
+              "type": "string",
+              "title": "Mot tapé dans le champ",
+              "minLength": 1,
+              "maxLength": 34,
+              "pattern": "\\S"
+            },
+            "termeFrancais": {
+              "type": "string",
+              "title": "Terme officiel en français",
+              "minLength": 1,
+              "maxLength": 31,
+              "pattern": "\\S"
+            },
+            "termeAnglais": {
+              "type": "string",
+              "title": "Terme officiel en anglais",
+              "minLength": 1,
+              "maxLength": 19,
+              "pattern": "\\S"
+            }
+          },
+          "required": ["saisie", "termeFrancais", "termeAnglais"]
+        },
+        "qqoqcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "theme": {
+              "type": "string",
+              "title": "Titre au centre",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            "quoiUn": {
+              "type": "string",
+              "title": "Quoi, première ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "quoiDeux": {
+              "type": "string",
+              "title": "Quoi, deuxième ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "quiUn": {
+              "type": "string",
+              "title": "Qui, première ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "quiDeux": {
+              "type": "string",
+              "title": "Qui, deuxième ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "ou": {
+              "type": "string",
+              "title": "Où",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "quandUn": {
+              "type": "string",
+              "title": "Quand, première ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "quandDeux": {
+              "type": "string",
+              "title": "Quand, deuxième ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "commentUn": {
+              "type": "string",
+              "title": "Comment, première ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "commentDeux": {
+              "type": "string",
+              "title": "Comment, deuxième ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "pourquoiUn": {
+              "type": "string",
+              "title": "Pourquoi, première ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "pourquoiDeux": {
+              "type": "string",
+              "title": "Pourquoi, deuxième ligne",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            },
+            "conclusion": {
+              "type": "string",
+              "title": "Conclusion dans le dessin",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "theme",
+            "quoiUn",
+            "quoiDeux",
+            "quiUn",
+            "quiDeux",
+            "ou",
+            "quandUn",
+            "quandDeux",
+            "commentUn",
+            "commentDeux",
+            "pourquoiUn",
+            "pourquoiDeux",
+            "conclusion"
+          ]
+        }
+      },
+      "required": ["entonnoir", "actif", "traduire-mesh", "qqoqcp"]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "site",
+    "sections",
+    "glossary",
+    "contacts",
+    "sources",
+    "shortcuts",
+    "navigation",
+    "pages",
+    "tools",
+    "toolGroups",
+    "scenes"
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000,
+      "pattern": "\\S"
+    },
+    "slug": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "address": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^(?:https?://[^\\s\\\\<>]+|mailto:[^\\s\\\\<>]+|/(?!/)[^\\s\\\\<>]*)$"
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/address"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["label", "url"]
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "pattern": "^[a-zA-Z0-9._%+\\x2D]+@[a-zA-Z0-9.\\x2D]+\\.[a-zA-Z]{2,}$"
+        }
+      },
+      "required": ["name", "email"]
+    },
+    "toolId": {
+      "enum": [
+        "atelier-question",
+        "constructeur-equation",
+        "choisir-outil",
+        "mise-en-forme-apa",
+        "verifier-reference",
+        "preparer-prompt",
+        "declaration-ia"
+      ]
+    },
+    "sceneId": {
+      "enum": [
+        "actif",
+        "anatomie-reference",
+        "anonymiser",
+        "bruit-silence",
+        "cairn-lyon1",
+        "carte-mentale",
+        "citer-texte-liste",
+        "cycle-ia",
+        "entonnoir",
+        "et-ou-sauf",
+        "fiabilite",
+        "guillemets-asterisque",
+        "hallucination",
+        "imrad",
+        "mot-suivant",
+        "pubmed",
+        "qqoqcp",
+        "reference-piste",
+        "scholar",
+        "semantic-scholar",
+        "six-etapes",
+        "traduire-mesh",
+        "zotero"
+      ]
+    },
+    "toolText": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 25,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["title", "summary"]
+    },
+    "sceneText": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "legend": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "caption": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": ["caption"]
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["title", "legend", "steps", "conclusion"]
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "paragraph"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "text"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "heading"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "text"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "list"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 60,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "ordered": {
+              "type": "boolean"
+            }
+          },
+          "required": ["kind", "items"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "callout"
+            },
+            "tone": {
+              "enum": ["tip", "warning", "example", "rule"]
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "text": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 60,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              ]
+            }
+          },
+          "required": ["kind", "tone", "title", "text"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "more"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "blocks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/$defs/block"
+              }
+            }
+          },
+          "required": ["kind", "title", "blocks"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "scene"
+            },
+            "scene": {
+              "$ref": "#/$defs/sceneId"
+            }
+          },
+          "required": ["kind", "scene"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "tool"
+            },
+            "tool": {
+              "$ref": "#/$defs/toolId"
+            }
+          },
+          "required": ["kind", "tool"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "links"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "links": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 60,
+              "items": {
+                "$ref": "#/$defs/link"
+              }
+            }
+          },
+          "required": ["kind", "links"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "display"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "label"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "table"
+            },
+            "caption": {
+              "$ref": "#/$defs/text"
+            },
+            "headers": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          },
+          "required": ["kind", "caption", "headers", "rows"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "compare"
+            },
+            "before": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/text"
+                },
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": ["label", "text"]
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/text"
+                },
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": ["label", "text"]
+            },
+            "why": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "before", "after"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "reference"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "reference": {
+              "$ref": "#/$defs/text"
+            },
+            "inText": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "reference"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "image"
+            },
+            "url": {
+              "$ref": "#/$defs/imageFile"
+            },
+            "alt": {
+              "$ref": "#/$defs/text"
+            },
+            "caption": {
+              "$ref": "#/$defs/text"
+            },
+            "credit": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "url", "alt"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "document"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "url": {
+              "$ref": "#/$defs/documentFile"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            },
+            "credit": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "title", "url"]
+        }
+      ]
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "takeaways": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": ["slug", "question", "summary", "minutes", "blocks", "takeaways"]
+    },
+    "quizQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9À-ÖØ-öø-ÿ]+(?:[-_][a-zA-Z0-9À-ÖØ-öø-ÿ]+)*$",
+          "maxLength": 100
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "correct": {
+                "type": "boolean"
+              },
+              "feedback": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": ["text", "correct", "feedback"]
+          }
+        }
+      },
+      "required": ["id", "prompt", "choices"]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "shortTitle": {
+          "$ref": "#/$defs/text"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "promise": {
+          "$ref": "#/$defs/text"
+        },
+        "lessons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/lesson"
+          }
+        },
+        "quiz": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 60,
+          "items": {
+            "$ref": "#/$defs/quizQuestion"
+          }
+        }
+      },
+      "required": ["id", "slug", "question", "shortTitle", "promise", "lessons", "quiz"]
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "term": {
+          "$ref": "#/$defs/text"
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "detail": {
+          "$ref": "#/$defs/text"
+        },
+        "forms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": ["id", "term", "definition", "detail", "forms"]
+    },
+    "color": {
+      "enum": ["aubergine", "sarcelle", "rose", "cerise"]
+    },
+    "imageFile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^https://fichiers\\.fenohasina\\.fr/[0-9a-f]{64}\\.(?:png|jpg|webp)$"
+    },
+    "documentFile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^https://fichiers\\.fenohasina\\.fr/[0-9a-f]{64}\\.(?:pdf|png|jpg|webp)$"
+    }
+  }
+}

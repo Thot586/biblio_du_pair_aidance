@@ -1,3 +1,4 @@
+import { editorial } from '@/content/editorial';
 export interface DeclarationRow {
   id: string;
   tool: string;
@@ -16,12 +17,7 @@ export const DECLARATION_STEPS = [
   'Traduire',
 ] as const;
 
-export const DECLARATION_HEADERS = [
-  'Outil utilisé',
-  'Étape',
-  'Demande utilisée',
-  'Ce que j’ai vérifié ou modifié',
-] as const;
+export const DECLARATION_HEADERS = editorial.toolContent['declaration-ia'].tableHeaders;
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
