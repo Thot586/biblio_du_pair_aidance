@@ -16,9 +16,12 @@ export function initials(given: string): string {
     .join(' ');
 }
 
-const LOWERCASE_PARTICLE = /^(de|du|d’|d'|des|van|von)\s*/;
+const LOWERCASE_PARTICLE = /^(de\s+|d[’']\s*)/;
 
-/** Une particule en minuscule passe après les initiales : « Singly, F. de ». */
+/**
+ * La particule « de » en minuscule passe après les initiales : « Singly, F. de ».
+ * Les autres restent avec le nom : « van der Kolk, B. », « du Bouchet, A. ».
+ */
 function splitParticle(family: string): { particle: string; rest: string } {
   const match = family.trim().match(LOWERCASE_PARTICLE);
   if (!match) return { particle: '', rest: family.trim() };

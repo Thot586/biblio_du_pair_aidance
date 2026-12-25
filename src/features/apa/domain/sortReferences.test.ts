@@ -33,6 +33,19 @@ describe('sortReferences', () => {
     ).toEqual(['Davison 2019', 'Davison+McCabe 2015']);
   });
 
+  it('départage le même nom par les initiales, puis par le deuxième auteur', () => {
+    const durand = (given: string, second?: string): ReferenceEntry => ({
+      ...entry(second ? ['Durand', second] : ['Durand'], '2000'),
+      creators: [{ kind: 'person', family: 'Durand', given }, ...(second ? [person(second)] : [])],
+    });
+    const sorted = sortReferences([durand('Paul', 'Zola'), durand('Paul', 'Abel'), durand('Anne')]);
+    expect(
+      sorted.map((item) =>
+        item.creators.map((c) => (c.kind === 'person' ? `${c.given} ${c.family}` : c.name)).join('+'),
+      ),
+    ).toEqual(['Anne Durand', 'Paul Durand+A Abel', 'Paul Durand+A Zola']);
+  });
+
   it('classe les textes d’un même auteur du plus ancien au plus récent', () => {
     expect(names(sortReferences([entry(['Franck'], '2020'), entry(['Franck'], '2016')]))).toEqual([
       'Franck 2016',

@@ -150,13 +150,34 @@ export function otherLinks(ideas: readonly Idea[]): SearchLink[] {
 /** Traductions fréquentes dans le champ de la pair-aidance. */
 const LEXICON = editorial.toolContent['constructeur-equation'].lexicon;
 
-/** Propose des mots anglais pour les mots français reconnus. */
+/** Les mots d’un texte, sans accents, majuscules ni pluriel. « pair-aidant » reste un seul mot. */
+function singularWords(text: string): string[] {
+  return normalizeForSearch(text)
+    .replaceAll('’', "'")
+    .split(/[^\p{L}\p{N}'-]+/u)
+    .filter(Boolean)
+    .map((word) => word.replace(/(?<=\p{L}{3})[sx](?=-|$)/gu, ''));
+}
+
+/** Les expressions longues d’abord : « pair aidant » ne propose pas aussi « aidant ». */
+const LONGEST_FIRST = [...LEXICON].sort((a, b) => b.french.length - a.french.length);
+
+function recognized(text: string): string[] {
+  const words = singularWords(text);
+  const found = new Set<string>();
+  for (const entry of LONGEST_FIRST) {
+    const sought = singularWords(entry.french);
+    for (let start = 0; start + sought.length <= words.length; start += 1) {
+      if (sought.every((word, index) => words[start + index] === word)) {
+        found.add(entry.english);
+        words.fill('', start, start + sought.length);
+      }
+    }
+  }
+  return LEXICON.filter(({ english }) => found.has(english)).map(({ english }) => english);
+}
+
+/** Propose des mots anglais pour les mots français reconnus, en entier. */
 export function suggestEnglish(french: string): string[] {
-  const suggestions = parseWords(french).flatMap((word) => {
-    const needle = normalizeForSearch(word);
-    return LEXICON.filter(({ french }) => needle.includes(normalizeForSearch(french))).map(
-      ({ english }) => english,
-    );
-  });
-  return [...new Set(suggestions)];
+  return [...new Set(parseWords(french).flatMap(recognized))];
 }

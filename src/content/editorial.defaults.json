@@ -87,7 +87,7 @@
     "declaration-ia": {
       "recordHeading": "1. Ajoutez chaque usage",
       "recordIntro": "Ajoutez une ligne dès que vous vous servez d’une IA, sans attendre la fin du mémoire. Vos lignes restent sur cet appareil.",
-      "toolExample": "Le Chat, ChatGPT, Perplexity…",
+      "toolExample": "Vibe, ChatGPT, Perplexity…",
       "promptHint": "Vous pouvez la résumer.",
       "verificationExample": "J’ai gardé quatre mots-clés, vérifiés dans PubMed.",
       "tableHeading": "2. Votre tableau pour l’annexe",
@@ -134,7 +134,7 @@
         },
         {
           "french": "addictologie",
-          "english": "substance-related disorders"
+          "english": "substance use disorder"
         },
         {
           "french": "addiction",
@@ -174,11 +174,11 @@
         },
         {
           "french": "tdah",
-          "english": "attention deficit disorder with hyperactivity"
+          "english": "attention deficit hyperactivity disorder"
         },
         {
           "french": "équipe",
-          "english": "patient care team"
+          "english": "care team"
         },
         {
           "french": "soignant",

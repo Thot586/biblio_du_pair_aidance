@@ -80,6 +80,13 @@ describe('suggestEnglish', () => {
     ]);
   });
 
+  it('ne prend pas un morceau de mot pour un mot', () => {
+    expect(suggestEnglish('pair-aidant')).toEqual(['peer support worker']);
+    expect(suggestEnglish('pairs aidants')).toEqual(['peer support worker']);
+    expect(suggestEnglish('approche')).toEqual([]);
+    expect(suggestEnglish('proches aidants')).toEqual(['caregivers']);
+  });
+
   it('ne propose rien pour un mot inconnu', () => {
     expect(suggestEnglish('jardinage')).toEqual([]);
   });

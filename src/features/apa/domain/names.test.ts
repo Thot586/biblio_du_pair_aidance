@@ -26,6 +26,11 @@ describe('invertedName', () => {
     expect(invertedName(person('de Singly', 'François'))).toBe('Singly, F. de');
   });
 
+  it('garde les autres particules avec le nom', () => {
+    expect(invertedName(person('van der Kolk', 'Bessel'))).toBe('van der Kolk, B.');
+    expect(invertedName(person('du Bouchet', 'Anne'))).toBe('du Bouchet, A.');
+  });
+
   it('garde une particule qui porte une majuscule', () => {
     expect(invertedName(person('De Morand', 'Anne'))).toBe('De Morand, A.');
   });
