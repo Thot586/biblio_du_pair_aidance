@@ -138,3 +138,12 @@ svg {
     word-break: break-all;
   }
 }
+
+/* Ce qui se lit avant l'application : l'attente, ou l'échec du démarrage (voir app/boot.ts). */
+.boot {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-7) var(--gutter);
+}

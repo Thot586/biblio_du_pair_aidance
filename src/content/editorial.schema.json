@@ -3769,6 +3769,50 @@
             }
           },
           "required": ["kind", "reference"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "image"
+            },
+            "url": {
+              "$ref": "#/$defs/imageFile"
+            },
+            "alt": {
+              "$ref": "#/$defs/text"
+            },
+            "caption": {
+              "$ref": "#/$defs/text"
+            },
+            "credit": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "url", "alt"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "document"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "url": {
+              "$ref": "#/$defs/documentFile"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            },
+            "credit": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": ["kind", "title", "url"]
         }
       ]
     },
@@ -3864,6 +3908,9 @@
         "shortTitle": {
           "$ref": "#/$defs/text"
         },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
         "promise": {
           "$ref": "#/$defs/text"
         },
@@ -3877,7 +3924,7 @@
         },
         "quiz": {
           "type": "array",
-          "minItems": 4,
+          "minItems": 0,
           "maxItems": 60,
           "items": {
             "$ref": "#/$defs/quizQuestion"
@@ -3912,6 +3959,19 @@
         }
       },
       "required": ["id", "term", "definition", "detail", "forms"]
+    },
+    "color": {
+      "enum": ["aubergine", "sarcelle", "rose", "cerise"]
+    },
+    "imageFile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^https://fichiers\\.fenohasina\\.fr/[0-9a-f]{64}\\.(?:png|jpg|webp)$"
+    },
+    "documentFile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^https://fichiers\\.fenohasina\\.fr/[0-9a-f]{64}\\.(?:pdf|png|jpg|webp)$"
     }
   }
 }

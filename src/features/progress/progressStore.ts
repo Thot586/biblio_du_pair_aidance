@@ -43,11 +43,13 @@ export function clearProgress(): void {
   progressStore.set(EMPTY_PROGRESS);
 }
 
-/** Part de la section parcourue, entre 0 et 1. Le quiz compte comme une leçon. */
+/** Part de la section parcourue, entre 0 et 1. Le quiz, s'il existe, compte comme une leçon. */
 export function sectionCompletion(section: Section, progress: Progress): number {
   const lessonsRead = section.lessons.filter((lesson) =>
     isLessonRead(progress, lessonKey(section, lesson)),
   ).length;
-  const quizDone = progress.quizzes[section.slug] ? 1 : 0;
-  return (lessonsRead + quizDone) / (section.lessons.length + 1);
+  const quizzes = section.quiz.length > 0 ? 1 : 0;
+  const quizDone = quizzes && progress.quizzes[section.slug] ? 1 : 0;
+  const steps = section.lessons.length + quizzes;
+  return steps > 0 ? (lessonsRead + quizDone) / steps : 0;
 }

@@ -9,9 +9,9 @@ const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://fichiers.fenohasina.fr",
   "font-src 'self'",
-  "connect-src 'self' https://api.crossref.org",
+  "connect-src 'self' https://api.crossref.org https://espace.fenohasina.fr",
   "base-uri 'self'",
   "form-action 'none'",
 ].join('; ');

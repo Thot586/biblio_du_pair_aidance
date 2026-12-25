@@ -41,6 +41,10 @@ function blockText(block: Block): string {
       return [block.before.text, block.after.text, block.why ?? ''].join(' ');
     case 'display':
       return block.label;
+    case 'image':
+      return [block.alt, block.caption, block.credit].join(' ');
+    case 'document':
+      return [block.title, block.description, block.credit].join(' ');
     case 'reference':
     case 'scene':
     case 'tool':
@@ -79,15 +83,19 @@ function sectionDocuments(section: Section): SearchDocument[] {
       keywords: section.shortTitle,
       body: '',
     },
-    {
-      id: `quiz:${section.slug}`,
-      kind: 'course',
-      to: `/${section.slug}/quiz`,
-      title: `Le quiz : ${section.shortTitle}`,
-      excerpt: 'Pour vérifier ce que vous avez compris, sans note.',
-      keywords: 'quiz test exercice',
-      body: '',
-    },
+    ...(section.quiz.length > 0
+      ? [
+          {
+            id: `quiz:${section.slug}`,
+            kind: 'course' as const,
+            to: `/${section.slug}/quiz`,
+            title: `Le quiz : ${section.shortTitle}`,
+            excerpt: 'Pour vérifier ce que vous avez compris, sans note.',
+            keywords: 'quiz test exercice',
+            body: '',
+          },
+        ]
+      : []),
     ...section.lessons.map((lesson) => lessonDocument(section, lesson)),
   ];
 }

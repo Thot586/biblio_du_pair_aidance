@@ -45,6 +45,15 @@ test('refuse les liens hors périmètre et laisse les caractères visibles ordin
   match(erreurs, /pages\/home\/title : le texte contient/);
 });
 
+test('une adresse de quiz n’est une page que si le quiz existe', () => {
+  const copie = structuredClone(contenu);
+  const [section] = copie.sections;
+  copie.shortcuts[0].to = `/${section.slug}/quiz`;
+  deepEqual(controlerContenu(copie), []);
+  section.quiz = [];
+  match(controlerContenu(copie).join('\n'), /shortcuts\/0\/to : l’adresse interne/);
+});
+
 test('accepte les rubriques éditoriales et contrôle les nouveaux renvois', () => {
   const exportDu = { ...structuredClone(contenu), ...structuredClone(defaults) };
   exportDu.toolContent['atelier-question'].fields.what.example = 'Exemple éditorial';

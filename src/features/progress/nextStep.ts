@@ -7,13 +7,13 @@ export interface NextStep {
   label: string;
 }
 
-/** Dans une section : la première page non lue, puis le quiz. */
+/** Dans une section : la première page non lue, puis le quiz s'il y en a un. */
 export function nextStepInSection(section: Section, progress: Progress): NextStep | undefined {
   const lesson = section.lessons.find(
     (candidate) => !isLessonRead(progress, lessonKey(section, candidate)),
   );
   if (lesson) return { to: `/${section.slug}/${lesson.slug}`, label: lesson.question };
-  if (progress.quizzes[section.slug]) return undefined;
+  if (section.quiz.length === 0 || progress.quizzes[section.slug]) return undefined;
   return { to: `/${section.slug}/quiz`, label: `Le quiz : ${section.shortTitle}` };
 }
 

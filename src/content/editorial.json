@@ -4072,7 +4072,7 @@
       "localBeforeDisplay": "Votre progression, vos réglages et votre liste de références restent dans le navigateur de cet appareil. Nous n’y avons pas accès. Sur un poste partagé, pensez à les effacer depuis le bouton",
       "localAfterDisplay": ".",
       "crossref": "Si vous collez un DOI ou un titre dans un outil, votre navigateur interroge [Crossref](https://www.crossref.org/), une base internationale de références. Seul ce texte est envoyé : n’y mettez jamais de nom de personne accompagnée ni d’information de santé.",
-      "hosting": "Le site est hébergé par [GitHub Pages](https://docs.github.com/fr/pages), qui peut enregistrer des données techniques de connexion.",
+      "hosting": "Le site est hébergé par [GitHub Pages](https://docs.github.com/fr/pages), qui peut enregistrer des données techniques de connexion. Les textes viennent du portail fenohasina.fr. Ce portail reçoit une demande à chaque visite. Il note votre adresse internet en partie seulement.",
       "accessibilityHeading": "Accessibilité",
       "accessibilityBeforeDisplay": "Le site se lit au clavier, sur téléphone et avec un lecteur d’écran. Le bouton",
       "accessibilityAfterDisplay": "permet d’agrandir le texte, de choisir une police plus confortable (OpenDyslexic), de changer les couleurs ou de réduire les mouvements. Chaque animation a son texte complet. Un problème ? Écrivez-nous à l’adresse ci-dessus.",

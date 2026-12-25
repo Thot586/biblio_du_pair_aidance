@@ -7,13 +7,15 @@ français. Voir `docs/PLAN.md` pour les décisions et les règles de rédaction.
 
 - `npm run dev` : serveur local.
 - `npm run check` : types, lint et tests. À lancer avant chaque commit.
-- Publication : automatique à chaque envoi sur `main` (`.github/workflows/pages.yml` : contrôle, construit, publie). Il n'y a plus de commande `deploy` ni de branche `gh-pages` à alimenter.
+- Publication : automatique à chaque envoi sur `main` et chaque semaine (`.github/workflows/pages.yml` : contrôle, reprend la publication du portail, construit, publie). Il n'y a plus de commande `deploy` ni de branche `gh-pages` à alimenter.
 - `npm run check:liens` : vérifie les liens externes du contenu.
 
 ## Organisation
 
-- `src/content/editorial.json` : les données éditoriales et leur version.
-- `src/content/editorial.schema.json` : le format contrôlé avant le build.
+- `src/content/editorial.json` : le contenu de secours. Le site affiche la publication du portail
+  (`content/loadContent.ts`), choisie avant d'importer l'application : rien de ce qu'importe
+  `main.tsx` ne doit lire `content/editorial.ts`.
+- `src/content/editorial.schema.json` : le format contrôlé avant le build, identique dans le portail.
 - `src/features/` : une fonctionnalité par dossier. La logique pure et testée est séparée des composants.
 - `src/scenes/` : une animation par fichier, dessinée avec `features/scene-player/kit.tsx`.
 - `src/shared/` : utilitaires et composants d'interface communs.

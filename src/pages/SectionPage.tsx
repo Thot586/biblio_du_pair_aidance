@@ -75,7 +75,7 @@ export function SectionPage() {
   const started = sectionCompletion(section, progress) > 0;
 
   return (
-    <article className={styles.section}>
+    <article className={styles.section} data-section-color={section.color}>
       <div className={styles.top}>
         <Breadcrumb crumbs={[{ label: 'Parcours', to: '/' }, { label: section.shortTitle }]} />
         <h1>{frenchSpacing(section.question)}</h1>
@@ -113,17 +113,19 @@ export function SectionPage() {
             </li>
           );
         })}
-        <li>
-          <LinkRow
-            to={`/${section.slug}/quiz`}
-            title="Ai-je bien compris ? Le quiz"
-            lead={<PageMark number={section.lessons.length + 1} done={Boolean(quizResult)} />}
-          >
-            {quizResult
-              ? `Meilleur résultat : ${quizResult.correct} sur ${quizResult.total}`
-              : `${pluralize(section.quiz.length, 'question')}, sans note`}
-          </LinkRow>
-        </li>
+        {section.quiz.length > 0 && (
+          <li>
+            <LinkRow
+              to={`/${section.slug}/quiz`}
+              title="Ai-je bien compris ? Le quiz"
+              lead={<PageMark number={section.lessons.length + 1} done={Boolean(quizResult)} />}
+            >
+              {quizResult
+                ? `Meilleur résultat : ${quizResult.correct} sur ${quizResult.total}`
+                : `${pluralize(section.quiz.length, 'question')}, sans note`}
+            </LinkRow>
+          </li>
+        )}
       </LinkRowList>
 
       <SectionPager section={section} finished={!step} />

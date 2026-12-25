@@ -81,7 +81,7 @@ function controlerStructure(contenu, erreurs) {
     if (ROUTES_RESERVEES.has(section.slug))
       erreurs.push(`${adresse} : cette adresse est réservée.`);
     adresses.add(adresse);
-    adresses.add(`${adresse}/quiz`);
+    if (section.quiz.length > 0) adresses.add(`${adresse}/quiz`);
     controlerUnicite(
       section.lessons.map(({ slug }) => slug),
       `${adresse}/lessons/slug`,

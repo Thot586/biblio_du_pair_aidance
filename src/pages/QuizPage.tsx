@@ -8,7 +8,8 @@ import styles from './SimplePage.module.css';
 
 export function QuizPage() {
   const { sectionSlug } = useParams();
-  const section = findSection(sectionSlug);
+  const found = findSection(sectionSlug);
+  const section = found && found.quiz.length > 0 ? found : undefined;
   usePageTitle(section ? `Quiz : ${section.question}` : 'Page introuvable');
 
   if (!section) return <NotFoundPage />;

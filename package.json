@@ -14,8 +14,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run check:contenu && npm run typecheck && npm run lint && npm run test && node --experimental-strip-types --test scripts/check-content.test.mjs",
+    "check": "npm run check:contenu && npm run typecheck && npm run lint && npm run test && node --experimental-strip-types --test scripts/check-content.test.mjs scripts/publication.test.mjs scripts/colors.test.mjs",
     "check:liens": "node scripts/check-links.mjs",
+    "contenu:portail": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/publication.mjs",
     "check:contenu": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-content.mjs"
   },
   "dependencies": {

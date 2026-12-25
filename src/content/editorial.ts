@@ -1,4 +1,5 @@
-import contenu from './editorial.json';
+import type contenu from './editorial.json';
+import { chosenContent } from './chosen';
 import defaults from './editorial.defaults.json';
 import type { ContactPerson, ContactPlace } from './contacts';
 import type { Shortcut } from './shortcuts';
@@ -37,7 +38,8 @@ type EditorialContent = Omit<
   };
 };
 
-// Le contrôle du JSON intervient avant le build. Les données ne sont jamais exécutées.
+// `editorial.json` ne donne ici que les types. Les valeurs sont choisies au démarrage (`chosen.ts`) :
+// publication du portail, brouillon de l'aperçu ou fichier du dépôt. Elles ne sont jamais exécutées.
 type EditorialAdditions = {
   toolContent: typeof defaults.toolContent;
   pageBlocks: Record<keyof typeof defaults.pageBlocks, readonly Block[]>;
@@ -47,5 +49,5 @@ type EditorialAdditions = {
 
 export const editorial: EditorialContent & EditorialAdditions = {
   ...defaults,
-  ...(contenu as EditorialContent & Partial<EditorialAdditions>),
+  ...(chosenContent() as EditorialContent & Partial<EditorialAdditions>),
 };

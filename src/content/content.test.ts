@@ -27,6 +27,10 @@ function blockTexts(block: Block): string[] {
       return block.links.flatMap((link) => [link.label, link.description ?? '']);
     case 'display':
       return [block.label];
+    case 'image':
+      return [block.alt, block.caption ?? '', block.credit ?? ''];
+    case 'document':
+      return [block.title, block.description ?? '', block.credit ?? ''];
     case 'reference':
     case 'scene':
     case 'tool':
@@ -53,6 +57,10 @@ function markableTexts(block: Block): string[] {
       return block.rows.flat();
     case 'compare':
       return [block.before.text, block.after.text, block.why ?? ''];
+    case 'image':
+      return [block.caption ?? '', block.credit ?? ''];
+    case 'document':
+      return [block.description ?? '', block.credit ?? ''];
     default:
       return [];
   }

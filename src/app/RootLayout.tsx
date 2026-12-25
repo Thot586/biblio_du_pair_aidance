@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { isDraft } from '@/content/chosen';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ScreenByScreen } from './ScreenByScreen';
@@ -30,6 +31,7 @@ export function RootLayout() {
       >
         Aller au contenu
       </a>
+      {isDraft() && <p className={styles.draft}>Aperçu du brouillon</p>}
       <Header />
       <main id="contenu" ref={main} tabIndex={-1} className={styles.main}>
         <Outlet />

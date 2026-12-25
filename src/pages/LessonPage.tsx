@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { findLesson, findSection } from '@/content/course';
+import { findLesson, findSection, nextSection } from '@/content/course';
 import { lessonKey, type Lesson, type Section } from '@/content/types';
 import { BlockList } from '@/features/content-blocks/BlockList';
 import { isLessonRead, setLessonRead, useProgress } from '@/features/progress/progressStore';
@@ -27,9 +27,11 @@ function SectionPageList({ section, current }: { section: Section; current: Less
           </Link>
         </li>
       ))}
-      <li>
-        <Link to={`/${section.slug}/quiz`}>Le quiz</Link>
-      </li>
+      {section.quiz.length > 0 && (
+        <li>
+          <Link to={`/${section.slug}/quiz`}>Le quiz</Link>
+        </li>
+      )}
     </ol>
   );
 }
@@ -60,16 +62,23 @@ function LessonPager({ section, lesson }: { section: Section; lesson: Lesson }) 
           onClick={markRead}
         />
       ) : (
-        <PagerLink
-          primary
-          direction="next"
-          to={`/${section.slug}/quiz`}
-          label="Pour terminer"
-          title="Vérifier ce que j’ai compris avec le quiz"
-          onClick={markRead}
-        />
+        <LastPageLink section={section} onClick={markRead} />
       )}
     </nav>
+  );
+}
+
+/** Après la dernière page : le quiz, sinon la section suivante, sinon le parcours. */
+function LastPageLink({ section, onClick }: { section: Section; onClick: () => void }) {
+  const next = nextSection(section);
+  const [label, to, title] =
+    section.quiz.length > 0
+      ? ['Pour terminer', `/${section.slug}/quiz`, 'Vérifier ce que j’ai compris avec le quiz']
+      : next
+        ? ['Section suivante', `/${next.slug}`, next.question]
+        : ['Pour terminer', '/', 'Retour au parcours'];
+  return (
+    <PagerLink primary direction="next" to={to} label={label} title={title} onClick={onClick} />
   );
 }
 
@@ -85,7 +94,7 @@ export function LessonPage() {
   const key = lessonKey(section, lesson);
 
   return (
-    <div className={styles.layout}>
+    <div className={styles.layout} data-section-color={section.color}>
       <nav aria-label="Dans cette section" className={styles.rail}>
         <Link to={`/${section.slug}`} className={styles.railTitle}>
           {frenchSpacing(section.question)}
