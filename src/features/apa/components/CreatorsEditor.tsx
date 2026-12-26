@@ -29,7 +29,7 @@ export function CreatorsEditor({
     <fieldset className={styles.creators}>
       <legend className={styles.legend}>{legend}</legend>
       {creators.map((creator, index) => (
-        <div key={index} className={styles.creatorRow}>
+        <div key={index} className={`lx-creux ${styles.creatorRow}`}>
           {creator.kind === 'person' ? (
             <>
               <Field

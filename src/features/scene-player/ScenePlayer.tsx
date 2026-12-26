@@ -68,7 +68,7 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
   return (
     <figure
       ref={figure}
-      className={styles.player}
+      className={`lx-carte ${styles.player}`}
       data-fullscreen={fullscreen.active || undefined}
       aria-label={`Animation : ${scene.title}`}
     >
@@ -84,7 +84,7 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
         {isPoster ? (
           <button
             type="button"
-            className={styles.posterBar}
+            className={`lx-touche lx-touche--petite ${styles.posterBar}`}
             onClick={play}
             aria-label={`Lancer l’animation pas à pas, en ${steps.length} étapes`}
           >
@@ -144,7 +144,7 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
         <div className={styles.transport}>
           <button
             type="button"
-            className={styles.iconButton}
+            className={`lx-touche ${styles.iconButton}`}
             aria-label="Étape précédente"
             disabled={isPoster || state.step === 0}
             onClick={() => dispatch({ type: 'previous' })}
@@ -153,7 +153,11 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
               <path d="M6 5h2.5v14H6zM19 5v14L9 12z" />
             </svg>
           </button>
-          <button type="button" className={styles.playButton} onClick={play}>
+          <button
+            type="button"
+            className={`lx-touche lx-touche--pleine ${styles.playButton}`}
+            onClick={play}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {isRunning ? (
                 <path d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z" />
@@ -165,7 +169,7 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
           </button>
           <button
             type="button"
-            className={styles.iconButton}
+            className={`lx-touche ${styles.iconButton}`}
             aria-label="Étape suivante"
             disabled={!isPoster && state.step === lastStep}
             onClick={() => dispatch({ type: 'next' })}
@@ -181,6 +185,7 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
             <span className="visually-hidden">Vitesse de l’animation</span>
             <select
               id={speedFieldId}
+              className="lx-champ"
               value={state.speed}
               onChange={(event) =>
                 dispatch({ type: 'setSpeed', speed: Number(event.target.value) })
@@ -197,7 +202,7 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
           {isSpeechAvailable() && (
             <button
               type="button"
-              className={styles.textButton}
+              className={`lx-touche ${styles.textButton}`}
               aria-pressed={soundOn}
               onClick={() => setSoundOn((on) => !on)}
             >
@@ -206,7 +211,11 @@ export function ScenePlayer({ scene }: { scene: SceneDefinition }) {
           )}
 
           {fullscreen.available && (
-            <button type="button" className={styles.textButton} onClick={fullscreen.toggle}>
+            <button
+              type="button"
+              className={`lx-touche ${styles.textButton}`}
+              onClick={fullscreen.toggle}
+            >
               {fullscreen.active ? 'Quitter le plein écran' : 'Plein écran'}
             </button>
           )}

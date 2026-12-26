@@ -4,6 +4,10 @@ import styles from './Button.module.css';
 
 type Variant = 'primary' | 'secondary';
 
+/** La touche en relief du socle. La touche pleine est l'action de l'écran : une seule à la fois. */
+export const touchClass = (variant: Variant) =>
+  variant === 'primary' ? 'lx-touche lx-touche--pleine' : 'lx-touche';
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
 }
@@ -12,8 +16,7 @@ export function Button({ variant = 'primary', className, type = 'button', ...res
   return (
     <button
       type={type}
-      className={[styles.button, className].filter(Boolean).join(' ')}
-      data-variant={variant}
+      className={[touchClass(variant), styles.button, className].filter(Boolean).join(' ')}
       {...rest}
     />
   );
@@ -31,7 +34,7 @@ export function LinkButton({
   children: ReactNode;
 }) {
   return (
-    <Link to={to} className={styles.button} data-variant={variant} onClick={onClick}>
+    <Link to={to} className={`${touchClass(variant)} ${styles.button}`} onClick={onClick}>
       {children}
     </Link>
   );

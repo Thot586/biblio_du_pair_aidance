@@ -3,6 +3,7 @@ import { nextSection } from '@/content/course';
 import type { Section } from '@/content/types';
 import { recordQuizResult } from '@/features/progress/progressStore';
 import { Button, LinkButton } from '@/shared/ui/Button';
+import { Choice } from '@/shared/ui/Choice';
 import { InlineText } from '@/shared/ui/InlineText';
 import { pluralize } from '@/shared/lib/text';
 import { isAnswerCorrect, resultMessage, toggleChoice } from './quizLogic';
@@ -89,19 +90,16 @@ export function Quiz({ section }: { section: Section }) {
                 className={styles.choice}
                 data-state={reveal ? (choice.correct ? 'right' : 'wrong') : undefined}
               >
-                <label className={styles.choiceLabel}>
-                  <input
-                    type={question.multiple ? 'checkbox' : 'radio'}
-                    name={groupName}
-                    checked={isSelected}
-                    onChange={() =>
-                      setSelected((current) => toggleChoice(question, current, choiceIndex))
-                    }
-                  />
-                  <span>
-                    <InlineText text={choice.text} />
-                  </span>
-                </label>
+                <Choice
+                  type={question.multiple ? 'checkbox' : 'radio'}
+                  name={groupName}
+                  checked={isSelected}
+                  onChange={() =>
+                    setSelected((current) => toggleChoice(question, current, choiceIndex))
+                  }
+                >
+                  <InlineText text={choice.text} />
+                </Choice>
                 {reveal && (
                   <p className={styles.feedback}>
                     <strong>{choice.correct ? 'Oui. ' : 'Pas tout à fait. '}</strong>

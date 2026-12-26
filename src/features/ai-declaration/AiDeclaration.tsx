@@ -48,6 +48,7 @@ export function AiDeclaration() {
           <label htmlFor="etape-ia">À quelle étape ?</label>
           <select
             id="etape-ia"
+            className="lx-champ"
             value={draft.step}
             onChange={(event) => setDraft({ ...draft, step: event.target.value })}
           >

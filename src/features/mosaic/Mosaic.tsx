@@ -35,7 +35,7 @@ export function Mosaic() {
             to={`/${section.slug}`}
             title={`${index + 1}. ${section.question}`}
             lead={
-              <span className={styles.tile}>
+              <span className={`lx-niche lx-niche--petite ${styles.tile}`}>
                 <Tile pattern={index} completion={sectionCompletion(section, progress)} />
               </span>
             }

@@ -56,10 +56,10 @@ function BlockView({ block }: { block: Block }) {
     case 'tool': {
       const tool = findTool(block.tool);
       return (
-        <p className={styles.tool}>
+        <p className={`lx-carte ${styles.tool}`}>
           <span className={styles.toolTitle}>{tool.title}</span>
           <span>{tool.summary}</span>
-          <Link to={`/outils/${tool.slug}`} className={styles.toolLink}>
+          <Link to={`/outils/${tool.slug}`} className={`lx-touche ${styles.toolLink}`}>
             Ouvrir l’outil
             <span className="visually-hidden"> : {tool.title}</span>
           </Link>
@@ -127,13 +127,13 @@ function BlockView({ block }: { block: Block }) {
     case 'compare':
       return (
         <div className={styles.compare}>
-          <div className={styles.before}>
+          <div className={`lx-creux lx-creux--garde ${styles.before}`}>
             <p className={styles.compareLabel}>{block.before.label}</p>
             <p>
               <InlineText text={block.before.text} />
             </p>
           </div>
-          <div className={styles.after}>
+          <div className={`lx-creux ${styles.after}`}>
             <p className={styles.compareLabel}>{block.after.label}</p>
             <p>
               <InlineText text={block.after.text} />
@@ -148,7 +148,7 @@ function BlockView({ block }: { block: Block }) {
       );
     case 'reference':
       return (
-        <div className={styles.reference}>
+        <div className={`lx-carte ${styles.reference}`}>
           {block.label && <p className={styles.referenceLabel}>{block.label}</p>}
           <p className={styles.referenceText}>
             <InlineText text={block.reference} />

@@ -26,6 +26,7 @@
   padding: var(--space-2) var(--space-4);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
+  border-radius: var(--lx-rayon);
 }
 
 .skipLink:focus {

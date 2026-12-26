@@ -30,7 +30,7 @@ const LOGOS = [
 
 export function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`lx-bande lx-bande--bas ${styles.footer}`}>
       <div className={styles.inner}>
         <div className={styles.text}>
           <p className={styles.title}>{SITE_FULL_TITLE}</p>

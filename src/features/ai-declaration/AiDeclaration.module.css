@@ -1,18 +1,9 @@
 .selectField {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   font-weight: 700;
   color: var(--color-heading);
-}
-
-.selectField select {
-  min-height: 2.75rem;
-  padding: 0 var(--space-2);
-  border: 2px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 400;
 }
 
 .rows {

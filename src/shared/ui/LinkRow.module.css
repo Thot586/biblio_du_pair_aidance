@@ -7,6 +7,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* La carte, son relief, son survol et son appui viennent du socle (lx-carte, lx-carte--touche). */
 .row {
   display: flex;
   align-items: center;
@@ -14,34 +15,9 @@
   height: 100%;
   min-height: 3.25rem;
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--corner);
   color: var(--color-text);
   text-decoration: none;
-  box-shadow: var(--relief-pose);
-  transition:
-    transform 150ms ease-out,
-    box-shadow 150ms ease-out,
-    background-color 150ms ease-out,
-    border-color 150ms ease-out;
   -webkit-tap-highlight-color: transparent;
-}
-
-/* Le survol vit avec la souris : au doigt, il resterait collé. */
-@media (hover: hover) {
-  .row:hover {
-    background: var(--color-surface-soft);
-    border-color: var(--color-link);
-    transform: translateY(-1px);
-    box-shadow: var(--relief-souleve);
-  }
-}
-
-.row:active {
-  transform: translateY(1px);
-  box-shadow: var(--relief-enfonce);
-  background: var(--color-surface-soft);
 }
 
 .lead {
@@ -92,7 +68,6 @@
 
 @media print {
   .row {
-    border: 0;
     padding: 0;
     min-height: 0;
   }

@@ -3,12 +3,6 @@
   grid-template-columns: 1.5rem minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--color-surface-soft);
-  border-radius: var(--corner);
-}
-
-.callout[data-tone='warning'] {
-  background: var(--color-warning-bg);
 }
 
 .shape {

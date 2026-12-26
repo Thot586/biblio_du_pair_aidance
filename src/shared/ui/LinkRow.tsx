@@ -16,7 +16,7 @@ interface LinkRowProps {
 /** Une ligne cliquable en entier : le titre, sa précision et son repère forment une seule cible. */
 export function LinkRow({ to, title, lead, children }: LinkRowProps) {
   return (
-    <Link to={to} className={styles.row}>
+    <Link to={to} className={`lx-carte lx-carte--touche ${styles.row}`}>
       {lead && <span className={styles.lead}>{lead}</span>}
       <span className={styles.text}>
         <span className={styles.title}>{frenchSpacing(title)}</span>

@@ -25,32 +25,31 @@ html[data-text-size='xlarge'] {
 html[data-reading-font='dyslexic'] {
   --font-body: 'OpenDyslexic', 'Atkinson Hyperlegible Next Variable', sans-serif;
   --font-display: 'OpenDyslexic', 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-drawing: 'OpenDyslexic', 'Atkinson Hyperlegible Next Variable', sans-serif;
 }
 
-body {
+/* Le socle donne la police, la taille, l'encre et le papier à body.luxe : le grain se pose dessus. */
+body.luxe {
   margin: 0;
   background: var(--color-bg) var(--grain) 0 0 / 140px 140px;
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
 }
 
+/* La police, la graisse, l'interligne et l'encre des titres viennent du socle. */
 h1,
 h2,
 h3,
 h4 {
-  color: var(--color-heading);
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--text-h1);
+}
+
+/* La police pour dyslexiques est large : sur téléphone, un mot long du grand titre tient dans l'écran. */
+html[data-reading-font='dyslexic'] h1 {
+  font-size: min(var(--text-h1), 8vw);
 }
 
 h2 {
@@ -73,11 +72,6 @@ a {
 
 a:hover {
   text-decoration-thickness: 0.16em;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 main:focus {
@@ -108,16 +102,6 @@ svg {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
 @media print {
   header,
   footer,
@@ -127,7 +111,7 @@ svg {
     display: none !important;
   }
 
-  body {
+  body.luxe {
     background: #fff;
     color: #000;
   }

@@ -26,7 +26,11 @@ interface CalloutProps {
 export function Callout({ tone, title, text }: CalloutProps) {
   const paragraphs = typeof text === 'string' ? [text] : text;
   return (
-    <aside className={styles.callout} data-tone={tone} aria-label={TONE_NAMES[tone]}>
+    <aside
+      className={`lx-creux ${tone === 'warning' ? 'lx-creux--garde ' : ''}${styles.callout}`}
+      data-tone={tone}
+      aria-label={TONE_NAMES[tone]}
+    >
       <svg className={styles.shape} viewBox="0 0 24 24" aria-hidden="true">
         <path d={SHAPES[tone]} />
       </svg>

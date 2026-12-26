@@ -1,8 +1,8 @@
 /*
- * S'ajoute à l'apparence d'un bouton (Button.module.css) : sur deux lignes, le sens puis le titre.
- * Le sélecteur à attribut passe devant celui du bouton, quel que soit l'ordre de chargement.
+ * S'ajoute à la touche du socle : sur deux lignes, le sens puis le titre.
+ * « :is(#lx, .luxe) » donne à ces règles la force de celles du socle, et elles sont chargées après.
  */
-.pager[data-variant] {
+:global(:is(#lx, .luxe)) .pager {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
@@ -31,11 +31,11 @@
 
 /* Côte à côte : le précédent à gauche, le suivant à droite, même quand il est seul. */
 @media (min-width: 40rem) {
-  .pager[data-variant] {
+  :global(:is(#lx, .luxe)) .pager {
     max-width: calc(50% - var(--space-2));
   }
 
-  .pager[data-direction='next'] {
+  :global(:is(#lx, .luxe)) .pager[data-direction='next'] {
     align-items: flex-end;
     margin-left: auto;
     text-align: right;

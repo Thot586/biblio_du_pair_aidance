@@ -13,6 +13,7 @@ import {
 import type { Creator, PersonName, ReferenceEntry, SourceType } from '../domain/types';
 import { addReference } from '../referenceListStore';
 import { Button } from '@/shared/ui/Button';
+import { Choice } from '@/shared/ui/Choice';
 import { CopyButton } from '@/shared/ui/CopyButton';
 import { Field } from '@/shared/ui/Field';
 import { MoreDetails } from '@/shared/ui/MoreDetails';
@@ -69,13 +70,10 @@ function TypeChoice({
   onSelect: () => void;
 }) {
   return (
-    <label className={styles.typeChoice} data-selected={selected}>
-      <input type="radio" name="type-document" checked={selected} onChange={onSelect} />
-      <span>
-        <span className={styles.typeLabel}>{definition.label}</span>
-        <span className={styles.typeClue}>{definition.clue}</span>
-      </span>
-    </label>
+    <Choice type="radio" name="type-document" checked={selected} onChange={onSelect}>
+      <span className={styles.typeLabel}>{definition.label}</span>
+      <span className={styles.typeClue}>{definition.clue}</span>
+    </Choice>
   );
 }
 
@@ -105,6 +103,7 @@ function DateFields({
             <label htmlFor="mois">Mois</label>
             <select
               id="mois"
+              className="lx-champ"
               value={date.month ?? ''}
               onChange={(event) => onChange({ ...date, month: event.target.value })}
             >
@@ -228,14 +227,13 @@ export function ApaFormatter() {
           />
         )}
         {definition.canBeEdited && (
-          <label className={panel.choice}>
-            <input
-              type="checkbox"
-              checked={Boolean(entry.creatorsAreEditors)}
-              onChange={(event) => change({ ...entry, creatorsAreEditors: event.target.checked })}
-            />
+          <Choice
+            type="checkbox"
+            checked={Boolean(entry.creatorsAreEditors)}
+            onChange={(event) => change({ ...entry, creatorsAreEditors: event.target.checked })}
+          >
             {textes.editedBookAdvice}
-          </label>
+          </Choice>
         )}
         <DateFields
           entry={entry}
@@ -269,7 +267,7 @@ export function ApaFormatter() {
         {!hasContent ? (
           <p>{textes.resultEmpty}</p>
         ) : (
-          <div className={panel.result}>
+          <div className={`lx-carte ${panel.result}`}>
             <ReferenceText segments={segments} />
             <ReferenceLegend />
             {missing.length > 0 && (

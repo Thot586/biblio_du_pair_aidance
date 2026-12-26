@@ -1,17 +1,26 @@
-// Les 4 couleurs de section se calculent sur tokens.css : un contraste ne se juge pas à l'œil.
+// Les 4 couleurs de section se calculent sur les jetons du socle et du site : un contraste ne se juge pas à l'œil.
 import { ok } from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const tokens = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8');
+const lis = (chemin) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
+const socle = lis('../vendor/socle/jetons.css');
+const soir = lis('../vendor/socle/luxe-nuit.css');
+const tokens = lis('../src/styles/tokens.css');
 
-/** Les variables d'un bloc de tokens.css, par son sélecteur. */
-function variables(selecteur) {
-  const debut = tokens.indexOf(`\n${selecteur} {`);
-  ok(debut >= 0, `bloc « ${selecteur} » introuvable`);
-  const bloc = tokens.slice(debut, tokens.indexOf('\n}', debut));
+/** Les variables de tous les blocs d'une feuille qui portent ce sélecteur, à la marge ou dans un @media. */
+function variables(feuille, selecteur) {
+  const blocs = [];
+  for (let debut = feuille.indexOf(`${selecteur} {`); debut >= 0;) {
+    const fin = feuille.indexOf('}', debut);
+    blocs.push(feuille.slice(debut, fin));
+    debut = feuille.indexOf(`${selecteur} {`, fin);
+  }
+  ok(blocs.length > 0, `bloc « ${selecteur} » introuvable`);
   return Object.fromEntries(
-    [...bloc.matchAll(/(--[\w-]+):\s*([^;]+);/gu)].map(([, nom, valeur]) => [nom, valeur]),
+    blocs.flatMap((bloc) =>
+      [...bloc.matchAll(/(--[\w-]+):\s*([^;]+);/gu)].map(([, nom, valeur]) => [nom, valeur]),
+    ),
   );
 }
 
@@ -39,13 +48,34 @@ function contraste(un, deux) {
   return (clair + 0.05) / (sombre + 0.05);
 }
 
-const CLAIR = variables(':root');
-const THEMES = { clair: CLAIR, sombre: { ...CLAIR, ...variables(":root[data-theme='dark']") } };
+// Le site est chargé après le socle : à nom égal, sa valeur passe devant.
+const CLAIR = { ...variables(socle, ':root'), ...variables(tokens, ':root') };
+const SOMBRE = {
+  ...CLAIR,
+  ...variables(soir, ':root[data-theme="dark"]'),
+  ...variables(tokens, ":root[data-theme='dark']"),
+};
+const THEMES = { clair: CLAIR, sombre: SOMBRE };
+
+for (const valeurs of Object.values(THEMES)) {
+  const [haut, bas] = [
+    ...valeurs['--lx-fond-carte'].matchAll(/(var\(--[\w-]+\)|#[0-9a-f]{3,6})/giu),
+  ];
+  valeurs['--carte-haut'] = haut[1];
+  valeurs['--carte-bas'] = bas[1];
+}
 
 test('chaque couleur de section se lit sur les 3 fonds, dans les 2 thèmes', () => {
   for (const [theme, valeurs] of Object.entries(THEMES)) {
     for (const nom of ['aubergine', 'sarcelle', 'rose', 'cerise']) {
-      for (const fond of ['--color-bg', '--color-surface', '--color-surface-soft']) {
+      // Les 2 derniers fonds sont les extrémités du dégradé d'une carte du socle.
+      for (const fond of [
+        '--color-bg',
+        '--color-surface',
+        '--color-surface-soft',
+        '--carte-haut',
+        '--carte-bas',
+      ]) {
         // 4,5 : le numéro est du texte. Un filet, qui demande 3, passe alors aussi.
         const rapport = contraste(couleur(valeurs, `--section-${nom}`), couleur(valeurs, fond));
         ok(rapport >= 4.5, `${theme} : ${nom} sur ${fond} = ${rapport.toFixed(2)}`);

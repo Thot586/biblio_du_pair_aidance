@@ -1,9 +1,11 @@
-.tile {
+/* La tuile est posée dans une niche du socle ; son fond reste celui de la surface. */
+:global(:is(#lx, .luxe)) .tile {
   display: block;
   width: 3.25rem;
+  padding: 3px;
   background: var(--color-surface);
 }
 
-.item[data-section-color] > a {
+:global(:is(#lx, .luxe)) .item[data-section-color] > a {
   border-left: 6px solid var(--section-color);
 }

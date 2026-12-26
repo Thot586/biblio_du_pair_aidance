@@ -1,4 +1,10 @@
-import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+// Le socle d'abord (polices, jetons, page, relief, soir), puis ce qui est propre au site.
+import '../vendor/socle/polices/polices.css';
+import '../vendor/socle/jetons.css';
+import '../vendor/socle/base.css';
+import '../vendor/socle/luxe.css';
+import '../vendor/socle/luxe-nuit.css';
+// Le socle n'a pas l'italique du texte : même famille, même dessin.
 import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource/opendyslexic/400.css';

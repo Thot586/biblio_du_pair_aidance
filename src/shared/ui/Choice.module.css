@@ -1,0 +1,48 @@
+/* Le dessin d'une réponse vient du socle (lx-choix). Ici : sa place dans la page. */
+.choice {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Plusieurs réponses permises : une case carrée, cochée. Le clou rond reste au choix unique.
+   Le préfixe est celui du socle, pour passer devant lui. */
+:global(:is(#lx, .luxe)) .choice input[type='checkbox'] + label > span:first-child {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+
+:global(:is(#lx, .luxe)) .choice input[type='checkbox']:checked + label > span:first-child::after {
+  content: '';
+  width: 32%;
+  height: 62%;
+  margin-top: -14%;
+  border: solid #2a1c06;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* Une case en cours de correction ne se change plus. */
+.choice input:disabled + label {
+  cursor: default;
+  transform: none;
+}
+
+@media print {
+  .choice input + label {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #000;
+  }
+
+  .choice input + label > span:first-child {
+    display: none;
+  }
+}

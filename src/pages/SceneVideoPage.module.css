@@ -1,5 +1,8 @@
 /* 1280 × 720 : la vidéo se lit seule, en plein écran comme dans une diapositive. */
 .video {
+  /* Une vidéo refaite garde la police de ses titres et de ses dessins. */
+  --font-display: var(--font-drawing);
+  --police-titre: var(--font-drawing);
   position: fixed;
   inset: 0 auto auto 0;
   z-index: 100;

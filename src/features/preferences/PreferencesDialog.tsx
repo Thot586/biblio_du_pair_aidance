@@ -2,6 +2,7 @@ import type { Ref } from 'react';
 import { clearProgress } from '@/features/progress/progressStore';
 import { useStore } from '@/shared/lib/createStore';
 import { Button } from '@/shared/ui/Button';
+import { Choice } from '@/shared/ui/Choice';
 import { preferencesStore, type Preferences } from './preferencesStore';
 import styles from './PreferencesDialog.module.css';
 
@@ -58,17 +59,21 @@ function ChoiceGroup<K extends keyof Preferences>({
           {hint}
         </p>
       )}
-      {options.map((option) => (
-        <label key={String(option.value)} className={styles.option}>
-          <input
+      <div className={styles.options}>
+        {options.map((option) => (
+          <Choice
+            key={String(option.value)}
             type="radio"
             name={name}
             checked={preferences[name] === option.value}
             onChange={() => update(name, option.value)}
-          />
-          <span className={option.inOwnFont ? styles.dyslexicName : undefined}>{option.label}</span>
-        </label>
-      ))}
+          >
+            <span className={option.inOwnFont ? styles.dyslexicName : undefined}>
+              {option.label}
+            </span>
+          </Choice>
+        ))}
+      </div>
     </fieldset>
   );
 }
@@ -77,7 +82,7 @@ export function PreferencesDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
   const preferences = useStore(preferencesStore);
 
   return (
-    <dialog ref={ref} className={styles.dialog} aria-labelledby="titre-affichage">
+    <dialog ref={ref} className={`lx-carte ${styles.dialog}`} aria-labelledby="titre-affichage">
       <form method="dialog" className={styles.form}>
         <h2 id="titre-affichage">Affichage</h2>
         <p>Pour lire plus confortablement. Ces réglages restent sur cet appareil.</p>
@@ -89,14 +94,13 @@ export function PreferencesDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
           hint={FONT_HINT}
         />
         <ChoiceGroup name="theme" legend="Couleurs" options={THEMES} />
-        <label className={styles.option}>
-          <input
-            type="checkbox"
-            checked={preferences.reduceMotion}
-            onChange={(event) => update('reduceMotion', event.target.checked)}
-          />
+        <Choice
+          type="checkbox"
+          checked={preferences.reduceMotion}
+          onChange={(event) => update('reduceMotion', event.target.checked)}
+        >
           Réduire les mouvements des animations
-        </label>
+        </Choice>
         <div className={styles.actions}>
           <Button type="submit">Fermer</Button>
           <Button

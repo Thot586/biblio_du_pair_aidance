@@ -4,39 +4,16 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.typeChoice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 2px solid var(--color-border);
-  background: var(--color-surface);
-  cursor: pointer;
-}
-
-.typeChoice[data-selected='true'] {
-  border-color: var(--color-primary);
-  background: var(--color-surface-soft);
-}
-
-.typeChoice input {
-  flex: none;
-  width: 1.2rem;
-  height: 1.2rem;
-  margin-top: 0.15rem;
-  accent-color: var(--color-accent);
-}
-
 .typeLabel {
   display: block;
   font-weight: 700;
-  color: var(--color-heading);
 }
 
+/* Dans une réponse choisie, sur l'émail, les deux lignes prennent l'encre de la touche. */
 .typeClue {
   display: block;
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  font-weight: 400;
 }
 
 .creators {
@@ -60,7 +37,6 @@
   gap: var(--space-2);
   grid-template-columns: minmax(0, 1fr);
   padding: var(--space-3);
-  background: var(--color-surface-soft);
 }
 
 .creatorActions {
@@ -79,18 +55,9 @@
   display: grid;
   gap: var(--space-1);
   align-content: end;
+  grid-template-columns: minmax(0, 1fr);
   font-weight: 700;
   color: var(--color-heading);
-}
-
-.monthField select {
-  min-height: 2.75rem;
-  padding: 0 var(--space-2);
-  border: 2px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 400;
 }
 
 .reference {
