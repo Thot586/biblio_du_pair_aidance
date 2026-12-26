@@ -40,7 +40,7 @@ export function Field({
       {multiline ? (
         <textarea
           id={id}
-          className={styles.input}
+          className={`lx-champ ${styles.input}`}
           value={value}
           rows={3}
           placeholder={placeholder}
@@ -50,7 +50,7 @@ export function Field({
       ) : (
         <input
           id={id}
-          className={styles.input}
+          className={`lx-champ ${styles.input}`}
           type={type}
           inputMode={inputMode}
           autoComplete={autoComplete}

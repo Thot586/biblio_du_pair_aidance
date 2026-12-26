@@ -47,36 +47,24 @@
 }
 
 .choice {
-  border: 2px solid var(--color-border);
-  background: var(--color-surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
 }
 
-.choice[data-state='right'] {
-  border-color: var(--color-success);
+/* La réponse corrigée est cernée ; « Oui. » ou « Pas tout à fait. » le dit aussi en mots. */
+.choice[data-state='right'] label {
+  outline: 3px solid var(--color-success);
+  outline-offset: 2px;
 }
 
-.choice[data-state='wrong'] {
-  border-color: var(--color-warning);
-}
-
-.choiceLabel {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  cursor: pointer;
-}
-
-.choiceLabel input {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.2rem;
-  accent-color: var(--color-accent);
+.choice[data-state='wrong'] label {
+  outline: 3px dashed var(--color-warning);
+  outline-offset: 2px;
 }
 
 .feedback {
-  padding: 0 var(--space-3) var(--space-3) calc(var(--space-3) * 2 + 1.25rem);
+  padding: 0 var(--space-3) var(--space-2);
   font-size: var(--text-sm);
 }
 

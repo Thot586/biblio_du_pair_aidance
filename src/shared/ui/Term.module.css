@@ -27,8 +27,9 @@
   padding: var(--space-3);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
-  border: 2px solid var(--color-accent);
-  border-radius: var(--corner);
+  border: 2px solid var(--lx-laiton-vif);
+  border-radius: var(--lx-rayon-creux);
+  box-shadow: var(--lx-sol-carte);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 400;

@@ -9,9 +9,6 @@
   position: sticky;
   top: calc(-1 * (var(--space-2) + var(--header-top-row) + var(--space-1)));
   z-index: 20;
-  background: var(--aubergine) var(--grain) 0 0 / 140px 140px;
-  color: #fff;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.16);
 }
 
 /* Téléphone : le logo, la recherche et l'affichage, puis les quatre liens, toujours visibles. */
@@ -39,9 +36,13 @@
   min-width: 0;
   min-height: 2.5rem;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+}
+
+/* Le nom et le menu sont des liens de la bande, sans le soulignement d'un lien dans une phrase. */
+:global(:is(#lx, .luxe)) .header a.brand,
+:global(:is(#lx, .luxe)) .header a.navLink {
   text-decoration: none;
 }
 
@@ -65,25 +66,13 @@
   grid-area: search;
 }
 
-.displayButton {
+/* La touche posée sur le pétrole vient du socle ; la rangée du haut reste à sa hauteur. */
+:global(:is(#lx, .luxe)) .displayButton {
   grid-area: display;
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-1);
   min-height: 2.5rem;
+  margin: 0 0 4px;
   padding: 0 var(--space-2);
-  border: 2px solid #fff;
-  border-radius: 0 0.75rem 0 0;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-.displayButton:hover {
-  background: #fff;
-  color: var(--aubergine);
 }
 
 /* Le signe des réglages : une icône dessinée, pour qu'elle ne se lise pas comme un mot. */
@@ -107,23 +96,17 @@
   justify-content: center;
   min-height: var(--nav-row);
   padding: 0 var(--space-1);
-  color: #fff;
-  text-decoration: none;
   white-space: nowrap;
   border-bottom: 3px solid transparent;
 }
 
 .navLink:hover {
-  border-bottom-color: var(--rose);
+  border-bottom-color: color-mix(in srgb, var(--lx-laiton-clair) 55%, transparent);
 }
 
 .navLink[aria-current] {
   font-weight: 700;
-  border-bottom-color: var(--sarcelle);
-}
-
-.header :focus-visible {
-  outline-color: var(--rose);
+  border-bottom-color: var(--lx-laiton-clair);
 }
 
 /* Sur le plus petit écran, le champ de recherche a besoin de la place du logo. */
@@ -190,7 +173,7 @@
     white-space: normal;
   }
 
-  .displayButton {
+  :global(:is(#lx, .luxe)) .displayButton {
     padding: 0 var(--space-3);
   }
 

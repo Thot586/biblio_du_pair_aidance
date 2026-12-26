@@ -6,6 +6,7 @@ import { isLessonRead, setLessonRead, useProgress } from '@/features/progress/pr
 import { usePageTitle } from '@/shared/lib/usePageTitle';
 import { frenchSpacing, pluralize } from '@/shared/lib/text';
 import { Breadcrumb } from '@/shared/ui/Breadcrumb';
+import { Choice } from '@/shared/ui/Choice';
 import { InlineText } from '@/shared/ui/InlineText';
 import { MoreDetails } from '@/shared/ui/MoreDetails';
 import { PagerLink } from '@/shared/ui/PagerLink';
@@ -118,7 +119,10 @@ export function LessonPage() {
           </p>
         </div>
 
-        <section className={styles.essential} aria-labelledby="titre-essentiel">
+        <section
+          className={`lx-carte lx-carte--grande ${styles.essential}`}
+          aria-labelledby="titre-essentiel"
+        >
           <h2 id="titre-essentiel">L’essentiel</h2>
           <p className={styles.summary}>
             <InlineText text={lesson.summary} />
@@ -141,14 +145,15 @@ export function LessonPage() {
         <BlockList blocks={lesson.blocks} />
 
         <div className={styles.end} data-print="hide">
-          <label className={styles.readToggle}>
-            <input
+          <div className={styles.readToggle}>
+            <Choice
               type="checkbox"
               checked={isLessonRead(progress, key)}
               onChange={(event) => setLessonRead(key, event.target.checked)}
-            />
-            J’ai lu cette page
-          </label>
+            >
+              J’ai lu cette page
+            </Choice>
+          </div>
           <LessonPager section={section} lesson={lesson} />
         </div>
       </article>

@@ -86,7 +86,7 @@ export function ReferenceChecker() {
         {status === 'error' && <p>{textes.connectionAdvice}</p>}
 
         {status === 'done' && works.length === 0 && (
-          <section className={panel.result}>
+          <section className={`lx-carte ${panel.result}`}>
             <h2 className={panel.stepTitle}>{textes.noResultHeading}</h2>
             <p>
               {askedDoi
@@ -111,7 +111,7 @@ export function ReferenceChecker() {
         )}
 
         {status === 'done' && works.length > 0 && (
-          <section className={panel.result}>
+          <section className={`lx-carte ${panel.result}`}>
             <h2 className={panel.stepTitle}>
               {askedDoi ? 'Ce DOI existe' : 'Voici les documents les plus proches'}
             </h2>

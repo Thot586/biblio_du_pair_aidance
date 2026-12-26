@@ -16,6 +16,7 @@ export function ImageView({ block }: { block: ImageBlock }) {
         <p className={styles.missing}>Cette image n’est plus disponible.</p>
       ) : (
         <img
+          className="lx-niche lx-niche--petite"
           // Le serveur des fichiers ne rend une image à un autre site qu'à cette condition.
           crossOrigin="anonymous"
           loading="lazy"
@@ -54,7 +55,7 @@ export function DocumentView({ block }: { block: DocumentBlock }) {
   // Le serveur fait télécharger un PDF ; une image s'affiche, donc à part pour garder sa page.
   const opensApart = extension !== undefined && extension !== 'pdf';
   return (
-    <div className={`${row.row} ${styles.document}`}>
+    <div className={`lx-carte ${row.row} ${styles.document}`}>
       <span className={row.lead}>
         <FileIcon className={styles.icon} />
       </span>

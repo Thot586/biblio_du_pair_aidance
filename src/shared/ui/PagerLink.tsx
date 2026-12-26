@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { frenchSpacing } from '@/shared/lib/text';
+import { touchClass } from './Button';
 import buttonStyles from './Button.module.css';
 import { ChevronIcon } from './icons';
 import styles from './PagerLink.module.css';
@@ -20,8 +21,7 @@ export function PagerLink({ to, direction, label, title, primary, onClick }: Pag
   return (
     <Link
       to={to}
-      className={`${buttonStyles.button} ${styles.pager}`}
-      data-variant={primary ? 'primary' : 'secondary'}
+      className={`${touchClass(primary ? 'primary' : 'secondary')} ${buttonStyles.button} ${styles.pager}`}
       data-direction={direction}
       data-pager
       onClick={onClick}

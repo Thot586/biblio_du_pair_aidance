@@ -11,12 +11,15 @@
   align-content: start;
 }
 
-.title {
+/* Le grand titre de l'accueil garde ses lignes serrées : le bouton reste haut dans l'écran. */
+:global(:is(#lx, .luxe)) .title {
   max-width: 18ch;
   font-size: var(--text-hero);
-  font-weight: 800;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+}
+
+:global(html[data-reading-font='dyslexic'] :is(#lx, .luxe)) .title {
+  font-size: min(var(--text-hero), 9vw);
 }
 
 .subtitle {

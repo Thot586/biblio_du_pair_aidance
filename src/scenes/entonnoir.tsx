@@ -23,7 +23,7 @@ interface Layer {
 const LAYERS: readonly Layer[] = [
   { text: exemples.theme, width: 560, y: 34, fill: 'soft', textColor: 'ink' },
   { text: exemples.domaine, width: 450, y: 104, fill: 'accentSoft', textColor: 'ink' },
-  { text: exemples.cadre, width: 350, y: 174, fill: 'line', textColor: 'ink' },
+  { text: exemples.cadre, width: 350, y: 174, fill: 'wash', textColor: 'ink' },
   { text: exemples.moment, width: 260, y: 244, fill: 'accent', textColor: 'paper' },
 ];
 

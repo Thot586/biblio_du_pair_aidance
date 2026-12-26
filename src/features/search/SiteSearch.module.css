@@ -2,12 +2,13 @@
   display: flex;
   min-width: 0;
   background: var(--color-surface);
-  border: 2px solid var(--blanc);
-  border-radius: var(--corner);
+  border: 2px solid var(--lx-laiton-vif);
+  border-radius: var(--lx-rayon-choix);
+  box-shadow: var(--lx-ombre-champ);
 }
 
 .form:focus-within {
-  outline: 3px solid var(--rose);
+  outline: 3px solid var(--lx-encre-bande);
   outline-offset: 2px;
 }
 
@@ -48,7 +49,8 @@
   color: var(--color-text);
 }
 
-.submit:focus-visible {
+:global(:is(#lx, .luxe)) .submit:focus-visible {
+  outline-color: var(--color-focus);
   outline-offset: -3px;
 }
 

@@ -114,7 +114,7 @@ export function SearchBuilder() {
           2. Votre <Term id="equation" label="équation de recherche" />
         </h2>
         {equation ? (
-          <div className={panel.result}>
+          <div className={`lx-carte ${panel.result}`}>
             <p>{equation}</p>
             <div className={panel.actions}>
               <CopyButton label="Copier mon équation" html={equation} text={equation} />

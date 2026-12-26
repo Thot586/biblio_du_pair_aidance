@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { createStore, useStore } from '@/shared/lib/createStore';
 import { Button } from '@/shared/ui/Button';
+import { Choice } from '@/shared/ui/Choice';
 import { CopyButton } from '@/shared/ui/CopyButton';
 import { Field } from '@/shared/ui/Field';
 import panel from '@/shared/ui/Panel.module.css';
@@ -73,7 +74,11 @@ export function QuestionBuilder() {
             <ul className={panel.choices}>
               {suggestions.map((suggestion) => (
                 <li key={suggestion}>
-                  <Button variant="secondary" onClick={() => setQuestion(suggestion)}>
+                  <Button
+                    variant="secondary"
+                    className={panel.proposal}
+                    onClick={() => setQuestion(suggestion)}
+                  >
                     {suggestion}
                   </Button>
                 </li>
@@ -113,26 +118,25 @@ export function QuestionBuilder() {
         <ul className={panel.choices}>
           {SELF_CHECKS.map((check, index) => (
             <li key={check}>
-              <label className={panel.choice}>
-                <input
-                  type="checkbox"
-                  checked={checks.has(index)}
-                  onChange={() =>
-                    setChecks((current) => {
-                      const next = new Set(current);
-                      if (next.has(index)) next.delete(index);
-                      else next.add(index);
-                      return next;
-                    })
-                  }
-                />
+              <Choice
+                type="checkbox"
+                checked={checks.has(index)}
+                onChange={() =>
+                  setChecks((current) => {
+                    const next = new Set(current);
+                    if (next.has(index)) next.delete(index);
+                    else next.add(index);
+                    return next;
+                  })
+                }
+              >
                 {check}
-              </label>
+              </Choice>
             </li>
           ))}
         </ul>
         {question.trim() && (
-          <div className={panel.result}>
+          <div className={`lx-carte ${panel.result}`}>
             <p>{question}</p>
             <div className={panel.actions}>
               <CopyButton label="Copier ma question" html={question} text={question} />

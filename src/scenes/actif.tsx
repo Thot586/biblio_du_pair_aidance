@@ -35,7 +35,7 @@ const ROWS: readonly Row[] = [
     fill: 'accentSoft',
     textColor: 'ink',
   },
-  { letter: 'F', text: exemples.format, y: 343, fill: 'line', textColor: 'ink' },
+  { letter: 'F', text: exemples.format, y: 343, fill: 'wash', textColor: 'ink' },
 ];
 
 function ActifVisual(frame: SceneFrame) {

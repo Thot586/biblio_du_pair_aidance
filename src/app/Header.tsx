@@ -39,7 +39,7 @@ export function Header() {
   );
 
   return (
-    <header className={styles.header} data-site-header>
+    <header className={`lx-bande lx-bande--haut ${styles.header}`} data-site-header>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
           <svg viewBox="0 0 32 32" className={styles.logo} aria-hidden="true" focusable="false">
@@ -65,7 +65,7 @@ export function Header() {
         <SiteSearch className={styles.search} />
         <button
           type="button"
-          className={styles.displayButton}
+          className={`lx-touche lx-touche--sombre ${styles.displayButton}`}
           onClick={() => dialog.current?.showModal()}
         >
           <SlidersIcon className={styles.displayIcon} />

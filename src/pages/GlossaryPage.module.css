@@ -11,12 +11,6 @@
 }
 
 .search input {
-  min-height: 2.75rem;
-  padding: 0 var(--space-3);
-  border: 2px solid var(--color-primary);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
   font-weight: 400;
 }
 

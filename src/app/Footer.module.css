@@ -1,8 +1,3 @@
-.footer {
-  border-top: 2px solid var(--color-border);
-  background: var(--color-surface);
-}
-
 .inner {
   max-width: var(--page-max);
   margin: 0 auto;
@@ -20,13 +15,24 @@
 
 .title {
   font-weight: 700;
-  color: var(--color-heading);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
+  column-gap: var(--space-4);
+}
+
+.links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-touche);
+}
+
+/* Le bouton « Affichage » se lit comme les liens de la bande. */
+.links button {
+  color: inherit;
+  text-decoration-color: var(--lx-laiton-vif);
 }
 
 .logos {
@@ -38,6 +44,8 @@
   align-items: center;
   gap: var(--space-5);
   width: fit-content;
+  border-radius: var(--lx-rayon);
+  /* Les logos ont un fond blanc : ils le gardent, le soir aussi. */
   background: #fff;
 }
 

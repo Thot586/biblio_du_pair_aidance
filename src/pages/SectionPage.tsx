@@ -22,7 +22,7 @@ import styles from './SectionPage.module.css';
 
 function PageMark({ number, done }: { number: number; done: boolean }) {
   return (
-    <span className={styles.mark} data-done={done}>
+    <span className={`lx-medaillon ${styles.mark}`} data-done={done}>
       {done ? <CheckIcon className={styles.check} /> : number}
     </span>
   );

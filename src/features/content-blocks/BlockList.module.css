@@ -19,8 +19,6 @@
   display: grid;
   gap: var(--space-1);
   padding: var(--space-4);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--corner);
 }
 
 .toolTitle {
@@ -30,9 +28,9 @@
   color: var(--color-heading);
 }
 
-.toolLink {
-  font-weight: 700;
-  margin-top: var(--space-1);
+:global(:is(#lx, .luxe)) .toolLink {
+  justify-self: start;
+  margin-top: var(--space-2);
 }
 
 /* Le bouton garde sa largeur : dans la grille du contenu, il s'étirerait sur toute la ligne. */
@@ -82,15 +80,6 @@
   gap: var(--space-1);
 }
 
-.before {
-  background: var(--color-warning-bg);
-}
-
-.after {
-  background: var(--color-surface-soft);
-  border-radius: var(--corner);
-}
-
 .compareLabel {
   font-weight: 700;
   font-size: var(--text-sm);
@@ -103,8 +92,6 @@
 
 .reference {
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
   display: grid;
   gap: var(--space-2);
 }

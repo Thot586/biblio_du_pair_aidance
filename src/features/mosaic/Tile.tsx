@@ -110,7 +110,7 @@ export function Tile({ pattern, completion }: TileProps) {
             transform={`translate(${x} ${y})`}
             d={PIECE_PATHS[shape]}
             fill={`var(--tile-${color})`}
-            opacity={index < filled ? 1 : 0.2}
+            opacity={index < filled ? 1 : 0.4}
           />
         );
       })}

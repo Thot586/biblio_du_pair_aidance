@@ -1,5 +1,6 @@
 import { editorial } from '@/content/editorial';
 import { useState } from 'react';
+import { Choice } from '@/shared/ui/Choice';
 import { CopyButton } from '@/shared/ui/CopyButton';
 import { Field } from '@/shared/ui/Field';
 import { InlineText } from '@/shared/ui/InlineText';
@@ -36,16 +37,15 @@ export function PromptBuilder() {
             onChange={(value) => setFields((current) => ({ ...current, [field.key]: value }))}
           />
         ))}
-        <label className={panel.choice}>
-          <input
-            type="checkbox"
-            checked={fields.askQuestions}
-            onChange={(event) =>
-              setFields((current) => ({ ...current, askQuestions: event.target.checked }))
-            }
-          />
+        <Choice
+          type="checkbox"
+          checked={fields.askQuestions}
+          onChange={(event) =>
+            setFields((current) => ({ ...current, askQuestions: event.target.checked }))
+          }
+        >
           {textes.askQuestions}
-        </label>
+        </Choice>
       </section>
 
       <section className={panel.step} aria-labelledby="prompt-resultat" aria-live="polite">
@@ -55,7 +55,7 @@ export function PromptBuilder() {
         {!prompt ? (
           <p>{textes.resultEmpty}</p>
         ) : (
-          <div className={panel.result}>
+          <div className={`lx-carte ${panel.result}`}>
             <p style={{ whiteSpace: 'pre-line' }}>{prompt}</p>
 
             {sensitive.length > 0 && (

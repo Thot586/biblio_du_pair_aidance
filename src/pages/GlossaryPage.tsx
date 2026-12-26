@@ -27,7 +27,12 @@ export function GlossaryPage() {
       <p>{page.introduction}</p>
       <label className={styles.search}>
         {page.filterLabel}
-        <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+        <input
+          type="search"
+          className="lx-champ"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
       </label>
       {entries.length === 0 ? (
         <p>{page.empty}</p>

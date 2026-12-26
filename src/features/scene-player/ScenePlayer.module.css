@@ -1,8 +1,5 @@
 .player {
   margin: var(--space-6) 0;
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--corner);
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -90,26 +87,22 @@
   background: var(--color-text-muted);
 }
 
+/* Les textes écrits dans le dessin gardent leur police, celle des vidéos. */
 .stage {
+  --font-display: var(--font-drawing);
   min-width: 0;
 }
 
 /* Avant la première lecture : l'image complète sert d'affiche, sans rien qui la cache. */
-.posterBar {
+/* La touche vient du socle ; ici, sa place au-dessus du dessin. */
+:global(:is(#lx, .luxe)) .posterBar {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  justify-content: flex-start;
   width: calc(100% - 2 * var(--space-2));
-  height: 2.75rem;
-  margin: 0 var(--space-2);
-  padding: 0 var(--space-3) 0 0.25rem;
-  border: 2px solid var(--color-primary);
-  border-radius: 0 0.9rem 0 0;
-  background: var(--color-surface);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+  min-height: 2.75rem;
+  margin: 0 var(--space-2) var(--space-2);
+  padding-block: 0;
+  padding-left: var(--space-1);
 }
 
 .posterIcon {
@@ -127,10 +120,6 @@
   height: 1rem;
   margin-left: 0.15rem;
   fill: var(--color-primary-contrast);
-}
-
-.posterBar:hover {
-  background: var(--color-surface-soft);
 }
 
 .subtitle {
@@ -170,13 +159,13 @@
   flex-wrap: wrap;
   align-items: center;
   align-content: end;
-  gap: var(--space-2) var(--space-3);
-  padding: var(--space-3) var(--space-4) var(--space-4);
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-2);
 }
 
 .transport {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(max-content, 1fr) auto;
   gap: var(--space-2);
   flex: 1 1 16rem;
   max-width: 22rem;
@@ -189,28 +178,12 @@
   gap: var(--space-2);
 }
 
-.iconButton,
-.playButton,
-.textButton,
-.speed select {
-  min-height: 2.75rem;
-  border: 2px solid var(--color-primary);
-  background: var(--color-surface);
-  color: var(--color-primary);
-  font: inherit;
-  cursor: pointer;
-}
-
-.iconButton {
+/* Les touches et la liste de vitesse viennent du socle ; ici, leur place dans le lecteur. */
+:global(:is(#lx, .luxe)) .iconButton {
   width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0 0 6px;
   padding: var(--space-2);
-  display: grid;
-  place-items: center;
-}
-
-.iconButton:disabled {
-  opacity: 0.35;
-  cursor: default;
 }
 
 .iconButton svg,
@@ -220,30 +193,24 @@
   fill: currentcolor;
 }
 
-.playButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-4);
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
-  font-weight: 700;
-  border-radius: 0 0.9rem 0 0;
+:global(:is(#lx, .luxe)) .playButton {
+  min-height: 2.75rem;
+  margin: 0 0 7px;
+  padding-inline: var(--space-3);
 }
 
-.speed select {
+:global(:is(#lx, .luxe)) .speed select {
+  width: auto;
+  min-height: 2.75rem;
+  margin: 0 0 6px;
   padding: 0 var(--space-2);
+  cursor: pointer;
 }
 
-.textButton {
-  padding: 0 var(--space-3);
-}
-
-.textButton[aria-pressed='true'] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+:global(:is(#lx, .luxe)) .textButton {
+  min-height: 2.75rem;
+  margin: 0 0 6px;
+  padding-inline: var(--space-3);
 }
 
 .download {
@@ -266,9 +233,8 @@
 
 /* Sur téléphone, le dessin prend toute la largeur : son plus petit texte reste à 12 px. */
 @media (max-width: 39.99rem) {
-  .player {
+  :global(:is(#lx, .luxe)) .player {
     margin-inline: calc(-1 * var(--gutter));
-    border-inline: 0;
     border-radius: 0;
   }
 }
@@ -302,7 +268,6 @@
 .player[data-fullscreen] {
   height: 100vh;
   margin: 0;
-  border: 0;
   border-radius: 0;
   overflow: auto;
   grid-template-columns: minmax(0, 1fr);

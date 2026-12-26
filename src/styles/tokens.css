@@ -1,8 +1,11 @@
 /*
- * Charte : l'aubergine, le sarcelle et le rose reprennent l'identité du Vinatier.
- * Les thèmes redéfinissent seulement les couleurs d'usage (--color-*).
+ * Chargée après le socle (vendor/socle), qui donne les polices, le papier, l'encre, les touches, les
+ * cartes et les niches. Ici : les couleurs d'usage du site, branchées sur les jetons du socle, et ce
+ * qui lui est propre (charte des dessins, couleurs de section, mise en page).
+ * Le thème sombre des jetons du socle vient de vendor/socle/luxe-nuit.css.
  */
 :root {
+  /* La charte des dessins (mosaïque, animations, logo) : aubergine, sarcelle et rose du Vinatier. */
   --aubergine: #382051;
   --aubergine-profond: #1e1129;
   --sarcelle: #2aa3b0;
@@ -12,29 +15,29 @@
   --rose-pale: #fdeef0;
   --cerise: #a8124a;
   --cerise-clair: #ff9dbd;
-  --blanc: #fff;
 
-  --color-bg: #fbfafc;
-  --color-surface: #fff;
-  --color-surface-soft: #f3eef6;
-  --color-text: #2b1a3a;
-  --color-text-muted: #5a4a69;
-  --color-heading: var(--aubergine);
-  --color-link: var(--sarcelle-fonce);
-  --color-border: #d9cfe2;
-  --color-focus: var(--cerise);
-  --color-accent: var(--sarcelle-fonce);
-  --color-accent-contrast: var(--blanc);
-  --color-primary: var(--aubergine);
-  --color-primary-contrast: var(--blanc);
-  --color-warning: var(--cerise);
-  --color-warning-bg: var(--rose-pale);
-  --color-success: var(--sarcelle-fonce);
+  --color-bg: var(--lx-papier);
+  /* Deux fonds pleins du socle, clairs le jour, sombres le soir. */
+  --color-surface: var(--lx-fond-champ);
+  --color-surface-soft: var(--lx-fond-encart);
+  --color-text: var(--encre-2);
+  --color-text-muted: var(--encre-3);
+  --color-heading: var(--encre);
+  --color-link: var(--lx-petrole);
+  --color-border: color-mix(in srgb, var(--encre) 18%, transparent);
+  --color-focus: var(--lx-petrole);
+  --color-accent: var(--lx-petrole);
+  --color-accent-contrast: var(--color-bg);
+  --color-primary: var(--lx-petrole);
+  --color-primary-contrast: var(--color-bg);
+  --color-warning: var(--brique);
+  --color-warning-bg: var(--lx-brique-pale);
+  --color-success: var(--lx-petrole);
 
   --tile-empty: #e7dfee;
   --tile-a: var(--aubergine);
   --tile-b: var(--sarcelle);
-  --tile-c: var(--rose);
+  --tile-c: #d26f82; /* le rose du logo, foncé : il se voit sur le crème */
 
   /* Les 4 couleurs de section, lisibles en texte sur les 3 fonds (essai : scripts/colors.test.mjs). */
   --section-aubergine: var(--aubergine);
@@ -49,11 +52,17 @@
   --scene-accent-soft: #bfe9ee;
   --scene-warm: var(--cerise);
   --scene-soft: var(--rose);
-  --scene-line: #bcaecb;
+  --scene-line: #87749d; /* traits et bords : 3:1 au moins */
+  --scene-wash: #bcaecb; /* aplats qui portent un texte */
   --scene-paper: #fff;
 
   --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Jost Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Les textes écrits dans les dessins gardent leur police : ils restent ceux des vidéos. */
+  --font-drawing: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Les pièces du socle suivent la police de lecture choisie. */
+  --police-texte: var(--font-body);
+  --police-titre: var(--font-display);
 
   /* Échelle classique (Bringhurst) : 18 / 21 / 24 / 30 / 36 / 48 */
   --text-sm: 0.889rem;
@@ -63,6 +72,26 @@
   --text-h2: 1.667rem;
   --text-h1: clamp(2rem, 1.4rem + 2.8vw, 2.667rem);
   --text-hero: clamp(2rem, 1.2rem + 4.5vw, 3.667rem);
+
+  /*
+   * Les tailles du socle sont écrites pour une racine de 16 px. Celle du site fait 18 px : elles sont
+   * ramenées à l'échelle d'ici, pour que le texte et les touches ne prennent pas plus de place.
+   */
+  --lx-corps-plaque: var(--text-sm);
+  --lx-corps-petit: var(--text-sm);
+  --lx-corps: var(--text-base);
+  --lx-corps-fort: var(--text-lead);
+  --lx-interligne: 1.6;
+  /* 44 px, la cible tactile minimale : des réponses empilées tiennent encore dans l'écran. */
+  --lx-hauteur-petite: var(--hauteur-touche);
+  --lx-hauteur-touche: 2.75rem;
+  --lx-hauteur-pleine: 3rem;
+  --lx-blanc-touche: var(--space-2) var(--space-4);
+  --lx-blanc-pleine: var(--space-2) var(--space-5);
+  --lx-blanc-petite: var(--space-1) var(--space-3);
+  --lx-blanc-champ: var(--space-2) var(--space-3);
+  --lx-marge-touche: 0 2px 8px;
+  --lx-marge-pleine: 10px;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -84,19 +113,6 @@
    */
   --nav-row: 2.5rem;
   --header-pinned: var(--nav-row);
-
-  /* Un seul coin arrondi : l'écho des quarts de cercle de la mosaïque. */
-  --corner: 0 1.25rem 0 0;
-
-  /*
-   * Relief, en 3 hauteurs : posé (lignes et boutons au repos), soulevé (survol), flottant (bouton
-   * « Écran suivant »). Chaque hauteur : une ombre de contact nette et une ombre d'ambiance large,
-   * teintées d'aubergine pour rester dans la charte. Enfoncé : l'appui.
-   */
-  --relief-pose: 0 1px 1px rgb(56 32 81 / 0.1), 0 2px 6px -2px rgb(56 32 81 / 0.14);
-  --relief-souleve: 0 2px 3px rgb(56 32 81 / 0.12), 0 10px 20px -8px rgb(56 32 81 / 0.26);
-  --relief-flottant: 0 3px 6px rgb(56 32 81 / 0.18), 0 16px 32px -10px rgb(56 32 81 / 0.36);
-  --relief-enfonce: inset 0 2px 4px rgb(56 32 81 / 0.2);
 
   /* Grain de papier très léger, sur le fond et le bandeau seulement (voir base.css). */
   --grain: url('./grain.png');
@@ -133,25 +149,11 @@ html[data-menu-wrapped] {
 }
 
 :root[data-theme='dark'] {
-  --color-bg: var(--aubergine-profond);
-  --color-surface: #2a1a38;
-  --color-surface-soft: #33223f;
-  --color-text: #f2ecf6;
-  --color-text-muted: #c6b8d2;
-  --color-heading: #fff;
-  --color-link: var(--sarcelle-clair);
-  --color-border: #4f3d5f;
-  --color-focus: var(--cerise-clair);
-  --color-accent: var(--sarcelle-clair);
-  --color-accent-contrast: var(--aubergine-profond);
-  --color-primary: var(--rose);
-  --color-primary-contrast: var(--aubergine-profond);
-  --color-warning: var(--cerise-clair);
-  --color-warning-bg: #3f1a33;
-  --color-success: var(--sarcelle-clair);
+  --color-warning: var(--corail);
 
   --tile-empty: #3b2a4a;
   --tile-a: #b79ccf;
+  --tile-c: var(--rose);
 
   --section-aubergine: #b79ccf;
   --section-sarcelle: var(--sarcelle-clair);
@@ -165,14 +167,11 @@ html[data-menu-wrapped] {
   --scene-accent-soft: #1d4a55;
   --scene-warm: var(--cerise-clair);
   --scene-soft: #5a2f4e;
-  --scene-line: #6a5580;
+  --scene-line: #9a85b0;
+  --scene-wash: #6a5580;
   --scene-paper: #3a2849;
 
-  /* Sur fond sombre, l'ombre se voit peu : plus dense, et le grain disparaît. */
-  --relief-pose: 0 1px 2px rgb(0 0 0 / 0.4);
-  --relief-souleve: 0 2px 4px rgb(0 0 0 / 0.45), 0 10px 22px -8px rgb(0 0 0 / 0.6);
-  --relief-flottant: 0 4px 8px rgb(0 0 0 / 0.5), 0 18px 36px -10px rgb(0 0 0 / 0.7);
-  --relief-enfonce: inset 0 2px 5px rgb(0 0 0 / 0.5);
+  /* Sur fond sombre, le grain disparaît. */
   --grain: none;
 }
 

@@ -1,6 +1,7 @@
 import { editorial } from '@/content/editorial';
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { Choice } from '@/shared/ui/Choice';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
 import panel from '@/shared/ui/Panel.module.css';
 import { NEEDS } from './needs';
@@ -18,15 +19,14 @@ export function ToolChooser() {
         <ul className={panel.choices}>
           {NEEDS.map((option) => (
             <li key={option.id}>
-              <label className={panel.choice}>
-                <input
-                  type="radio"
-                  name="besoin"
-                  checked={needId === option.id}
-                  onChange={() => setNeedId(option.id)}
-                />
+              <Choice
+                type="radio"
+                name="besoin"
+                checked={needId === option.id}
+                onChange={() => setNeedId(option.id)}
+              >
                 {option.label}
-              </label>
+              </Choice>
             </li>
           ))}
         </ul>
@@ -34,7 +34,7 @@ export function ToolChooser() {
 
       <div aria-live="polite">
         {need && (
-          <section className={panel.result}>
+          <section className={`lx-carte ${panel.result}`}>
             <h2 className={panel.stepTitle}>{textes.adviceHeading}</h2>
             <p>{need.advice}</p>
             <ul className={panel.choices}>

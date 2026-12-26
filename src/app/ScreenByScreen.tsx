@@ -99,7 +99,7 @@ export function ScreenByScreen() {
           {!state.top && (
             <button
               type="button"
-              className={`${styles.button} ${styles.up}`}
+              className={`lx-touche lx-touche--petite ${styles.button} ${styles.up}`}
               onClick={up}
               aria-label="Écran précédent"
             >
@@ -107,7 +107,11 @@ export function ScreenByScreen() {
             </button>
           )}
           {!state.end && (
-            <button type="button" className={styles.button} onClick={down}>
+            <button
+              type="button"
+              className={`lx-touche lx-touche--petite ${styles.button}`}
+              onClick={down}
+            >
               <span>Écran suivant</span>
               <ChevronIcon className={styles.iconDown} />
             </button>

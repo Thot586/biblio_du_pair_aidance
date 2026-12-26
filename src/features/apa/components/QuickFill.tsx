@@ -84,6 +84,7 @@ export function QuickFill({ onFill }: { onFill: (entry: ReferenceEntry) => void 
               <li key={work.DOI}>
                 <Button
                   variant="secondary"
+                  className={panel.proposal}
                   onClick={() => {
                     onFill(workToEntry(work));
                     setCandidates([]);

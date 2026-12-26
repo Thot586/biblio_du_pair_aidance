@@ -19,8 +19,6 @@
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--color-surface-soft);
-  border-radius: var(--corner);
 }
 
 .actions {
@@ -36,21 +34,19 @@
   list-style: none;
   display: grid;
   gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.choice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  cursor: pointer;
+/* Des réponses empilées : serrées, pour que la liste tienne dans l'écran. */
+.choices:has(input) {
+  gap: var(--space-1);
 }
 
-.choice input {
-  flex: none;
-  width: 1.2rem;
-  height: 1.2rem;
-  margin-top: 0.2rem;
-  accent-color: var(--color-accent);
+/* Une proposition longue écrite sur une touche : elle prend la largeur et se lit à gauche. */
+:global(:is(#lx, .luxe)) .proposal {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
 }
 
 .remarks {

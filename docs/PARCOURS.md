@@ -128,9 +128,8 @@ Repris des sites « Comprendre ses schémas » et « Négociation et leadership 
   remonte est retiré : on remonte en faisant glisser la page.
 - **La ligne de lecture** montre la part lue de la page. Elle est posée sur le bord bas de la barre collée : elle ne
   prend rien au contenu.
-- **Relief en 3 hauteurs** (`--relief-pose`, `--relief-souleve`, `--relief-flottant`, et `--relief-enfonce` pour
-  l'appui), teintées d'aubergine, plus denses en sombre. Les lignes et le bouton plein sont posés, se soulèvent au
-  survol de la souris et s'enfoncent à l'appui. Le survol vit dans `@media (hover: hover)` : au doigt, il restait collé.
+- **Relief** : celui du design system commun (`vendor/socle`, registre `luxe`), depuis le 26 décembre 2026. Il
+  remplace les 3 hauteurs `--relief-*`. Une réponse à choix unique porte un clou rond ; une case, un carré coché.
 - **Grain de papier** très léger sur le fond et le bandeau seulement ; retiré en sombre, en contraste renforcé et à
   l'impression. Les cartes restent lisses.
 - **Écarté :** le trait de feutre sous les titres et les lavis colorés des 2 autres sites. Ils mêleraient un second
