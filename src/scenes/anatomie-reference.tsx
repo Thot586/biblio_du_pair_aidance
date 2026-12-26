@@ -49,7 +49,7 @@ const BLOCKS: readonly Block[] = [
     tag: 'Quoi',
     y: 170,
     height: 66,
-    fill: 'line',
+    fill: 'wash',
     textColor: 'ink',
     lines: [{ text: 'Une brève synthèse…', y: 212 }],
   },

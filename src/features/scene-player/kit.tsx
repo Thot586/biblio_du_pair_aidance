@@ -46,7 +46,7 @@ export function Stage({ children }: { children: ReactNode }) {
 }
 
 export type SceneColor =
-  'ink' | 'muted' | 'accent' | 'warm' | 'paper' | 'soft' | 'accentSoft' | 'line';
+  'ink' | 'muted' | 'accent' | 'warm' | 'paper' | 'soft' | 'accentSoft' | 'line' | 'wash';
 
 const COLOR_VARIABLES: Record<SceneColor, string> = {
   ink: 'var(--scene-ink)',
@@ -57,6 +57,7 @@ const COLOR_VARIABLES: Record<SceneColor, string> = {
   soft: 'var(--scene-soft)',
   accentSoft: 'var(--scene-accent-soft)',
   line: 'var(--scene-line)',
+  wash: 'var(--scene-wash)',
 };
 
 export const sceneColor = (color: SceneColor) => COLOR_VARIABLES[color];
@@ -286,7 +287,7 @@ export function Browser({
       />
       <path
         d={`M${x + 10} ${y}h${width - 20}a10 10 0 0 1 10 10v30h${-width}v-30a10 10 0 0 1 10-10z`}
-        fill="var(--scene-line)"
+        fill="var(--scene-wash)"
         opacity={0.45}
       />
       <rect x={x + 14} y={y + 6} width={width - 28} height={29} rx={14} fill="var(--scene-paper)" />

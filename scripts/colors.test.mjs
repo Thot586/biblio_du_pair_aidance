@@ -83,3 +83,22 @@ test('chaque couleur de section se lit sur les 3 fonds, dans les 2 thèmes', () 
     }
   }
 });
+
+test('les traits et les textes des animations se voient sur leur fond', () => {
+  for (const [theme, valeurs] of Object.entries(THEMES)) {
+    for (const [nom, seuil] of [
+      ['--scene-line', 3],
+      ['--scene-accent', 3],
+      ['--scene-ink', 4.5],
+      ['--scene-muted', 4.5],
+      ['--scene-warm', 4.5],
+    ]) {
+      for (const fond of ['--scene-bg', '--scene-paper']) {
+        const mesure = contraste(couleur(valeurs, nom), couleur(valeurs, fond));
+        ok(mesure >= seuil, `${theme} : ${nom} sur ${fond}, ${mesure.toFixed(2)} pour ${seuil}`);
+      }
+    }
+    const surAplat = contraste(couleur(valeurs, '--scene-ink'), couleur(valeurs, '--scene-wash'));
+    ok(surAplat >= 4.5, `${theme} : --scene-ink sur --scene-wash, ${surAplat.toFixed(2)} pour 4,5`);
+  }
+});

@@ -37,7 +37,7 @@
   --tile-empty: #e7dfee;
   --tile-a: var(--aubergine);
   --tile-b: var(--sarcelle);
-  --tile-c: var(--rose);
+  --tile-c: #d26f82; /* le rose du logo, foncé : il se voit sur le crème */
 
   /* Les 4 couleurs de section, lisibles en texte sur les 3 fonds (essai : scripts/colors.test.mjs). */
   --section-aubergine: var(--aubergine);
@@ -52,7 +52,8 @@
   --scene-accent-soft: #bfe9ee;
   --scene-warm: var(--cerise);
   --scene-soft: var(--rose);
-  --scene-line: #bcaecb;
+  --scene-line: #87749d; /* traits et bords : 3:1 au moins */
+  --scene-wash: #bcaecb; /* aplats qui portent un texte */
   --scene-paper: #fff;
 
   --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
@@ -152,6 +153,7 @@ html[data-menu-wrapped] {
 
   --tile-empty: #3b2a4a;
   --tile-a: #b79ccf;
+  --tile-c: var(--rose);
 
   --section-aubergine: #b79ccf;
   --section-sarcelle: var(--sarcelle-clair);
@@ -165,7 +167,8 @@ html[data-menu-wrapped] {
   --scene-accent-soft: #1d4a55;
   --scene-warm: var(--cerise-clair);
   --scene-soft: #5a2f4e;
-  --scene-line: #6a5580;
+  --scene-line: #9a85b0;
+  --scene-wash: #6a5580;
   --scene-paper: #3a2849;
 
   /* Sur fond sombre, le grain disparaît. */

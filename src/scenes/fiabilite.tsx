@@ -52,7 +52,7 @@ function ReliabilityVisual(frame: SceneFrame) {
               y={row.y}
               width={242}
               height={ROW_HEIGHT}
-              fill="line"
+              fill="wash"
               corner={12}
               opacity={shown * 0.35}
             />
