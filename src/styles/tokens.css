@@ -1,6 +1,6 @@
 /*
- * Chargée après le socle (vendor/socle), qui donne les polices, le papier, l'encre, les touches, les
- * cartes et les niches. Ici : les couleurs d'usage du site, branchées sur les jetons du socle, et ce
+ * Chargée après le socle (vendor/socle), qui donne les polices, les touches, les cartes et les niches,
+ * et après les couleurs du Vinatier (vendor/couleurs.css), fabriquées par outils/teinte.py du socle. Ici : les couleurs d'usage du site, branchées sur les jetons du socle, et ce
  * qui lui est propre (charte des dessins, couleurs de section, mise en page).
  * Le thème sombre des jetons du socle vient de vendor/socle/luxe-nuit.css.
  */
@@ -28,7 +28,7 @@
   --color-focus: var(--lx-petrole);
   --color-accent: var(--lx-petrole);
   --color-accent-contrast: var(--color-bg);
-  --color-primary: var(--lx-petrole);
+  --color-primary: var(--aubergine);
   --color-primary-contrast: var(--color-bg);
   --color-warning: var(--brique);
   --color-warning-bg: var(--lx-brique-pale);
@@ -71,7 +71,7 @@
   --text-h3: 1.333rem;
   --text-h2: 1.667rem;
   --text-h1: clamp(2rem, 1.4rem + 2.8vw, 2.667rem);
-  --text-hero: clamp(2rem, 1.2rem + 4.5vw, 3.667rem);
+  --text-hero: clamp(2rem, 1.2rem + 3vw, 3rem);
 
   /*
    * Les tailles du socle sont écrites pour une racine de 16 px. Celle du site fait 18 px : elles sont
@@ -107,12 +107,10 @@
   --gutter: 1rem;
 
   /*
-   * La rangée des liens du menu, et la hauteur qui reste collée en haut de l'écran pendant la
-   * lecture. Tout ce qui se cale par rapport au haut de l'écran (liste des pages, ancres, bulles)
-   * part de --header-pinned. Elle vaut 0 quand l'en-tête ne se colle pas (voir plus bas).
+   * La rangée des liens du menu. Ce qui se cale sous l'en-tête (liste des pages, bulles) part de
+   * --barre-haut, que le socle mesure : 0 quand l'en-tête défile avec la page.
    */
   --nav-row: 2.5rem;
-  --header-pinned: var(--nav-row);
 
   /* Grain de papier très léger, sur le fond et le bandeau seulement (voir base.css). */
   --grain: url('./grain.png');
@@ -126,29 +124,8 @@
   }
 }
 
-/* Ordinateur : l'en-tête tient sur une seule rangée, et elle reste entière. */
-@media (min-width: 70rem) {
-  :root {
-    --header-pinned: 4rem;
-  }
-}
-
-/*
- * L'en-tête ne se colle pas quand il prendrait trop de place : écran peu haut (téléphone couché,
- * page très agrandie), très grand texte, et menu qui passe à la ligne (useMenuFit).
- */
-@media (max-height: 32rem) {
-  :root {
-    --header-pinned: 0px;
-  }
-}
-
-html[data-text-size='xlarge'],
-html[data-menu-wrapped] {
-  --header-pinned: 0px;
-}
-
 :root[data-theme='dark'] {
+  --color-primary: #b79ccf;
   --color-warning: var(--corail);
 
   --tile-empty: #3b2a4a;

@@ -4,6 +4,7 @@ import axe from 'axe-core';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from '@/app/router';
 import { course } from '@/content/course';
+import { SHORTCUTS } from '@/content/shortcuts';
 import type { LessonKey } from '@/content/types';
 import { clearProgress, setLessonRead } from '@/features/progress/progressStore';
 import { TOOL_GROUPS, TOOLS } from '@/features/tools/catalog';
@@ -36,6 +37,14 @@ describe('l’accueil', () => {
         screen.getByRole('link', { name: new RegExp(frenchSpacing(section.question)) }),
       ).toBeInTheDocument();
     }
+  });
+
+  it('range le bouton du parcours et les 6 situations dans le premier écran', () => {
+    const { container } = renderAt('/');
+    const first = container.querySelector<HTMLElement>('.ec-premier');
+    if (!first) throw new Error('premier écran introuvable');
+    expect(within(first).getByRole('link', { name: 'Commencer le parcours' })).toBeInTheDocument();
+    expect(within(first).getAllByRole('listitem')).toHaveLength(SHORTCUTS.length);
   });
 
   it('nomme les auteurs et affiche les logos', () => {
@@ -81,6 +90,11 @@ describe('l’accueil', () => {
 });
 
 describe('la navigation', () => {
+  it('reste en haut de l’écran : l’en-tête est la barre fixe du socle', () => {
+    renderAt('/glossaire');
+    expect(screen.getByRole('banner')).toHaveClass('barre-fixe');
+  });
+
   it('garde l’onglet Parcours allumé dans une leçon', () => {
     renderAt('/citer/exemples');
     const nav = screen.getByRole('navigation', { name: 'Navigation principale' });
