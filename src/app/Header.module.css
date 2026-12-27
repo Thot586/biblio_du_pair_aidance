@@ -1,14 +1,10 @@
 /*
- * L'en-tête reste collé en haut pendant la lecture, pour naviguer sans remonter.
- * Téléphone et tablette : il est décalé vers le haut de la hauteur de sa première rangée (logo,
- * recherche, affichage), qui défile : seuls les liens du menu restent à l'écran, soit --header-pinned.
- * Ordinateur : sa rangée unique reste entière. Voir tokens.css pour les cas où il ne se colle pas.
+ * L'en-tête reste en haut de l'écran pendant la lecture : c'est la barre fixe du socle (barre-fixe).
+ * Téléphone et tablette : sa première rangée (logo, recherche, affichage) défile, les liens du menu
+ * restent. Ordinateur : sa rangée unique reste entière. Les mesures sont dans useFixedBar.ts.
  */
 .header {
   --header-top-row: 2.75rem;
-  position: sticky;
-  top: calc(-1 * (var(--space-2) + var(--header-top-row) + var(--space-1)));
-  z-index: 20;
 }
 
 /* Téléphone : le logo, la recherche et l'affichage, puis les quatre liens, toujours visibles. */
@@ -66,7 +62,7 @@
   grid-area: search;
 }
 
-/* La touche posée sur le pétrole vient du socle ; la rangée du haut reste à sa hauteur. */
+/* La touche posée sur la bande vient du socle ; la rangée du haut reste à sa hauteur. */
 :global(:is(#lx, .luxe)) .displayButton {
   grid-area: display;
   gap: var(--space-1);
@@ -127,19 +123,6 @@
   }
 }
 
-/* Écran peu haut : l'en-tête défile comme le reste de la page. */
-@media (max-height: 32rem) {
-  .header {
-    position: static;
-  }
-}
-
-/* En très grand texte, ou si le menu passe à la ligne, l'en-tête défile comme le reste de la page. */
-:global(html[data-text-size='xlarge']) .header,
-:global(html[data-menu-wrapped]) .header {
-  position: static;
-}
-
 /* En très grand texte, chaque élément garde toute la largeur dont il a besoin. */
 
 @media (max-width: 69.99rem) {
@@ -198,16 +181,11 @@
 
 /* Ordinateur : tout tient sur une ligne, avec la recherche en haut à droite. */
 @media (min-width: 70rem) {
-  .header {
-    top: 0;
-  }
-
   .inner {
     grid-template-columns: auto auto minmax(10rem, 1fr) auto;
     grid-template-rows: none;
     grid-template-areas: 'brand nav search display';
-    min-height: var(--header-pinned);
-    padding-block: var(--space-2);
+    padding-block: var(--space-1);
     gap: var(--space-4);
   }
 

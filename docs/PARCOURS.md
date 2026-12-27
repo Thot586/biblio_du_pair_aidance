@@ -105,14 +105,18 @@ tapent ailleurs reste cherchable, grâce à `aliases` dans `features/tools/catal
 - Une nouvelle situation fréquente va dans `content/shortcuts.ts`. Six suffisent : au-delà, on ne les
   lit plus.
 - Tout ce qui se cale par rapport au haut de l'écran (liste latérale, ancres, bulles, fenêtres)
-  part de `--header-pinned`, défini dans `styles/tokens.css`. Ne jamais écrire une hauteur d'en-tête
-  en dur.
+  part de `--barre-haut`, que le socle mesure (`vendor/socle/barre.js`). Ne jamais écrire une hauteur
+  d'en-tête en dur.
 - Le nom du site cède de la place plutôt que de pousser la recherche ou le menu : il passe à la
   ligne, puis se termine par « … » (sur tablette, il reste sur une seule ligne). Sans cela, la
   police pour dyslexiques en grand texte réduisait la recherche à 4 px sur tablette. La recherche
   garde au moins 5 rem sur téléphone et 8 rem dès 640 px.
 - Un cinquième lien dans le menu, ou un libellé plus long, change les cas où le menu tient sur une
-  rangée. Rien à régler : `useMenuFit` le mesure, et l'en-tête défile si le menu passe à la ligne.
+  rangée. Rien à régler : `useFixedBar` le mesure. L'en-tête reste en haut tant qu'il prend un sixième
+  de la hauteur au plus ; au-delà, il défile avec la page.
+- L'accueil montre le bouton du parcours et les 6 situations sans défiler, sur téléphone et sur
+  ordinateur (`vendor/socle/ecran.js` et `HomePage.module.css`). Un texte de situation plus long, ou une
+  septième, se vérifie à 360 × 560 et à 740 × 360.
 
 ## Lecture écran par écran, relief et grain (20 décembre 2026)
 
@@ -128,6 +132,9 @@ Repris des sites « Comprendre ses schémas » et « Négociation et leadership 
   remonte est retiré : on remonte en faisant glisser la page.
 - **La ligne de lecture** montre la part lue de la page. Elle est posée sur le bord bas de la barre collée : elle ne
   prend rien au contenu.
+- **Couleurs** : l'aubergine et la sarcelle du Vinatier depuis le 27 décembre 2026, à la place du pétrole du
+  design system commun. La feuille `vendor/couleurs.css` est fabriquée par
+  `python3 ../fenohasina-socle/outils/teinte.py vinatier .`, à refaire après chaque copie du socle.
 - **Relief** : celui du design system commun (`vendor/socle`, registre `luxe`), depuis le 26 décembre 2026. Il
   remplace les 3 hauteurs `--relief-*`. Une réponse à choix unique porte un clou rond ; une case, un carré coché.
 - **Grain de papier** très léger sur le fond et le bandeau seulement ; retiré en sombre, en contraste renforcé et à

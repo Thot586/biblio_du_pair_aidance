@@ -4,6 +4,9 @@ import '../vendor/socle/jetons.css';
 import '../vendor/socle/base.css';
 import '../vendor/socle/luxe.css';
 import '../vendor/socle/luxe-nuit.css';
+import '../vendor/socle/barre.css';
+// L'aubergine et la sarcelle du Vinatier, à la place du pétrole : feuille fabriquée par outils/teinte.py du socle.
+import '../vendor/couleurs.css';
 // Le socle n'a pas l'italique du texte : même famille, même dessin.
 import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import '@fontsource-variable/bricolage-grotesque/standard.css';

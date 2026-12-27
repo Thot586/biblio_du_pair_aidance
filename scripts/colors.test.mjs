@@ -6,6 +6,7 @@ import test from 'node:test';
 const lis = (chemin) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
 const socle = lis('../vendor/socle/jetons.css');
 const soir = lis('../vendor/socle/luxe-nuit.css');
+const partenaire = lis('../vendor/couleurs.css');
 const tokens = lis('../src/styles/tokens.css');
 
 /** Les variables de tous les blocs d'une feuille qui portent ce sélecteur, à la marge ou dans un @media. */
@@ -48,11 +49,16 @@ function contraste(un, deux) {
   return (clair + 0.05) / (sombre + 0.05);
 }
 
-// Le site est chargé après le socle : à nom égal, sa valeur passe devant.
-const CLAIR = { ...variables(socle, ':root'), ...variables(tokens, ':root') };
+// Dans l'ordre de src/main.tsx : le socle, les couleurs du Vinatier, le site. À nom égal, le dernier passe devant.
+const CLAIR = {
+  ...variables(socle, ':root'),
+  ...variables(partenaire, ':root'),
+  ...variables(tokens, ':root'),
+};
 const SOMBRE = {
   ...CLAIR,
   ...variables(soir, ':root[data-theme="dark"]'),
+  ...variables(partenaire, ':root[data-theme="dark"]'),
   ...variables(tokens, ":root[data-theme='dark']"),
 };
 const THEMES = { clair: CLAIR, sombre: SOMBRE };
@@ -79,6 +85,17 @@ test('chaque couleur de section se lit sur les 3 fonds, dans les 2 thèmes', () 
         // 4,5 : le numéro est du texte. Un filet, qui demande 3, passe alors aussi.
         const rapport = contraste(couleur(valeurs, `--section-${nom}`), couleur(valeurs, fond));
         ok(rapport >= 4.5, `${theme} : ${nom} sur ${fond} = ${rapport.toFixed(2)}`);
+      }
+    }
+  }
+});
+
+test('les textes, les liens et la couleur principale se lisent sur les 3 fonds, dans les 2 thèmes', () => {
+  for (const [theme, valeurs] of Object.entries(THEMES)) {
+    for (const nom of ['text', 'text-muted', 'heading', 'link', 'primary', 'accent', 'warning']) {
+      for (const fond of ['--color-bg', '--color-surface', '--color-surface-soft']) {
+        const mesure = contraste(couleur(valeurs, `--color-${nom}`), couleur(valeurs, fond));
+        ok(mesure >= 4.5, `${theme} : --color-${nom} sur ${fond}, ${mesure.toFixed(2)} pour 4,5`);
       }
     }
   }

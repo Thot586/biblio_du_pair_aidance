@@ -7,7 +7,7 @@ import { PreferencesDialog } from '@/features/preferences/PreferencesDialog';
 import { SiteSearch } from '@/features/search/SiteSearch';
 import { SlidersIcon } from '@/shared/ui/icons';
 import styles from './Header.module.css';
-import { useMenuFit } from './useMenuFit';
+import { useFixedBar } from './useFixedBar';
 
 const NAV_ITEMS = [
   { to: '/outils', label: editorial.navigation.tools },
@@ -25,9 +25,10 @@ function isInCourse(pathname: string): boolean {
 
 export function Header() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
-  useMenuFit(menu);
+  useFixedBar(header, menu);
 
   // Le pied de page, une leçon ou « À propos » ouvrent la même fenêtre que le bouton.
   useEffect(
@@ -39,7 +40,11 @@ export function Header() {
   );
 
   return (
-    <header className={`lx-bande lx-bande--haut ${styles.header}`} data-site-header>
+    <header
+      ref={header}
+      className={`lx-bande lx-bande--haut barre-fixe ${styles.header}`}
+      data-site-header
+    >
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
           <svg viewBox="0 0 32 32" className={styles.logo} aria-hidden="true" focusable="false">

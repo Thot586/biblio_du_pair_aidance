@@ -60,3 +60,74 @@
     gap: var(--space-7);
   }
 }
+
+/*
+ * L'essentiel sur un écran : le bouton et les 6 situations se voient sans défiler. Le module ecran.js du
+ * socle essaie ces présentations dans l'ordre et garde la première qui tient. Sans attribut ou à 0 : l'ample.
+ * 1 : sans l'introduction, titre moyen. 2 : les situations sur 2 colonnes. 3 : tout au plus serré.
+ */
+.top:is([data-serre='1'], [data-serre='2'], [data-serre='3']) {
+  --text-hero: var(--text-h2);
+  gap: var(--space-4);
+  padding-top: 0;
+}
+
+.top:is([data-serre='1'], [data-serre='2'], [data-serre='3']) .title {
+  max-width: none;
+}
+
+.top:is([data-serre='1'], [data-serre='2'], [data-serre='3']) .lead {
+  display: none;
+}
+
+.top:is([data-serre='1'], [data-serre='2'], [data-serre='3']) :is(.hero, .urgent) {
+  gap: var(--space-2);
+}
+
+.top:is([data-serre='2'], [data-serre='3']) .urgent {
+  --row-columns: 2;
+  --row-title-size: var(--text-sm);
+  --row-chevron: none;
+}
+
+.top[data-serre='3'] {
+  --text-hero: var(--text-h3);
+  --lx-corps-fort: var(--text-base);
+  --lx-hauteur-pleine: 2.5rem;
+  --lx-blanc-pleine: var(--space-1) var(--space-4);
+}
+
+.top[data-serre='3'] {
+  gap: var(--space-2);
+}
+
+.top[data-serre='3'] :is(.hero, .urgent) {
+  gap: var(--space-1);
+}
+
+.top[data-serre='3'] .hero p {
+  display: none;
+}
+
+.top[data-serre='3'] .urgent {
+  --row-gap: var(--space-1);
+  --row-min: 2.75rem;
+  --row-padding: 0.2rem var(--space-2);
+}
+
+.top[data-serre='3'] .urgent h2 {
+  font-size: var(--text-base);
+}
+
+/* Téléphone couché : le bouton à gauche, les situations à droite. */
+@media (min-width: 40rem) {
+  .top[data-serre='3'] {
+    grid-template-columns: minmax(0, clamp(10.5rem, 30vw, 15rem)) minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-top: calc(-1 * var(--space-3));
+  }
+
+  .top[data-serre='3'] .urgent {
+    --row-columns: 3;
+  }
+}
