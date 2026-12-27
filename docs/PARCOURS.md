@@ -133,7 +133,8 @@ Repris des sites « Comprendre ses schémas » et « Négociation et leadership 
   Espace restent aux liens et aux boutons. Logique : `shared/lib/paging.ts`, testée par `paging.test.ts`.
 - **Le bouton « Écran suivant »** flotte en bas à droite, en bouton secondaire : l'action principale de l'écran reste
   celle du contenu. Il s'efface dès que les boutons de page (`PagerLink`, marqués `data-pager`) sont à l'écran, et
-  sur l'accueil. Ce n'est pas une barre : 44 px de haut, 46 % de la largeur à 390 px. Au doigt, le bouton qui
+  sur l'accueil, dans les résultats de recherche, le glossaire et les sources. Ce n'est pas une barre :
+  44 px de haut, 46 % de la largeur à 390 px. Au doigt, le bouton qui
   remonte est retiré : on remonte en faisant glisser la page.
 - **La ligne de lecture** montre la part lue de la page. Elle est posée sur le bord bas de la barre collée : elle ne
   prend rien au contenu.

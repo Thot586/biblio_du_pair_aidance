@@ -30,6 +30,11 @@
   animation: arrive 200ms ease-out both;
 }
 
+/* Le navigateur laisse le clavier atteindre les liens sous la touche flottante. */
+:global(html:has([data-screen-next])) {
+  scroll-padding-bottom: calc(44px + 2 * var(--space-4) + env(safe-area-inset-bottom));
+}
+
 /* La touche secondaire du socle, serrée : 44 px de haut, la cible tactile minimale. */
 :global(:is(#lx, .luxe)) .button {
   min-height: 44px;

@@ -5,8 +5,8 @@ import { describeTarget, pageDown, pageUp, pagingMove, readState } from '@/share
 import { ChevronIcon } from '@/shared/ui/icons';
 import styles from './ScreenByScreen.module.css';
 
-/** L'accueil a une seule action principale : rien n'y flotte. */
-const WITHOUT = new Set(['/']);
+/** L'accueil, les résultats et les ouvrages se consultent en défilement natif. */
+const WITHOUT = new Set(['/', '/recherche', '/sources', '/glossaire']);
 
 /**
  * Lecture écran par écran des pages longues, et ligne qui montre la part lue de la page.
