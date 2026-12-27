@@ -1,43 +1,36 @@
 /*
- * L'en-tête reste en haut de l'écran pendant la lecture : c'est la barre fixe du socle (barre-fixe).
- * Téléphone et tablette : sa première rangée (logo, recherche, affichage) défile, les liens du menu
- * restent. Ordinateur : sa rangée unique reste entière. Les mesures sont dans useFixedBar.ts.
+ * L'en-tête reste en haut de l'écran pendant la lecture : c'est la barre fixe du socle (barre-fixe). Une seule rangée :
+ * l'accueil, le retour, les rubriques, puis, si la place le permet, le nom, la recherche et « Affichage ».
  */
-.header {
-  --header-top-row: 2.75rem;
-}
-
-/* Téléphone : le logo, la recherche et l'affichage, puis les quatre liens, toujours visibles. */
 .inner {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--space-2) var(--gutter) 0;
-  display: grid;
-  /* Le nom du site se raccourcit avant que la recherche ne devienne trop étroite pour servir. */
-  grid-template-columns: minmax(0, max-content) minmax(5rem, 1fr) auto;
-  grid-template-rows: var(--header-top-row) auto;
-  grid-template-areas:
-    'brand search display'
-    'nav nav nav';
+  padding: var(--space-2) var(--gutter) var(--space-1);
+  display: flex;
+  /* Faute de place (texte agrandi), les rubriques passent au-dessus : l'accueil et le retour forment la rangée du bas,
+     celle qui reste quand la page descend (useFixedBar.ts). */
+  flex-wrap: wrap-reverse;
   align-items: center;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--space-2);
+}
+
+/* L'accueil et le retour gardent le jonc des touches de la bande. */
+:global(:is(#lx, .luxe)) .header :global(.lx-touche) {
+  margin-bottom: 5px;
 }
 
 .brand {
-  grid-area: brand;
-  display: flex;
+  display: none;
   align-items: center;
   gap: var(--space-2);
-  /* Le nom peut se réduire pour laisser sa place à la recherche et au menu (voir plus bas). */
-  min-width: 0;
-  min-height: 2.5rem;
+  flex: 1 1 7rem;
+  min-width: min-content;
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.2;
 }
 
-/* Le nom et le menu sont des liens de la bande, sans le soulignement d'un lien dans une phrase. */
-:global(:is(#lx, .luxe)) .header a.brand,
+/* Le nom et le menu sont des textes de la bande, sans le soulignement d'un lien dans une phrase. */
 :global(:is(#lx, .luxe)) .header a.navLink {
   text-decoration: none;
 }
@@ -48,38 +41,8 @@
   height: 1.9rem;
 }
 
-/* Le nom reste lu par les lecteurs d'écran quand le logo le remplace à l'écran. */
-.brandName {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.search {
-  grid-area: search;
-}
-
-/* La touche posée sur la bande vient du socle ; la rangée du haut reste à sa hauteur. */
-:global(:is(#lx, .luxe)) .displayButton {
-  grid-area: display;
-  gap: var(--space-1);
-  min-height: 2.5rem;
-  margin: 0 0 4px;
-  padding: 0 var(--space-2);
-}
-
-/* Le signe des réglages : une icône dessinée, pour qu'elle ne se lise pas comme un mot. */
-.displayIcon {
-  flex: none;
-  width: 1.35em;
-  height: 1.35em;
-}
-
 .nav {
-  grid-area: nav;
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
   font-size: var(--text-sm);
@@ -90,7 +53,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--nav-row);
+  min-height: var(--hauteur-touche);
+  min-width: var(--hauteur-touche);
   padding: 0 var(--space-1);
   white-space: nowrap;
   border-bottom: 3px solid transparent;
@@ -105,91 +69,100 @@
   border-bottom-color: var(--lx-laiton-clair);
 }
 
-/* Sur le plus petit écran, le champ de recherche a besoin de la place du logo. */
-@media (max-width: 22.5rem) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'search display'
-      'nav nav';
-  }
+/* Écran étroit : la recherche et « Affichage » sont sous la barre, et partent avec la page. */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--gutter) var(--space-2);
+}
 
-  .brand {
-    display: none;
+.search {
+  flex: 1 1 8rem;
+}
+
+/* La touche posée sur la bande vient du socle ; la rangée reste à sa hauteur. */
+:global(:is(#lx, .luxe)) .displayButton {
+  gap: var(--space-1);
+  min-height: var(--hauteur-touche);
+  padding: 0 var(--space-3);
+}
+
+/* La recherche dans la barre : sa largeur d'ordinateur. */
+.inner .search {
+  flex: 1 1 10rem;
+}
+
+/* Téléphone : les blancs se serrent pour garder une seule rangée. */
+@media (max-width: 30rem) {
+  .inner {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
   }
 
   .navLink {
     padding: 0;
   }
-}
 
-/* En très grand texte, chaque élément garde toute la largeur dont il a besoin. */
-
-@media (max-width: 69.99rem) {
-  :global(html[data-text-size='xlarge']) .inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: none;
-    grid-template-areas:
-      'brand display'
-      'search search'
-      'nav nav';
+  .tools {
+    padding-inline: var(--space-2);
   }
 }
 
-/*
- * Dès que le nom est écrit à côté du logo, il cède de la place plutôt que de pousser la recherche
- * ou le menu : il passe à la ligne, puis se termine par « … » si un mot ne tient plus.
- */
-@media (min-width: 40rem) {
-  .inner {
-    grid-template-columns: minmax(0, max-content) minmax(8rem, 1fr) auto;
-  }
-
-  .brandName {
-    position: static;
-    width: auto;
-    height: auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    clip-path: none;
-    white-space: normal;
-  }
-
-  :global(:is(#lx, .luxe)) .displayButton {
-    padding: 0 var(--space-3);
+/* Très petit téléphone : « Boîte à outils » prend 2 lignes, pour ne pas toucher « Glossaire ». */
+@media (max-width: 21.5rem) {
+  .nav {
+    flex: 1 1 0;
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    min-width: min-content;
+    font-size: 0.834rem;
   }
 
   .navLink {
-    padding: 0 var(--space-2);
-  }
-}
-
-/* Tablette : la rangée est courte, le nom tient sur une ligne. */
-@media (min-width: 40rem) and (max-width: 69.99rem) {
-  .brandName {
-    white-space: nowrap;
-  }
-
-  /* En très grand texte, le nom a toute une ligne pour lui : il peut passer à la ligne. */
-  :global(html[data-text-size='xlarge']) .brandName {
-    overflow: visible;
-    text-overflow: clip;
+    flex-shrink: 1;
+    line-height: 1.1;
+    text-align: center;
     white-space: normal;
   }
 }
 
-/* Ordinateur : tout tient sur une ligne, avec la recherche en haut à droite. */
+/* Fenêtre basse, comme un téléphone couché : les blancs se serrent, pour que la barre reste en haut. */
+@media (max-height: 30rem) {
+  .inner {
+    padding-block: 2px;
+  }
+}
+
+/* Ordinateur : les rubriques gardent leur largeur. */
 @media (min-width: 70rem) {
   .inner {
-    grid-template-columns: auto auto minmax(10rem, 1fr) auto;
-    grid-template-rows: none;
-    grid-template-areas: 'brand nav search display';
-    padding-block: var(--space-1);
-    gap: var(--space-4);
+    gap: var(--space-3);
+    padding-block: var(--space-2) var(--space-1);
+  }
+
+  .nav {
+    flex: none;
   }
 
   .navLink {
     flex: none;
+    padding: 0 var(--space-2);
+  }
+}
+
+/* Grand écran : la place permet d'écrire le nom à côté de l'accueil. */
+@media (min-width: 80rem) {
+  .brand {
+    display: flex;
+  }
+
+  /* En texte agrandi, la place va aux rubriques et à la recherche. */
+  :global(
+      html:is([data-text-size='large'], [data-text-size='xlarge'], [data-reading-font='dyslexic'])
+    )
+    .brand {
+    display: none;
   }
 }

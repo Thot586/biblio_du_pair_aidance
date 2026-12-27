@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { MouseEvent, Ref } from 'react';
 import { clearProgress } from '@/features/progress/progressStore';
 import { useStore } from '@/shared/lib/createStore';
 import { Button } from '@/shared/ui/Button';
@@ -78,39 +78,70 @@ function ChoiceGroup<K extends keyof Preferences>({
   );
 }
 
+/** Un appui sur le fond vise la fenêtre elle-même : son contenu la couvre en entier. */
+function closeFromOutside(event: MouseEvent<HTMLDialogElement>): void {
+  if (event.target === event.currentTarget) event.currentTarget.close();
+}
+
 export function PreferencesDialog({ ref }: { ref: Ref<HTMLDialogElement> }) {
   const preferences = useStore(preferencesStore);
 
   return (
-    <dialog ref={ref} className={`lx-carte ${styles.dialog}`} aria-labelledby="titre-affichage">
+    // Au clavier, Échap ferme : le navigateur s'en charge.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <dialog
+      ref={ref}
+      className={`lx-carte ${styles.dialog}`}
+      aria-labelledby="titre-affichage"
+      onClick={closeFromOutside}
+    >
       <form method="dialog" className={styles.form}>
-        <h2 id="titre-affichage">Affichage</h2>
-        <p>Pour lire plus confortablement. Ces réglages restent sur cet appareil.</p>
-        <ChoiceGroup name="textSize" legend="Taille du texte" options={TEXT_SIZES} />
-        <ChoiceGroup
-          name="readingFont"
-          legend="Police de lecture"
-          options={FONTS}
-          hint={FONT_HINT}
-        />
-        <ChoiceGroup name="theme" legend="Couleurs" options={THEMES} />
-        <Choice
-          type="checkbox"
-          checked={preferences.reduceMotion}
-          onChange={(event) => update('reduceMotion', event.target.checked)}
-        >
-          Réduire les mouvements des animations
-        </Choice>
-        <div className={styles.actions}>
-          <Button type="submit">Fermer</Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              if (window.confirm('Effacer votre progression sur cet appareil ?')) clearProgress();
-            }}
+        <div className={`fenetre-tete ${styles.head}`}>
+          <h2 id="titre-affichage">Affichage</h2>
+          <div className={styles.gestes}>
+            <button
+              type="button"
+              className="lx-touche lx-touche--petite fenetre-info"
+              aria-expanded={false}
+              aria-controls="dit-affichage"
+            >
+              <span>Qu’est-ce que c’est ?</span>
+            </button>
+            <button type="submit" className="lx-touche lx-touche--petite fenetre-fermer">
+              Fermer
+            </button>
+          </div>
+        </div>
+        <p id="dit-affichage" className={`fenetre-dit ${styles.dit}`} hidden>
+          Ici, vous réglez la taille du texte, la police et les couleurs. Ces réglages restent sur
+          cet appareil.
+        </p>
+        <div className={styles.body}>
+          <ChoiceGroup name="textSize" legend="Taille du texte" options={TEXT_SIZES} />
+          <ChoiceGroup
+            name="readingFont"
+            legend="Police de lecture"
+            options={FONTS}
+            hint={FONT_HINT}
+          />
+          <ChoiceGroup name="theme" legend="Couleurs" options={THEMES} />
+          <Choice
+            type="checkbox"
+            checked={preferences.reduceMotion}
+            onChange={(event) => update('reduceMotion', event.target.checked)}
           >
-            Effacer ma progression
-          </Button>
+            Réduire les mouvements des animations
+          </Choice>
+          <div className={styles.actions}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                if (window.confirm('Effacer votre progression sur cet appareil ?')) clearProgress();
+              }}
+            >
+              Effacer ma progression
+            </Button>
+          </div>
         </div>
       </form>
     </dialog>

@@ -95,19 +95,30 @@ describe('la navigation', () => {
     expect(screen.getByRole('banner')).toHaveClass('barre-fixe');
   });
 
-  it('garde l’onglet Parcours allumé dans une leçon', () => {
-    renderAt('/citer/exemples');
-    const nav = screen.getByRole('navigation', { name: 'Navigation principale' });
-    expect(within(nav).getByRole('link', { name: 'Parcours' })).toHaveAttribute(
-      'aria-current',
-      'true',
-    );
+  it('montre l’accueil seul sur l’accueil, sans retour', () => {
+    renderAt('/');
+    const bar = within(screen.getByRole('banner'));
+    expect(bar.getByRole('link', { name: 'Accueil' })).toHaveAttribute('aria-current', 'page');
+    expect(bar.queryByRole('link', { name: 'Retour' })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['/citer/exemples', '/citer'],
+    ['/citer/quiz', '/citer'],
+    ['/citer', '/'],
+    ['/outils/generateur-apa', '/outils'],
+    ['/glossaire', '/'],
+    ['/inconnue/page', '/'],
+  ])('mène de %s à la page au-dessus, %s', (page, parent) => {
+    renderAt(page);
+    const bar = within(screen.getByRole('banner'));
+    expect(bar.getByRole('link', { name: 'Accueil' })).not.toHaveAttribute('aria-current');
+    expect(bar.getByRole('link', { name: 'Retour' })).toHaveAttribute('href', parent);
   });
 
   it('allume l’onglet de la boîte à outils dans un outil', () => {
     renderAt('/outils/generateur-apa');
     const nav = screen.getByRole('navigation', { name: 'Navigation principale' });
-    expect(within(nav).getByRole('link', { name: 'Parcours' })).not.toHaveAttribute('aria-current');
     expect(within(nav).getByRole('link', { name: 'Boîte à outils' })).toHaveAttribute(
       'aria-current',
     );

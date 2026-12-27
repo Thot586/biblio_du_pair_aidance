@@ -42,6 +42,17 @@
   font-family: var(--font-display);
 }
 
+/* La tête du détail (naviguer.css du socle) reste en haut : elle prend le fond de la bulle. */
+.bubble:has(.head) {
+  padding-top: 0;
+  scroll-padding-top: 4rem;
+}
+
+.head {
+  --fenetre-fond: var(--color-primary);
+  padding-block: var(--space-2) var(--space-1);
+}
+
 .hint {
   font-style: italic;
   opacity: 0.85;

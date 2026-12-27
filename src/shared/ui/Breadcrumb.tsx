@@ -8,25 +8,32 @@ export interface Crumb {
   to?: string;
 }
 
-/** « Où suis-je ? ». Sur téléphone, seul le niveau parent reste, pour ne pas passer à la ligne. */
+/**
+ * « Où suis-je ? ». Sur téléphone, le retour est dans la barre : le fil s'efface, pour ne pas faire un 2e retour. Il
+ * reste le nom de la section, sans lien, sur ses pages et son quiz.
+ */
 export function Breadcrumb({ crumbs }: { crumbs: readonly Crumb[] }) {
+  const place = crumbs.length > 2 ? crumbs.at(-2) : undefined;
   return (
-    <nav aria-label="Fil d’Ariane" className={styles.breadcrumb}>
-      <ol className={styles.list}>
-        {crumbs.map(({ label, to }) => (
-          <li key={label} className={styles.crumb}>
-            {to ? (
-              <Link to={to} className={styles.link}>
-                {frenchSpacing(label)}
-              </Link>
-            ) : (
-              <span aria-current="page" className={styles.current}>
-                {frenchSpacing(label)}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <>
+      <nav aria-label="Fil d’Ariane" className={styles.breadcrumb}>
+        <ol className={styles.list}>
+          {crumbs.map(({ label, to }) => (
+            <li key={label} className={styles.crumb}>
+              {to ? (
+                <Link to={to} className={styles.link}>
+                  {frenchSpacing(label)}
+                </Link>
+              ) : (
+                <span aria-current="page" className={styles.current}>
+                  {frenchSpacing(label)}
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      {place && <p className={styles.place}>{frenchSpacing(place.label)}</p>}
+    </>
   );
 }

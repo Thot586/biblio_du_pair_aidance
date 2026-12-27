@@ -1,7 +1,9 @@
 .dialog {
   width: min(30rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
-  padding: var(--space-5);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: hidden;
   color: var(--color-text);
 }
 
@@ -9,15 +11,53 @@
   background: rgb(30 17 41 / 60%);
 }
 
+/* La tête et son explication restent en haut : seul le reste de la fenêtre défile. */
+.dialog[open],
 .form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* La tête vient du socle (naviguer.css). Rien ne passe dessous : elle laisse voir le fond de la carte. */
+.head {
+  --fenetre-fond: transparent;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-2);
+}
+
+/* Faute de place (texte agrandi, petit écran), « i » et « Fermer » passent à la ligne : le titre reste entier. */
+.head > h2:first-child {
+  min-inline-size: max-content;
+  font-size: var(--text-h3);
+}
+
+/* « i » et « Fermer » vont ensemble. */
+.gestes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+:global(:is(#lx, .luxe)) .dit {
+  margin: 0 var(--space-5) var(--space-2);
+}
+
+.body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-5) var(--space-5);
 }
 
 .group {
   border: 0;
   margin: 0;
   padding: 0;
+  min-inline-size: 0;
   display: grid;
   gap: var(--space-1);
 }
@@ -37,6 +77,7 @@
 /* On voit la police avant de la choisir, même quand elle n'est pas encore active. */
 .dyslexicName {
   font-family: 'OpenDyslexic', var(--font-body);
+  overflow-wrap: anywhere;
 }
 
 /* Les réponses côte à côte : la fenêtre reste courte. */
@@ -50,4 +91,30 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+}
+
+@media (max-width: 30rem) {
+  .dialog {
+    width: calc(100vw - 1rem);
+  }
+
+  .head,
+  .body {
+    padding-inline: var(--space-3);
+  }
+
+  :global(:is(#lx, .luxe)) .dit {
+    margin-inline: var(--space-3);
+  }
+}
+
+/* Très petit écran : le titre, « i » et « Fermer » restent sur une ligne. */
+@media (max-width: 22rem) {
+  .gestes {
+    gap: var(--space-1);
+  }
+
+  :global(:is(#lx, .luxe)) .gestes :global(.fenetre-fermer) {
+    padding-inline: var(--space-2);
+  }
 }
