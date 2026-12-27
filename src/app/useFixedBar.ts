@@ -2,9 +2,9 @@ import { type RefObject, useLayoutEffect } from 'react';
 import { suisLaBarre } from '../../vendor/socle/barre.js';
 
 /**
- * L'en-tête reste en haut de l'écran pendant la lecture (socle, barre.css et barre.js). Sur téléphone et tablette, le
- * menu est sous la rangée du logo : seul le menu reste, la rangée du logo part avec la page (--barre-retrait).
- * La hauteur est mesurée : elle change avec la police, la taille du texte et la largeur.
+ * L'en-tête reste en haut de l'écran pendant la lecture (socle, barre.css et barre.js). Quand le texte agrandi fait
+ * passer les rubriques au-dessus de l'accueil, elles partent avec la page : seule la rangée de l'accueil et du retour
+ * reste (--barre-retrait). La hauteur est mesurée : elle change avec la police, la taille du texte et la largeur.
  */
 export function useFixedBar(
   header: RefObject<HTMLElement | null>,
@@ -17,12 +17,12 @@ export function useFixedBar(
 
     const root = document.documentElement;
     const measure = () => {
-      const button = bar.querySelector('button')?.getBoundingClientRect();
+      const home = bar.querySelector('.barre-accueil')?.getBoundingClientRect();
       const row = links.getBoundingClientRect();
-      const under = button && row.top >= button.bottom;
+      const above = home && home.top >= row.bottom;
       root.style.setProperty(
         '--barre-retrait',
-        `${under ? row.top - bar.getBoundingClientRect().top : 0}px`,
+        `${above ? row.bottom - bar.getBoundingClientRect().top : 0}px`,
       );
     };
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { findGlossaryEntry } from '@/content/glossary';
+import { quandOnFerme } from '../../../vendor/socle/naviguer.js';
 import { bubblePosition } from './bubblePosition';
 import { InlineText } from './InlineText';
 import { stripInline } from './inlineText/parseInline';
@@ -21,6 +22,8 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
   const trigger = useRef<HTMLButtonElement>(null);
   const bubble = useRef<HTMLSpanElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
+  // Vrai le temps de rendre le curseur au mot : sa bulle courte ne doit pas se rouvrir.
+  const giving = useRef(false);
   const bubbleId = useId();
 
   const place = useCallback(() => {
@@ -42,7 +45,14 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
 
   const cancelClose = () => window.clearTimeout(closeTimer.current);
 
+  const backToWord = useCallback(() => {
+    giving.current = true;
+    trigger.current?.focus();
+    giving.current = false;
+  }, []);
+
   const openPreview = () => {
+    if (giving.current) return;
     cancelClose();
     setMode((current) => (current === 'closed' ? 'preview' : current));
   };
@@ -66,7 +76,9 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
   useEffect(() => {
     if (mode === 'closed') return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMode('closed');
+      if (event.key !== 'Escape') return;
+      setMode('closed');
+      if (root.current?.contains(document.activeElement)) backToWord();
     };
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setMode('closed');
@@ -81,7 +93,16 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
       window.removeEventListener('scroll', place, true);
       window.removeEventListener('resize', place);
     };
-  }, [mode, place]);
+  }, [mode, place, backToWord]);
+
+  // Au téléphone, le geste « retour » ferme le détail sans quitter la page.
+  useEffect(() => {
+    if (mode !== 'detail') return undefined;
+    return quandOnFerme(() => {
+      setMode('closed');
+      backToWord();
+    });
+  }, [mode, backToWord]);
 
   useEffect(() => cancelClose, []);
 
@@ -108,7 +129,23 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
       </button>
       {mode !== 'closed' && (
         <span ref={bubble} id={bubbleId} className={styles.bubble}>
-          <strong className={styles.bubbleTerm}>{entry.term}</strong>
+          {mode === 'preview' ? (
+            <strong className={styles.bubbleTerm}>{entry.term}</strong>
+          ) : (
+            <span className={`fenetre-tete ${styles.head}`}>
+              <strong className={styles.bubbleTerm}>{entry.term}</strong>
+              <button
+                type="button"
+                className="lx-touche lx-touche--petite fenetre-fermer"
+                onClick={() => {
+                  setMode('closed');
+                  backToWord();
+                }}
+              >
+                Fermer
+              </button>
+            </span>
+          )}
           <span>{stripInline(entry.definition)}</span>
           {mode === 'preview' ? (
             <span className={styles.hint}>Cliquez pour en savoir plus.</span>

@@ -49,6 +49,20 @@ describe('Term', () => {
     expect(screen.queryByText(/numéro unique/)).not.toBeInTheDocument();
   });
 
+  it('se ferme avec sa touche « Fermer », et rend le curseur au mot sans se rouvrir', async () => {
+    const user = userEvent.setup();
+    renderTerm();
+    const word = screen.getByRole('button', { name: 'DOI' });
+
+    await user.click(word);
+    await user.click(screen.getByRole('button', { name: 'Fermer' }));
+
+    expect(word).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Fermer' })).not.toBeInTheDocument();
+    expect(word).toHaveFocus();
+    expect(word).not.toHaveAttribute('aria-describedby');
+  });
+
   it('affiche simplement le texte si le terme est inconnu', () => {
     render(
       <MemoryRouter>

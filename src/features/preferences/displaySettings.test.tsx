@@ -45,6 +45,20 @@ describe('la fenêtre Affichage', () => {
     expect(screen.getByRole('dialog', { name: 'Affichage' })).toBeInTheDocument();
   });
 
+  it('se ferme avec un appui à côté, pas avec un appui dedans', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    await user.click(within(screen.getByRole('banner')).getByRole('button', { name: 'Affichage' }));
+    const dialog = screen.getByRole('dialog', { name: 'Affichage' });
+
+    await user.click(within(dialog).getByRole('group', { name: 'Couleurs' }));
+    expect(dialog).toHaveAttribute('open');
+
+    // Un appui sur le fond vise la fenêtre elle-même.
+    await user.click(dialog);
+    expect(dialog).not.toHaveAttribute('open');
+  });
+
   it('s’ouvre depuis le pied de page, sur toutes les pages', async () => {
     const user = userEvent.setup();
     renderAt('/glossaire');

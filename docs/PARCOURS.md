@@ -32,10 +32,15 @@ par « L'essentiel », puis l'animation, puis le détail. Une section commence p
 **Une seule action principale par écran.** C'est le bouton plein (`LinkButton`, ou `PagerLink` en bas de page). Le reste est
 secondaire : bouton en contour, ligne ou lien.
 
-**Toujours savoir où l'on est.** Un lien du menu reste allumé, le fil d'Ariane (`Breadcrumb`) donne
-le chemin, et la position est écrite en clair. La page en cours n'est jamais un lien. Sur téléphone,
-le fil d'Ariane se réduit au niveau parent, pour ne pas passer à la ligne : c'est pour cela que
-chaque section a un `shortTitle`.
+**Toujours savoir où l'on est.** La rubrique ouverte reste allumée dans la barre, la position est
+écrite en clair, et le fil d'Ariane (`Breadcrumb`) donne le chemin à partir de 40 rem. La page en
+cours n'est jamais un lien. Sur téléphone, le retour est dans la barre : le fil s'efface, pour ne
+pas faire un 2e retour. Le nom de la section reste écrit, sans lien, sur ses pages et son quiz.
+
+**Un retour et un accueil, toujours visibles** (règle du 27 décembre 2026, socle `naviguer.css`).
+La maison est la 1re pièce de la barre. La flèche la suit, sauf sur l'accueil : elle ramène à la
+page d'où l'on vient, sinon à la page au-dessus. Toute fenêtre a « Fermer » ; la fenêtre
+« Affichage » a aussi « i ».
 
 **Un lien dit où il mène.** Un lien ne se résume jamais à son sens (« Page précédente ») ni à un
 verbe (« Ouvrir l'outil ») : il porte le titre de sa destination, dans les deux sens. Une personne
@@ -59,15 +64,17 @@ qui parcourt la liste des liens, ou qui lit au lecteur d'écran, ne lit pas ce q
 - Un texte fixe ne prend jamais la couleur des liens.
 - Une icône seule ne suffit que si elle est universelle, comme la loupe. Sinon, elle a un texte.
 
-**Le menu reste visible.** Quatre liens, jamais de menu caché, y compris sur téléphone. Il reste
-aussi collé en haut de l'écran pendant la lecture : changer de page ne demande pas de remonter.
+**Le menu reste visible.** La maison et trois liens, jamais de menu caché, y compris sur téléphone.
+Ils restent collés en haut de l'écran pendant la lecture : changer de page ne demande pas de
+remonter.
 
 **Les réglages de lecture se trouvent là où le besoin apparaît.** Une personne qui lit mal ne va pas
 chercher « OpenDyslexic » : on nomme donc le besoin, et le réglage se trouve à plusieurs endroits,
 toujours sous le même nom, « Affichage » :
 
-- le bouton « Affichage » de l'en-tête, précédé d'une icône de curseurs (`SlidersIcon`). Un « Aa »
-  écrit en lettres, ou même dessiné, se lit comme le début du libellé et change avec la police ;
+- le bouton « Affichage » en haut de page, précédé d'une icône de curseurs (`SlidersIcon`) quand il
+  est à l'écran. Un « Aa » écrit en lettres, ou même dessiné, se lit comme le début du libellé et
+  change avec la police ;
 - un lien « Affichage : texte, police, couleurs » dans le pied de page de toutes les pages, qui
   sert aussi d'accès sur téléphone quand la rangée du haut a défilé ;
 - un bouton dans la leçon qui parle de dyslexie (bloc `display`) ;
@@ -107,13 +114,11 @@ tapent ailleurs reste cherchable, grâce à `aliases` dans `features/tools/catal
 - Tout ce qui se cale par rapport au haut de l'écran (liste latérale, ancres, bulles, fenêtres)
   part de `--barre-haut`, que le socle mesure (`vendor/socle/barre.js`). Ne jamais écrire une hauteur
   d'en-tête en dur.
-- Le nom du site cède de la place plutôt que de pousser la recherche ou le menu : il passe à la
-  ligne, puis se termine par « … » (sur tablette, il reste sur une seule ligne). Sans cela, la
-  police pour dyslexiques en grand texte réduisait la recherche à 4 px sur tablette. La recherche
-  garde au moins 5 rem sur téléphone et 8 rem dès 640 px.
-- Un cinquième lien dans le menu, ou un libellé plus long, change les cas où le menu tient sur une
-  rangée. Rien à régler : `useFixedBar` le mesure. L'en-tête reste en haut tant qu'il prend un sixième
-  de la hauteur au plus ; au-delà, il défile avec la page.
+- La barre tient sur une rangée : maison, retour, rubriques. La recherche et « Affichage » y sont
+  aussi au-delà de 52 rem (100 rem en texte agrandi) ; sinon ils sont juste dessous et défilent
+  avec la page. Le nom du site s'écrit dans la barre à partir de 80 rem, en texte agrandi jamais.
+- Un 4e lien dans le menu, ou un libellé plus long, se vérifie à 320 et 390 px. Faute de place, les
+  rubriques passent au-dessus de la maison et défilent avec la page (`useFixedBar`).
 - L'accueil montre le bouton du parcours et les 6 situations sans défiler, sur téléphone et sur
   ordinateur (`vendor/socle/ecran.js` et `HomePage.module.css`). Un texte de situation plus long, ou une
   septième, se vérifie à 360 × 560 et à 740 × 360.
@@ -152,26 +157,21 @@ Repris des sites « Comprendre ses schémas » et « Négociation et leadership 
 ## Ce qui a été choisi, et écarté
 
 - **Pas de barre fixe en bas de l'écran sur téléphone.** Elle s'empilerait sur la barre de Safari,
-  et elle occuperait l'écran pendant toute la lecture. Le menu est en haut, en deux rangées.
+  et elle occuperait l’écran pendant toute la lecture. Le menu est en haut, en une rangée.
 - **Le menu reste collé en haut** (décision du 1er novembre 2026, qui remplace « pas d'en-tête
   fixe »). Le premier choix craignait la place perdue et les ancres cachées. Sur une page longue,
   remonter pour changer de page coûte pourtant plus que 45 px, et la demande est venue d'une lecture
   sur téléphone. Pour limiter le coût :
-  - **Téléphone et tablette** : seule la rangée des quatre liens reste à l'écran (45 px). La
-    rangée du logo, de la recherche et de l'affichage défile avec la page, et revient en remontant.
-    L'en-tête entier ferait 108 px, soit plus de 12 % d'un écran de 844 px.
-  - **Ordinateur** : la rangée unique reste entière (72 px), avec la recherche.
-  - **L'en-tête ne se colle pas** sur un écran peu haut (téléphone couché, page très agrandie),
-    en très grand texte, ni quand le menu passe à la ligne. Avec la police pour dyslexiques, cela
-    arrive sur téléphone et sur ordinateur jusqu'à 1280 px environ, pas sur tablette ni sur un
-    grand écran. Dans ces cas, la barre prendrait trop de place.
+  - **Depuis le 27 décembre 2026**, la barre est une seule rangée à toutes les tailles : maison,
+    retour, rubriques. Elle mesure 63 px (53 px sur un écran bas).
+  - **La barre ne se colle pas** quand elle prend plus d'un sixième de la hauteur.
   - Les ancres, le focus au clavier, la liste latérale et les bulles tiennent compte de la barre.
-- **Pas de recherche collée sur téléphone.** Elle revient en remontant : la garder aurait fait
-  passer la barre de 45 à 108 px.
+- **Pas de recherche collée sur téléphone.** Elle revient en remontant : la garder aurait demandé
+  une 2e rangée.
 - **Pas de suggestions pendant la frappe.** Une page de résultats a sa propre adresse, le retour
   arrière la retrouve, et elle laisse la place pour aider quand rien n'est trouvé.
-- **« Parcours » reste dans le menu**, même si le logo mène au même endroit. C'est le seul lien qui
-  peut rester allumé dans une leçon, et tout le monde ne sait pas que le logo ramène à l'accueil.
+- **« Parcours » a quitté le menu** (27 décembre 2026) : la maison mène au même endroit et se lit
+  sans connaître le nom du site.
 - **La 8ᵉ tuile a disparu.** Pleinement colorée, elle se lisait comme « terminé », à l'inverse de ce
   que signifie la couleur des autres tuiles.
 
