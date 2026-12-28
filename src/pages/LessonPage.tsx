@@ -105,7 +105,7 @@ export function LessonPage() {
         <SectionPageList section={section} current={lesson} />
       </nav>
 
-      <article className={styles.lesson}>
+      <article className={styles.lesson} key={key}>
         <div className={styles.top}>
           <Breadcrumb
             crumbs={[

@@ -29,6 +29,15 @@ const blocks: Block[] = [
 first.color = 'sarcelle';
 first.quiz = [];
 first.lessons[0]?.blocks.push(...blocks);
+first.lessons[1]?.blocks.push(
+  { kind: 'heading', text: 'Vérifier en pratique' },
+  { kind: 'paragraph', text: 'Une question de l’atelier' },
+  {
+    kind: 'more',
+    title: 'Une correction de l’atelier',
+    blocks: [{ kind: 'paragraph', text: 'Une explication de l’atelier' }],
+  },
+);
 chooseContent(published, { draft: true });
 
 const { routes } = await import('@/app/router');
@@ -45,6 +54,14 @@ const lesson = `/${first.slug}/${first.lessons[0]?.slug}`;
 const lastLesson = `/${first.slug}/${first.lessons.at(-1)?.slug}`;
 
 describe('les blocs publiés', () => {
+  it('remplace la mise en pratique par les blocs du portail', () => {
+    renderAt(`/${first.slug}/${first.lessons[1]?.slug}`);
+    expect(screen.getAllByRole('heading', { name: 'Vérifier en pratique' })).toHaveLength(1);
+    expect(screen.getByText('Une question de l’atelier')).toBeInTheDocument();
+    expect(screen.getByText('Une correction de l’atelier')).toBeInTheDocument();
+    expect(screen.queryByText('Votre objectif')).not.toBeInTheDocument();
+  });
+
   it('montre une image avec son texte, sa légende et son crédit', () => {
     renderAt(lesson);
     const image = screen.getByRole('img', { name: 'Une étagère de revues' });

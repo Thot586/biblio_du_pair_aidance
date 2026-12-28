@@ -112,7 +112,7 @@
   "trier/texte-complet": {
     "objectif": "Suivre des chemins légitimes pour accéder à un article.",
     "question": "La page de la revue vous propose seulement de payer pour voir un article. Quelles démarches essayez-vous avant d’abandonner ?",
-    "correction": "Cherchez une version en accès libre, puis essayez l’accès de Lyon 1 si vous en disposez. Vous pouvez aussi demander l’aide de la bibliothèque du Centre ressource. L’absence de texte sur la page de l’éditeur ne dit pas s’il existe un autre accès."
+    "correction": "Cherchez une version en accès libre, puis essayez l’accès de Lyon 1 si vous en disposez. Vous pouvez aussi demander l’aide de la bibliothèque du Centre ressource. L’absence de texte sur la page de l’[[editeur|éditeur]] ne dit pas s’il existe un autre accès."
   },
   "citer/pourquoi-citer": {
     "objectif": "Relier dans votre texte une idée reformulée au document lu.",
@@ -127,7 +127,7 @@
   "citer/ecrire-une-reference": {
     "objectif": "Vérifier qu’une référence contient les quatre éléments attendus.",
     "question": "Dans votre carnet, vous avez le nom de l’autrice et le titre. Quels deux éléments chercher pour que le lecteur retrouve le document ?",
-    "correction": "Cherchez quand le document a été publié et où il se trouve. L’ordre attendu est auteur, date, titre et source. La forme de la source dépend du type de document."
+    "correction": "Cherchez quand le document a été publié et où il se trouve. L’ordre attendu est auteur, date, titre et [[source]]. La forme de la source dépend du type de document."
   },
   "citer/exemples": {
     "objectif": "Choisir le modèle de référence correspondant au document sous les yeux.",
@@ -151,13 +151,13 @@
   },
   "citer/erreurs-frequentes": {
     "objectif": "Vérifier les correspondances entre le mémoire et la bibliographie.",
-    "question": "Votre liste finale comporte un document jamais cité. Une citation dans le texte ne mène à aucune référence. Quels contrôles faites-vous ?",
+    "question": "Votre liste finale comporte un document jamais cité. Une [[citation|citation dans le texte]] ne mène à aucune référence. Quels contrôles faites-vous ?",
     "correction": "Pour chaque citation dans le texte, retrouvez la référence et ajoutez-la si elle manque. Parcourez ensuite la liste en sens inverse. Gardez le document orphelin s’il est effectivement cité après révision, ou retirez-le de la liste."
   },
   "ia/comment-ca-marche": {
     "objectif": "Distinguer une formulation convaincante d’une information vérifiée.",
     "question": "Une IA vous répond avec assurance et donne un titre d’article. Que vous apprend son assurance sur l’existence de l’article ?",
-    "correction": "Le ton assure la cohérence apparente du texte. Vérifiez séparément le titre, les auteurs et la notice dans l’outil documentaire. C’est la notice retrouvée, puis le texte original, qui permettent de contrôler la réponse."
+    "correction": "Un ton assuré peut rendre la réponse convaincante. Vérifiez séparément le titre, les auteurs et la notice dans l’outil documentaire. C’est la notice retrouvée, puis le texte original, qui permettent de contrôler la réponse."
   },
   "ia/ce-qui-est-permis": {
     "objectif": "Préparer un usage de l’IA conforme aux conditions du DU.",
@@ -177,7 +177,7 @@
   "ia/ses-limites": {
     "objectif": "Vérifier une référence proposée par l’IA avant de l’utiliser.",
     "question": "Une IA donne un nom d’autrice que vous connaissez, mais vous ne trouvez pas l’article cité. Quels éléments vérifier ensemble ?",
-    "correction": "Vérifiez le titre, les auteurs, l’année et, s’il est donné, l’identifiant du document. Un nom connu peut servir dans une référence inventée. Si vous ne retrouvez pas l’article dans une source documentaire, écartez la référence."
+    "correction": "Vérifiez le titre, les auteurs, l’année et, s’il est donné, l’identifiant du document. Un nom connu peut servir dans une référence inventée. Si vous ne retrouvez pas l’article dans une [[source]] documentaire, écartez la référence."
   },
   "ia/donnees-sensibles": {
     "objectif": "Repérer ce qui peut identifier quelqu’un même sans son nom.",
@@ -192,7 +192,7 @@
   "ia/bien-demander": {
     "objectif": "Formuler une demande selon la méthode ACTIF.",
     "question": "Votre première demande est « aide-moi avec mon mémoire ». Ajoutez une action et un format qui permettent de vérifier si la réponse convient.",
-    "correction": "Par exemple : « À partir de ces deux idées, propose trois formulations de ma question de recherche, une par ligne, sans ajouter de références. » L’action est de formuler la question et le format vous permet de comparer les trois versions."
+    "correction": "Par exemple : « À partir de ces deux idées, propose trois formulations de ma question de recherche, une par ligne, sans ajouter de [[reference|références]]. » L’action est de formuler la question et le format vous permet de comparer les trois versions."
   },
   "ia/declarer": {
     "objectif": "Noter votre usage de l’IA pour pouvoir le déclarer dans l’annexe.",
