@@ -10,10 +10,12 @@
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   max-width: 46rem;
+  overflow-wrap: anywhere;
 }
 
 .top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   min-width: 0;
 }
@@ -45,8 +47,20 @@
   gap: var(--space-1);
 }
 
+.practice {
+  display: grid;
+  gap: var(--space-2);
+}
+.sectionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--hauteur-touche);
+  max-inline-size: 100%;
+}
 .end {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin-top: var(--space-3);
 }
@@ -165,6 +179,12 @@
 }
 
 @media print {
+  .practice {
+    break-inside: avoid;
+  }
+  .practice details::details-content {
+    content-visibility: visible;
+  }
   .rail,
   .pagesOnPhone {
     display: none;

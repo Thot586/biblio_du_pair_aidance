@@ -52,6 +52,12 @@ Dans les textes :
 - `[[doi]]` ou `[[doi|le DOI]]` rend un mot survolable, à partir de `src/content/glossary.ts` ;
 - `[texte](https://adresse)` crée un lien.
 
+Pour les leçons déjà publiées, `src/content/lesson-practice.json` fournit un objectif et une mise en
+pratique, identifiés par la section et la leçon. Pour remplacer cette activité dans le portail,
+ajoutez un intertitre « Vérifier en pratique », puis le texte de la question et la proposition de
+réponse dans un bloc repliable. L’activité du portail prend alors la place de l’activité fournie par
+le site.
+
 ## Développement
 
 Il faut Node.js 22 ou plus récent.

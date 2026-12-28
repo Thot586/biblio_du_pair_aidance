@@ -3,8 +3,9 @@ import { sceneLoaders } from '@/scenes/registry';
 import { stripInline } from '@/shared/ui/inlineText/parseInline';
 import { course } from './course';
 import { glossary } from './glossary';
+import { practiceFor } from './lessonPractice';
 import { SHORTCUTS } from './shortcuts';
-import type { Block, Lesson } from './types';
+import { lessonKey, type Block, type Lesson, type LessonKey } from './types';
 
 /** Tous les textes d'un bloc, y compris ceux repliés dans un « voir plus ». */
 function blockTexts(block: Block): string[] {
@@ -38,8 +39,13 @@ function blockTexts(block: Block): string[] {
   }
 }
 
-function lessonTexts(lesson: Lesson): string[] {
-  return [lesson.summary, ...lesson.blocks.flatMap(blockTexts), ...lesson.takeaways];
+function lessonTexts(lesson: Lesson, key: LessonKey): string[] {
+  return [
+    lesson.summary,
+    ...lesson.blocks.flatMap(blockTexts),
+    ...lesson.takeaways,
+    ...Object.values(practiceFor(key, lesson) ?? {}),
+  ];
 }
 
 /** Les textes où un terme peut être survolé : les titres, eux, restent du texte simple. */
@@ -66,12 +72,22 @@ function markableTexts(block: Block): string[] {
   }
 }
 
-function lessonMarkableTexts(lesson: Lesson): string[] {
-  return [lesson.summary, ...lesson.blocks.flatMap(markableTexts), ...lesson.takeaways];
+function lessonMarkableTexts(lesson: Lesson, key: LessonKey): string[] {
+  return [
+    lesson.summary,
+    ...lesson.blocks.flatMap(markableTexts),
+    ...lesson.takeaways,
+    ...Object.values(practiceFor(key, lesson) ?? {}),
+  ];
 }
 
 const allLessons = course.flatMap((section) =>
-  section.lessons.map((lesson) => ({ section, lesson, path: `/${section.slug}/${lesson.slug}` })),
+  section.lessons.map((lesson) => ({
+    section,
+    lesson,
+    key: lessonKey(section, lesson),
+    path: `/${section.slug}/${lesson.slug}`,
+  })),
 );
 
 function escapeRegExp(text: string): string {
@@ -96,8 +112,8 @@ describe('le glossaire', () => {
   });
 
   it('couvre tous les termes marqués dans le contenu', () => {
-    const unknown = allLessons.flatMap(({ lesson, path }) =>
-      lessonTexts(lesson)
+    const unknown = allLessons.flatMap(({ lesson, path, key }) =>
+      lessonTexts(lesson, key)
         .flatMap((text) => [...text.matchAll(/\[\[([^\]|]+)/g)].map((match) => match[1] ?? ''))
         .filter((id) => !ids.has(id))
         .map((id) => `${path} : ${id}`),
@@ -107,8 +123,8 @@ describe('le glossaire', () => {
 
   it('ne laisse aucune marque de mise en forme à l’écran', () => {
     const texts = [
-      ...allLessons.flatMap(({ lesson, path }) =>
-        lessonTexts(lesson).map((text) => ({ where: path, text })),
+      ...allLessons.flatMap(({ lesson, path, key }) =>
+        lessonTexts(lesson, key).map((text) => ({ where: path, text })),
       ),
       ...glossary.flatMap((entry) => [
         { where: `glossaire : ${entry.id}`, text: entry.definition },
@@ -120,9 +136,9 @@ describe('le glossaire', () => {
   });
 
   it('rend chaque mot technique survolable au moins une fois par leçon', () => {
-    const missing = allLessons.flatMap(({ lesson, path }) => {
-      const raw = lessonMarkableTexts(lesson).join('\n');
-      const plain = lessonMarkableTexts(lesson).map(stripInline).join('\n');
+    const missing = allLessons.flatMap(({ lesson, path, key }) => {
+      const raw = lessonMarkableTexts(lesson, key).join('\n');
+      const plain = lessonMarkableTexts(lesson, key).map(stripInline).join('\n');
       return glossary
         .filter((entry) => entry.forms.some((form) => formPattern(form).test(plain)))
         .filter((entry) => !raw.includes(`[[${entry.id}`))
@@ -133,6 +149,15 @@ describe('le glossaire', () => {
 });
 
 describe('les leçons', () => {
+  it('ont un objectif et une mise en pratique corrigée pour toutes les leçons du dépôt', () => {
+    for (const { section, lesson, path } of allLessons) {
+      const exercise = practiceFor(lessonKey(section, lesson), lesson);
+      expect(exercise?.objectif, path).toBeTruthy();
+      expect(exercise?.question, path).toBeTruthy();
+      expect(exercise?.correction, path).toBeTruthy();
+    }
+  });
+
   it('ont des adresses uniques', () => {
     const paths = allLessons.map(({ path }) => path);
     expect(new Set(paths).size).toBe(paths.length);
@@ -148,8 +173,8 @@ describe('les leçons', () => {
   });
 
   it('gardent des phrases faciles à lire', () => {
-    const tooLong = allLessons.flatMap(({ lesson, path }) =>
-      lessonTexts(lesson)
+    const tooLong = allLessons.flatMap(({ lesson, path, key }) =>
+      lessonTexts(lesson, key)
         .map(stripInline)
         .flatMap((text) => text.split(/(?<=[.!?…])\s+/))
         .filter((sentence) => sentence.split(/\s+/).length > 42)
@@ -159,8 +184,8 @@ describe('les leçons', () => {
   });
 
   it('respectent la typographie', () => {
-    const faults = allLessons.flatMap(({ lesson, path }) =>
-      lessonTexts(lesson)
+    const faults = allLessons.flatMap(({ lesson, path, key }) =>
+      lessonTexts(lesson, key)
         .filter((text) => /[a-zà-ÿ]'[a-zà-ÿ]/i.test(text) || text.includes('·'))
         .map((text) => `${path} : ${text.slice(0, 70)}`),
     );
@@ -175,8 +200,8 @@ describe('les leçons', () => {
     const known = new Set([...lessonPaths, ...sectionPaths, ...toolPaths, ...pages]);
 
     const broken = [
-      ...allLessons.flatMap(({ lesson, path }) =>
-        lessonTexts(lesson)
+      ...allLessons.flatMap(({ lesson, path, key }) =>
+        lessonTexts(lesson, key)
           .flatMap((text) => [...text.matchAll(/\]\((\/[^)]+)\)/g)].map((match) => match[1] ?? ''))
           .filter((link) => !known.has(link))
           .map((link) => `${path} : ${link}`),
