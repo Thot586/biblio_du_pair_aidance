@@ -54,9 +54,12 @@
   align-items: center;
   justify-self: start;
   min-height: var(--hauteur-touche);
+  max-inline-size: 100%;
 }
 .end {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: var(--space-4);
   margin-top: var(--space-3);
 }

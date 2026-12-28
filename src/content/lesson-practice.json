@@ -17,7 +17,7 @@
   "commencer/organiser": {
     "objectif": "Écrire la trace nécessaire pour reproduire une recherche.",
     "question": "Vous retrouvez trois articles dans un dossier, mais vous ne savez plus comment vous les aviez trouvés. Qu’auriez-vous dû noter lors de la recherche ?",
-    "correction": "Notez au moins la date, l’outil utilisé, les mots tels que vous les avez saisis et les filtres. Gardez aussi la décision prise à partir des résultats, par exemple la raison pour laquelle vous avez écarté certains textes. Vous pourrez ainsi reprendre la recherche au bon endroit."
+    "correction": "Notez au moins la date, l’outil utilisé, les mots tels que vous les avez saisis et les filtres. Gardez aussi la décision prise à partir des résultats, par exemple la raison pour laquelle vous avez écarté certains textes. Vous pourrez ainsi reprendre la recherche à partir du dernier essai."
   },
   "question/sujet-ou-question": {
     "objectif": "Transformer un thème en question à laquelle les lectures peuvent répondre.",
@@ -91,7 +91,7 @@
   },
   "ou-chercher/memoires-theses": {
     "objectif": "Choisir une collection adaptée au travail universitaire recherché.",
-    "question": "Vous voulez lire un mémoire de master puis trouver une thèse de doctorat. Quel outil commencerait chaque recherche ?",
+    "question": "Vous voulez lire un mémoire de master puis trouver une thèse de doctorat. Quel outil choisiriez-vous pour chacun de ces deux documents ?",
     "correction": "Essayez DUMAS pour le mémoire et theses.fr pour la thèse. Ces outils visent des types différents de travaux universitaires. Vérifiez ensuite si le texte complet est disponible."
   },
   "trier/trop-ou-pas-assez": {
