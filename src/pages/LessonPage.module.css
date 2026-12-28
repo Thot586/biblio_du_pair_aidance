@@ -45,6 +45,16 @@
   gap: var(--space-1);
 }
 
+.practice {
+  display: grid;
+  gap: var(--space-2);
+}
+.sectionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--hauteur-touche);
+}
 .end {
   display: grid;
   gap: var(--space-4);
@@ -165,6 +175,12 @@
 }
 
 @media print {
+  .practice {
+    break-inside: avoid;
+  }
+  .practice details::details-content {
+    content-visibility: visible;
+  }
   .rail,
   .pagesOnPhone {
     display: none;

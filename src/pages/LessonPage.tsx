@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router';
 import { findLesson, findSection, nextSection } from '@/content/course';
+import { practiceFor } from '@/content/lessonPractice';
 import { lessonKey, type Lesson, type Section } from '@/content/types';
 import { BlockList } from '@/features/content-blocks/BlockList';
 import { isLessonRead, setLessonRead, useProgress } from '@/features/progress/progressStore';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
-import { frenchSpacing, pluralize } from '@/shared/lib/text';
+import { frenchSpacing } from '@/shared/lib/text';
 import { Breadcrumb } from '@/shared/ui/Breadcrumb';
 import { Choice } from '@/shared/ui/Choice';
 import { InlineText } from '@/shared/ui/InlineText';
@@ -93,6 +94,7 @@ export function LessonPage() {
   if (!section || !lesson) return <NotFoundPage />;
 
   const key = lessonKey(section, lesson);
+  const practice = practiceFor(key, lesson);
 
   return (
     <div className={styles.layout} data-section-color={section.color}>
@@ -114,8 +116,8 @@ export function LessonPage() {
           />
           <h1>{frenchSpacing(lesson.question)}</h1>
           <p className={styles.meta}>
-            Page {section.lessons.indexOf(lesson) + 1} sur {section.lessons.length}, environ{' '}
-            {pluralize(lesson.minutes, 'minute')}
+            {frenchSpacing(section.shortTitle)} · Page {section.lessons.indexOf(lesson) + 1} sur{' '}
+            {section.lessons.length}
           </p>
         </div>
 
@@ -124,6 +126,13 @@ export function LessonPage() {
           aria-labelledby="titre-essentiel"
         >
           <h2 id="titre-essentiel">L’essentiel</h2>
+          {practice && (
+            <p>
+              <strong>Votre objectif</strong>
+              <br />
+              <InlineText text={practice.objectif} />
+            </p>
+          )}
           <p className={styles.summary}>
             <InlineText text={lesson.summary} />
           </p>
@@ -144,7 +153,24 @@ export function LessonPage() {
 
         <BlockList blocks={lesson.blocks} />
 
+        {practice && (
+          <section aria-labelledby="titre-pratique" className={styles.practice}>
+            <h2 id="titre-pratique">Vérifier en pratique</h2>
+            <p>
+              <InlineText text={practice.question} />
+            </p>
+            <MoreDetails title="Voir la proposition de réponse">
+              <p>
+                <InlineText text={practice.correction} />
+              </p>
+            </MoreDetails>
+          </section>
+        )}
+
         <div className={styles.end} data-print="hide">
+          <Link className={styles.sectionLink} to={`/${section.slug}`}>
+            Plan de la section · {frenchSpacing(section.shortTitle)}
+          </Link>
           <div className={styles.readToggle}>
             <Choice
               type="checkbox"

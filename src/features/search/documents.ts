@@ -2,6 +2,8 @@ import { CONTACT_PLACES } from '@/content/contacts';
 import { course } from '@/content/course';
 import { editorial } from '@/content/editorial';
 import { glossary } from '@/content/glossary';
+import { practiceFor } from '@/content/lessonPractice';
+import { lessonKey } from '@/content/types';
 import { SHORTCUTS } from '@/content/shortcuts';
 import type { Block, Lesson, Section } from '@/content/types';
 import { TOOLS } from '@/features/tools/catalog';
@@ -61,6 +63,7 @@ function referenceLabels(blocks: readonly Block[]): string[] {
 }
 
 function lessonDocument(section: Section, lesson: Lesson): SearchDocument {
+  const practice = practiceFor(lessonKey(section, lesson), lesson);
   return {
     id: `lesson:${section.slug}/${lesson.slug}`,
     kind: 'course',
@@ -68,7 +71,11 @@ function lessonDocument(section: Section, lesson: Lesson): SearchDocument {
     title: lesson.question,
     excerpt: stripInline(lesson.summary),
     keywords: [section.shortTitle, ...referenceLabels(lesson.blocks)].join(' '),
-    body: stripInline([...lesson.takeaways, ...lesson.blocks.map(blockText)].join(' ')),
+    body: stripInline(
+      [...lesson.takeaways, ...lesson.blocks.map(blockText), ...Object.values(practice ?? {})].join(
+        ' ',
+      ),
+    ),
   };
 }
 

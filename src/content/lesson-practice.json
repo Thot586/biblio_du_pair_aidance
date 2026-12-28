@@ -1,0 +1,202 @@
+{
+  "commencer/pourquoi-chercher": {
+    "objectif": "Appuyer une idée tirée de votre expérience.",
+    "question": "Dans votre mémoire, vous écrivez : « Le soutien entre pairs aide à se sentir compris. » Quelle question poser à vos lectures pour préciser ce que vous pouvez en dire ?",
+    "correction": "Demandez dans quelles situations les personnes disent se sentir comprises et sur quoi les auteurs s’appuient. La lecture vous aide à situer votre observation. Vous pouvez ensuite distinguer votre expérience de ce que le document a étudié."
+  },
+  "commencer/vocabulaire": {
+    "objectif": "Distinguer le document lu, la référence et la liste finale.",
+    "question": "Vous ouvrez un article, vous notez son titre et ses auteurs, puis vous ajoutez ces informations à la fin de votre mémoire. Quel nom donner à chacun de ces trois éléments ?",
+    "correction": "L’article est la [[source]]. Le titre, les auteurs et les autres éléments qui permettent de retrouver l’article forment sa [[reference|référence]]. La liste de ces références à la fin du mémoire est la [[bibliographie]]."
+  },
+  "commencer/etapes": {
+    "objectif": "Décider à quelle étape revenir quand une recherche se bloque.",
+    "question": "Votre premier essai renvoie beaucoup de textes hors sujet. Vous n’avez pas encore choisi les documents à lire. Sur quelles étapes pouvez-vous revenir ?",
+    "correction": "Reprenez les mots de recherche et vérifiez qu’ils correspondent bien à votre question. Si les documents sont d’un autre domaine, revoyez aussi l’outil choisi. Vous pourrez ensuite relancer la recherche et évaluer les nouveaux résultats."
+  },
+  "commencer/organiser": {
+    "objectif": "Écrire la trace nécessaire pour reproduire une recherche.",
+    "question": "Vous retrouvez trois articles dans un dossier, mais vous ne savez plus comment vous les aviez trouvés. Qu’auriez-vous dû noter lors de la recherche ?",
+    "correction": "Notez au moins la date, l’outil utilisé, les mots tels que vous les avez saisis et les filtres. Gardez aussi la décision prise à partir des résultats, par exemple la raison pour laquelle vous avez écarté certains textes. Vous pourrez ainsi reprendre la recherche au bon endroit."
+  },
+  "question/sujet-ou-question": {
+    "objectif": "Transformer un thème en question à laquelle les lectures peuvent répondre.",
+    "question": "Votre carnet contient seulement « pair-aidance et retour au travail ». Quel groupe et quel aspect du retour au travail souhaiteriez-vous étudier ?",
+    "correction": "Une piste est « Comment des adultes accompagnés par un pair décrivent-ils le passage du projet de reprendre un emploi à la première candidature ? » Le groupe et le moment étudiés deviennent repérables dans les documents."
+  },
+  "question/preciser": {
+    "objectif": "Utiliser les six questions pour rendre votre sujet assez précis.",
+    "question": "Votre sujet est « l’accueil par les pairs ». En utilisant qui, où et quand, indiquez trois précisions qui changeraient les documents que vous chercherez.",
+    "correction": "Vous pourriez retenir les adultes qui découvrent le dispositif, un centre de réhabilitation et le premier entretien. Changez l’une de ces précisions et le sous-ensemble de documents recherché change aussi."
+  },
+  "question/bonne-question": {
+    "objectif": "Reformuler une question qui suppose déjà le résultat.",
+    "question": "Relisez « Pourquoi les groupes de pairs font-ils forcément aller mieux ? » Comment l’ouvrir à des expériences différentes ?",
+    "correction": "Vous pourriez écrire : « Comment les participants décrivent-ils ce que le groupe de pairs change dans leur vie quotidienne ? » La question laisse la place à des changements variés et à l’absence de changement."
+  },
+  "question/carte-mentale": {
+    "objectif": "Tirer des mots à chercher à partir des branches d’une carte.",
+    "question": "Sur votre carte, une branche s’appelle « première rencontre », une autre « lien ». Donnez un terme concret pour chacune à essayer dans votre recherche.",
+    "correction": "Pour « première rencontre », essayez « accueil ». Sous « lien », essayez « confiance ». Des termes précis rendent une branche utilisable dans une recherche. Les mots restent à ajuster aux documents que vous trouverez."
+  },
+  "mots/trouver-mes-mots": {
+    "objectif": "Séparer les notions d’une question et chercher leurs synonymes.",
+    "question": "Vous cherchez comment la pair-aidance est décrite dans le retour à l’emploi. Quelles sont les deux notions à isoler et quel terme voisin essayer pour chacune ?",
+    "correction": "Isolez « pair-aidance » et « retour à l’emploi ». Selon votre question, essayez « soutien par les pairs » pour la première et « reprise du travail » pour la seconde. Cette séparation permet ensuite de combiner les deux familles de mots."
+  },
+  "mots/anglais": {
+    "objectif": "Traduire une notion en un terme réellement utilisé dans les publications.",
+    "question": "Vous voulez chercher « soutien par les pairs » en anglais. Comment vérifier que votre traduction est utilisable avant de lancer toute la recherche ?",
+    "correction": "Essayez « peer support » et lisez quelques titres ou résumés pertinents. Si les auteurs emploient ce terme dans le sens que vous cherchez, gardez-le parmi vos mots. Vous pouvez noter un autre terme si les publications en utilisent plusieurs."
+  },
+  "mots/combiner": {
+    "objectif": "Relier des mots de même sens et des notions différentes.",
+    "question": "Écrivez une recherche où « pair-aidance » et « soutien par les pairs » sont deux façons de nommer la même idée, avec « emploi » comme deuxième idée.",
+    "correction": "Vous pouvez écrire (« pair-aidance » OU « soutien par les pairs ») ET emploi. OU accepte chaque formulation de la première idée. ET exige que la notion d’emploi figure aussi dans les résultats."
+  },
+  "mots/guillemets-asterisque": {
+    "objectif": "Choisir entre une expression exacte et plusieurs fins de mot.",
+    "question": "Vous voulez repérer l’expression « soutien par les pairs » et, dans un autre essai, les formes « emploi » et « emplois ». Quel signe convient à chaque essai ?",
+    "correction": "Mettez « soutien par les pairs » entre guillemets pour chercher l’expression exacte. Une troncature comme « emploi* » permet de demander plusieurs fins de mot, si l’outil de recherche accepte l’astérisque."
+  },
+  "mots/mots-de-chaque-base": {
+    "objectif": "Comparer un mot de tous les jours au terme d’indexation d’une base.",
+    "question": "Votre expression apparaît dans des titres, mais la base propose un terme d’indexation voisin. Comment comparer l’utilité des deux dans votre recherche ?",
+    "correction": "Faites un essai en langage libre et un autre avec le terme d’indexation, puis comparez les documents utiles. Le mot libre suit la façon dont les auteurs écrivent. Le terme d’indexation suit le vocabulaire organisé de la base."
+  },
+  "ou-chercher/quel-outil": {
+    "objectif": "Choisir un outil selon le type de document que vous recherchez.",
+    "question": "Vous avez deux besoins : un chapitre de livre en français et un article de recherche en santé publié à l’international. Où lanceriez-vous chacun des deux essais ?",
+    "correction": "Commencez par Cairn pour le chapitre en français et PubMed pour l’article en santé. Ces choix suivent les collections et le domaine de chaque outil. Vous pouvez les élargir selon les résultats."
+  },
+  "ou-chercher/en-francais": {
+    "objectif": "Choisir un point d’entrée pour une lecture en français.",
+    "question": "Vous préparez un mémoire en pair-aidance et cherchez une ressource spécialisée en français. Où commencer, et où poursuivre si vous cherchez ensuite un chapitre d’ouvrage ?",
+    "correction": "Commencez par la bibliothèque du Centre ressource de réhabilitation psychosociale. Passez à Cairn pour les chapitres et revues en français. Le premier choix cible le sujet, le deuxième suit le type de document."
+  },
+  "ou-chercher/google-scholar": {
+    "objectif": "Remonter d’un texte utile aux travaux plus récents qui le citent.",
+    "question": "Un article ancien est au centre de votre question. Quel lien ouvrez-vous dans Google Scholar pour retrouver des travaux ultérieurs qui l’ont utilisé ?",
+    "correction": "Choisissez « Cité par » sous le résultat. Cette liste se constitue à partir des références faites à l’article. Regardez ensuite les titres pour retenir les études qui prolongent vraiment votre question."
+  },
+  "ou-chercher/pubmed": {
+    "objectif": "Construire un premier essai comparable dans PubMed.",
+    "question": "Vous cherchez des articles de santé sur le soutien par les pairs et le retour à l’emploi. Que saisissez-vous d’abord, et que notez-vous si vous filtrez les résultats ?",
+    "correction": "Essayez deux concepts en anglais, par exemple « peer support » et « return to work », reliés par AND. Si vous ajoutez un filtre, notez-le avec la requête et la date. Vous pourrez alors savoir quel réglage a modifié les résultats."
+  },
+  "ou-chercher/semantic-scholar": {
+    "objectif": "Vérifier une suggestion issue d’un résumé automatique.",
+    "question": "Semantic Scholar affiche une phrase qui semble répondre exactement à votre question. Quel texte allez-vous lire avant d’en tirer une conclusion pour votre mémoire ?",
+    "correction": "Ouvrez la notice et lisez le résumé rédigé par les auteurs. Si l’article est pertinent, vérifiez l’information dans le texte complet. La phrase automatique sert à repérer une piste, que seul le document permet de contrôler."
+  },
+  "ou-chercher/memoires-theses": {
+    "objectif": "Choisir une collection adaptée au travail universitaire recherché.",
+    "question": "Vous voulez lire un mémoire de master puis trouver une thèse de doctorat. Quel outil commencerait chaque recherche ?",
+    "correction": "Essayez DUMAS pour le mémoire et theses.fr pour la thèse. Ces outils visent des types différents de travaux universitaires. Vérifiez ensuite si le texte complet est disponible."
+  },
+  "trier/trop-ou-pas-assez": {
+    "objectif": "Ajuster vos mots selon ce que les résultats montrent.",
+    "question": "Votre recherche renvoie beaucoup de fiches sur l’emploi, mais presque aucune sur la pair-aidance. Quel changement de requête testeriez-vous en premier ?",
+    "correction": "Gardez la notion d’emploi et ajoutez avec ET la notion de pair-aidance. Le nouveau résultat doit réunir les deux notions. Comparez alors quelques titres aux résultats de la première recherche."
+  },
+  "trier/fiable": {
+    "objectif": "Relever les indices qui permettent de juger un document.",
+    "question": "Vous trouvez un PDF sans auteur ni date qui recommande un dispositif. Que cherchez-vous avant de vous appuyer dessus ?",
+    "correction": "Cherchez l’organisme qui l’a publié, la date et l’objectif du document. Si vous ne pouvez pas identifier l’auteur ou l’origine, vous ne pouvez pas vérifier clairement qui prend la responsabilité de l’affirmation. Cherchez une source dont la provenance est claire."
+  },
+  "trier/lire-un-article": {
+    "objectif": "Décider si un article mérite une lecture approfondie.",
+    "question": "Un titre promet un résultat très proche de votre question. Après le titre, quelles parties consultez-vous et qu’allez-vous y chercher ?",
+    "correction": "Lisez le résumé puis la conclusion pour voir si le groupe étudié et le résultat vous concernent. Si oui, allez aux méthodes et aux résultats pour vérifier comment les auteurs sont arrivés à cette conclusion. Le titre a servi au tri initial."
+  },
+  "trier/texte-complet": {
+    "objectif": "Suivre des chemins légitimes pour accéder à un article.",
+    "question": "La page de la revue vous propose seulement de payer pour voir un article. Quelles démarches essayez-vous avant d’abandonner ?",
+    "correction": "Cherchez une version en accès libre, puis essayez l’accès de Lyon 1 si vous en disposez. Vous pouvez aussi demander l’aide de la bibliothèque du Centre ressource. L’absence de texte sur la page de l’éditeur ne dit pas s’il existe un autre accès."
+  },
+  "citer/pourquoi-citer": {
+    "objectif": "Relier dans votre texte une idée reformulée au document lu.",
+    "question": "Vous reprenez l’idée centrale d’un article avec vos propres mots. Que faut-il ajouter pour que votre lecteur puisse la vérifier ?",
+    "correction": "Ajoutez une citation dans la phrase ou à sa fin, puis la [[reference|référence]] complète dans la [[bibliographie]]. La reformulation change les mots. L’idée garde l’origine que vous signalez au lecteur."
+  },
+  "citer/citer-dans-le-texte": {
+    "objectif": "Passer d’une référence complète à l’appel de citation dans une phrase.",
+    "question": "Dans la leçon, une référence porte le nom de Castro et l’année 2020. Que mettez-vous dans votre paragraphe, puis dans la liste finale ?",
+    "correction": "Dans le texte, écrivez par exemple « (Castro, 2020) » après l’idée reprise. Dans la liste finale, gardez la référence complète de ce document. Le nom et l’année font le lien entre les deux."
+  },
+  "citer/ecrire-une-reference": {
+    "objectif": "Vérifier qu’une référence contient les quatre éléments attendus.",
+    "question": "Dans votre carnet, vous avez le nom de l’autrice et le titre. Quels deux éléments chercher pour que le lecteur retrouve le document ?",
+    "correction": "Cherchez quand le document a été publié et où il se trouve. L’ordre attendu est auteur, date, titre et source. La forme de la source dépend du type de document."
+  },
+  "citer/exemples": {
+    "objectif": "Choisir le modèle de référence correspondant au document sous les yeux.",
+    "question": "Vous avez lu un chapitre signé par une autrice dans un ouvrage sous la direction de deux autres personnes. Quel modèle choisir dans la leçon ?",
+    "correction": "Choisissez le modèle du chapitre dans un ouvrage dirigé. La référence identifie le chapitre et son autrice, puis l’ouvrage qui le contient. Ce chemin permet au lecteur de retrouver la partie que vous avez réellement lue."
+  },
+  "citer/reference-trouvee": {
+    "objectif": "Contrôler la référence produite à partir d’un identifiant.",
+    "question": "Après avoir collé un DOI, vous obtenez une référence au titre très proche de votre document. Que faire avant de l’importer ?",
+    "correction": "Ouvrez l’adresse du DOI et comparez la notice avec votre document : auteurs, année, titre et revue. Un titre proche ne suffit pas à confirmer l’identité du texte. Corrigez la notice si un champ importé est incorrect."
+  },
+  "citer/temoignage-entretien-cours": {
+    "objectif": "Choisir comment citer selon que le lecteur peut retrouver le document.",
+    "question": "Vous exploitez une vidéo de témoignage accessible en ligne et un entretien que vous avez mené vous-même. Le traitement dans la liste des références est-il le même ?",
+    "correction": "Ajoutez la vidéo à la [[bibliographie]] : le lecteur peut la retrouver. Pour l’entretien privé, la leçon indique une [[communication-personnelle|communication personnelle]] dans le texte, si vous avez le droit d’en faire mention."
+  },
+  "citer/zotero": {
+    "objectif": "Relire une référence importée avant de générer la bibliographie.",
+    "question": "Vous rangez un article dans Zotero. Le nom de la revue s’est retrouvé dans le champ du titre. Pourquoi corriger maintenant et où regarder ?",
+    "correction": "Vérifiez la notice de la revue et corrigez le champ dans Zotero. Le logiciel réutilise les champs enregistrés au moment de créer la référence. Une correction dans la notice évite de répéter la retouche dans le texte final."
+  },
+  "citer/erreurs-frequentes": {
+    "objectif": "Vérifier les correspondances entre le mémoire et la bibliographie.",
+    "question": "Votre liste finale comporte un document jamais cité. Une citation dans le texte ne mène à aucune référence. Quels contrôles faites-vous ?",
+    "correction": "Pour chaque citation dans le texte, retrouvez la référence et ajoutez-la si elle manque. Parcourez ensuite la liste en sens inverse. Gardez le document orphelin s’il est effectivement cité après révision, ou retirez-le de la liste."
+  },
+  "ia/comment-ca-marche": {
+    "objectif": "Distinguer une formulation convaincante d’une information vérifiée.",
+    "question": "Une IA vous répond avec assurance et donne un titre d’article. Que vous apprend son assurance sur l’existence de l’article ?",
+    "correction": "Le ton assure la cohérence apparente du texte. Vérifiez séparément le titre, les auteurs et la notice dans l’outil documentaire. C’est la notice retrouvée, puis le texte original, qui permettent de contrôler la réponse."
+  },
+  "ia/ce-qui-est-permis": {
+    "objectif": "Préparer un usage de l’IA conforme aux conditions du DU.",
+    "question": "Vous souhaitez faire relire un passage de mémoire avec un outil d’IA. Quels trois gestes préparez-vous avant de garder une suggestion ?",
+    "correction": "Retirez les données qui permettraient d’identifier une personne, vérifiez et ajustez la suggestion, puis consignez votre usage pour l’annexe. Ce sont les trois conditions présentées dans le cours du DU."
+  },
+  "ia/quels-outils": {
+    "objectif": "Choisir un outil d’après le résultat attendu.",
+    "question": "Il vous faut d’un côté retrouver des travaux sur votre sujet et de l’autre reformuler un paragraphe que vous avez écrit. Quel type d’outil correspond à chaque geste ?",
+    "correction": "Pour repérer des articles, prenez un outil de recherche documentaire et vérifiez les documents qu’il renvoie. Pour revoir une formulation, choisissez un outil de rédaction et gardez la décision sur les mots. Les deux tâches ont des critères de vérification différents."
+  },
+  "ia/ce-quelle-apporte": {
+    "objectif": "Confier à un outil une tâche précise dont vous pouvez contrôler la réponse.",
+    "question": "Le résumé d’un article vous paraît difficile. Quelle demande précise pourriez-vous faire à l’IA, puis quel contrôle effectuer ?",
+    "correction": "Par exemple : « Reformule ce passage en deux phrases simples et montre quelles expressions du passage tu reprends. » Comparez chaque phrase au texte lu et corrigez les contresens. Vous gardez l’interprétation du document."
+  },
+  "ia/ses-limites": {
+    "objectif": "Vérifier une référence proposée par l’IA avant de l’utiliser.",
+    "question": "Une IA donne un nom d’autrice que vous connaissez, mais vous ne trouvez pas l’article cité. Quels éléments vérifier ensemble ?",
+    "correction": "Vérifiez le titre, les auteurs, l’année et, s’il est donné, l’identifiant du document. Un nom connu peut servir dans une référence inventée. Si vous ne retrouvez pas l’article dans une source documentaire, écartez la référence."
+  },
+  "ia/donnees-sensibles": {
+    "objectif": "Repérer ce qui peut identifier quelqu’un même sans son nom.",
+    "question": "Vous avez retiré le nom d’une personne, mais le texte indique son poste rare, une petite ville et le jour exact d’un événement. Que faites-vous avant toute saisie ?",
+    "correction": "Écartez ces détails ou généralisez-les s’ils sont inutiles à votre question. Leur combinaison peut suffire à reconnaître la personne. Si vous ne pouvez pas rendre le passage méconnaissable, gardez-le hors de l’outil."
+  },
+  "ia/autres-risques": {
+    "objectif": "Garder la responsabilité d’un raisonnement ou d’une décision de rédaction.",
+    "question": "L’outil propose un plan très convaincant que vous ne sauriez pas expliquer à votre tutrice. Que pouvez-vous faire avant de l’adopter ?",
+    "correction": "Repartez de votre question et rattachez chaque partie à une lecture ou à un argument que vous maîtrisez. Retirez les parties dont vous ne pouvez pas expliquer le rôle. Ce travail vous permet de défendre le plan lors de la relecture."
+  },
+  "ia/bien-demander": {
+    "objectif": "Formuler une demande selon la méthode ACTIF.",
+    "question": "Votre première demande est « aide-moi avec mon mémoire ». Ajoutez une action et un format qui permettent de vérifier si la réponse convient.",
+    "correction": "Par exemple : « À partir de ces deux idées, propose trois formulations de ma question de recherche, une par ligne, sans ajouter de références. » L’action est de formuler la question et le format vous permet de comparer les trois versions."
+  },
+  "ia/declarer": {
+    "objectif": "Noter votre usage de l’IA pour pouvoir le déclarer dans l’annexe.",
+    "question": "Vous avez utilisé une IA pour proposer des synonymes et vous en avez gardé deux. Qu’écrivez-vous dans votre trace ?",
+    "correction": "Notez l’outil, l’étape de recherche et la demande faite. Vous pouvez préciser les deux mots gardés et comment vous les avez vérifiés en testant la recherche. Cette trace décrit le geste dans l’annexe."
+  }
+}
