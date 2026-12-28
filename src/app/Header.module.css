@@ -14,6 +14,11 @@
   gap: var(--space-2);
 }
 
+.header,
+.tools {
+  --lx-ecart-focus-touche: 2px;
+}
+
 /* L'accueil et le retour gardent le jonc des touches de la bande. */
 :global(:is(#lx, .luxe)) .header :global(.lx-touche) {
   margin-bottom: 5px;
@@ -55,7 +60,7 @@
   justify-content: center;
   min-height: var(--hauteur-touche);
   min-width: var(--hauteur-touche);
-  padding: 0 var(--space-1);
+  padding: var(--space-1);
   white-space: nowrap;
   border-bottom: 3px solid transparent;
 }
@@ -69,13 +74,13 @@
   border-bottom-color: var(--lx-laiton-clair);
 }
 
-/* Écran étroit : la recherche et « Affichage » sont sous la barre, et partent avec la page. */
+/* Le jonc de la barre descend de 5 px hors de sa boîte. Dégager son ombre et les contours de focus. */
 .tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1) var(--gutter) var(--space-2);
+  padding: var(--space-3) var(--gutter) var(--space-2);
 }
 
 .search {
@@ -86,7 +91,14 @@
 :global(:is(#lx, .luxe)) .displayButton {
   gap: var(--space-1);
   min-height: var(--hauteur-touche);
-  padding: 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  line-height: 1.4;
+}
+
+.displayIcon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
 }
 
 /* La recherche dans la barre : sa largeur d'ordinateur. */
@@ -102,7 +114,7 @@
   }
 
   .navLink {
-    padding: 0;
+    padding-inline: 0;
   }
 
   .tools {
@@ -114,24 +126,27 @@
 @media (max-width: 21.5rem) {
   .nav {
     flex: 1 1 0;
-    flex-wrap: nowrap;
-    gap: var(--space-2);
+    column-gap: var(--space-1);
     min-width: min-content;
     font-size: 0.834rem;
   }
 
   .navLink {
-    flex-shrink: 1;
-    line-height: 1.1;
+    flex-basis: min-content;
+    line-height: 1.4;
     text-align: center;
     white-space: normal;
+  }
+
+  :global(html[data-reading-font='dyslexic']) .nav {
+    flex-basis: auto;
   }
 }
 
 /* Fenêtre basse, comme un téléphone couché : les blancs se serrent, pour que la barre reste en haut. */
 @media (max-height: 30rem) {
   .inner {
-    padding-block: 2px;
+    padding-block: 5px;
   }
 }
 
@@ -148,7 +163,7 @@
 
   .navLink {
     flex: none;
-    padding: 0 var(--space-2);
+    padding-inline: var(--space-2);
   }
 }
 
