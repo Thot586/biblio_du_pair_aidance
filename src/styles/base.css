@@ -72,6 +72,11 @@ a:hover {
   text-decoration-thickness: 0.16em;
 }
 
+main,
+footer {
+  overflow-wrap: anywhere;
+}
+
 main:focus {
   outline: none;
 }
