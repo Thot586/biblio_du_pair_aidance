@@ -44,14 +44,20 @@
   align-items: center;
   gap: var(--space-5);
   width: fit-content;
+  max-width: 100%;
   border-radius: var(--lx-rayon);
   /* Les logos ont un fond blanc : ils le gardent, le soir aussi. */
   background: #fff;
 }
 
+.logos li {
+  min-width: 0;
+}
+
 .logos img {
   display: block;
-  height: 3.25rem;
+  height: auto;
+  max-height: 3.25rem;
   width: auto;
 }
 

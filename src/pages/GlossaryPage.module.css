@@ -6,11 +6,14 @@
 
 .search {
   display: grid;
+  min-width: 0;
   gap: var(--space-1);
   font-weight: 700;
 }
 
 .search input {
+  width: 100%;
+  min-width: 0;
   font-weight: 400;
 }
 
