@@ -67,16 +67,20 @@ export function ScreenByScreen() {
   useEffect(() => {
     if (!on) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented) return;
+      if (
+        event.defaultPrevented ||
+        document.fullscreenElement ||
+        document.querySelector('dialog[open]')
+      )
+        return;
       const move = pagingMove(
         event.key,
         { shift: event.shiftKey, alt: event.altKey, ctrl: event.ctrlKey, meta: event.metaKey },
         describeTarget(event.target),
       );
       if (!move) return;
-      event.preventDefault();
-      if (move === 'down') down();
-      else up();
+      const moved = move === 'down' ? down() : up();
+      if (moved) event.preventDefault();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

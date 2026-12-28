@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import { Link } from 'react-router';
 import { findGlossaryEntry } from '@/content/glossary';
 import { quandOnFerme } from '../../../vendor/socle/naviguer.js';
@@ -10,6 +18,15 @@ import styles from './Term.module.css';
 type TermMode = 'closed' | 'preview' | 'detail';
 
 const CLOSE_DELAY_MS = 180;
+
+function pageInDefinition(event: ReactKeyboardEvent<HTMLSpanElement>) {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key !== 'PageUp' && event.key !== 'PageDown') return;
+  const box = event.currentTarget;
+  const direction = event.key === 'PageDown' ? 1 : -1;
+  event.preventDefault();
+  box.scrollBy({ top: direction * box.clientHeight, behavior: 'instant' });
+}
 
 /**
  * Un mot technique. Survol ou clavier : l’explication courte.
@@ -47,7 +64,7 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
 
   const backToWord = useCallback(() => {
     giving.current = true;
-    trigger.current?.focus();
+    trigger.current?.focus({ preventScroll: true });
     giving.current = false;
   }, []);
 
@@ -71,7 +88,10 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
   };
 
   // La taille de la bulle dépend de son contenu : on la mesure avant de l’afficher à l’écran.
-  useLayoutEffect(() => place(), [mode, place]);
+  useLayoutEffect(() => {
+    place();
+    if (mode === 'detail') bubble.current?.focus({ preventScroll: true });
+  }, [mode, place]);
 
   useEffect(() => {
     if (mode === 'closed') return undefined;
@@ -119,8 +139,10 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
         ref={trigger}
         type="button"
         className={styles.trigger}
+        aria-haspopup="dialog"
         aria-expanded={mode === 'detail'}
-        aria-describedby={mode === 'closed' ? undefined : bubbleId}
+        aria-controls={mode === 'detail' ? bubbleId : undefined}
+        aria-describedby={mode === 'preview' ? bubbleId : undefined}
         onClick={toggleDetail}
         onFocus={openPreview}
         onBlur={closePreviewSoon}
@@ -128,12 +150,23 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
         {label ?? entry.term}
       </button>
       {mode !== 'closed' && (
-        <span ref={bubble} id={bubbleId} className={styles.bubble}>
+        <span
+          ref={bubble}
+          id={bubbleId}
+          className={styles.bubble}
+          role={mode === 'preview' ? 'tooltip' : 'dialog'}
+          aria-labelledby={mode === 'detail' ? `${bubbleId}-titre` : undefined}
+          tabIndex={mode === 'detail' ? -1 : undefined}
+          onKeyDown={mode === 'detail' ? pageInDefinition : undefined}
+          data-term-popup
+        >
           {mode === 'preview' ? (
             <strong className={styles.bubbleTerm}>{entry.term}</strong>
           ) : (
             <span className={`fenetre-tete ${styles.head}`}>
-              <strong className={styles.bubbleTerm}>{entry.term}</strong>
+              <strong id={`${bubbleId}-titre`} className={styles.bubbleTerm}>
+                {entry.term}
+              </strong>
               <button
                 type="button"
                 className="lx-touche lx-touche--petite fenetre-fermer"

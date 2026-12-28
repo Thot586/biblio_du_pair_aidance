@@ -24,6 +24,7 @@
   max-height: calc(100vh - 32px - var(--barre-haut));
   max-height: calc(100dvh - 32px - var(--barre-haut));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--space-3);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
