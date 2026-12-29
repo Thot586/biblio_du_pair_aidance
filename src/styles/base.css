@@ -72,6 +72,24 @@ a:hover {
   text-decoration-thickness: 0.16em;
 }
 
+/* Liens de lecture, y compris les liens ajoutés au cours depuis le portail.
+   Les cartes, les touches, les onglets et les liens des bulles gardent leur aspect. */
+@media screen {
+  main a[href]:not([class]):not(:where(nav *, [role='tooltip'] *, [role='dialog'] *, .lx-bande *)) {
+    color: var(--color-link);
+    font-weight: 650;
+    text-decoration: underline solid;
+    text-decoration-thickness: max(2px, 0.12em);
+    text-underline-offset: 0.17em;
+    overflow-wrap: anywhere;
+
+    &:is(:hover, :focus-visible) {
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
+      text-decoration-thickness: 0.17em;
+    }
+  }
+}
+
 main,
 footer {
   overflow-wrap: anywhere;
