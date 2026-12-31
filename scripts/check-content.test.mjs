@@ -1,4 +1,6 @@
 import { deepEqual, match, ok } from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
 import defaults from '../src/content/editorial.defaults.json' with { type: 'json' };
 import contenu from '../src/content/editorial.json' with { type: 'json' };
@@ -64,4 +66,37 @@ test('accepte les rubriques éditoriales et contrôle les nouveaux renvois', () 
   deepEqual(controlerContenu(exportDu), []);
   exportDu.toolContent['choisir-outil'].needs[0].lesson.to = '/inconnue';
   match(controlerContenu(exportDu).join('\n'), /toolContent\/choisir-outil\/needs\/0\/lesson\/to/);
+});
+
+test('le cours de secours laisse les compléments au fichier partagé avec le portail', () => {
+  deepEqual(
+    Object.keys(defaults).filter((cle) => Object.hasOwn(contenu, cle)),
+    [],
+  );
+  const outils = defaults.toolContent;
+  deepEqual(outils['declaration-ia'].toolExample, 'Vibe, ChatGPT, Perplexity…');
+  const lexique = outils['constructeur-equation'].lexicon;
+  for (const [mot, traduction] of [
+    ['addictologie', 'substance use disorder'],
+    ['tdah', 'attention deficit hyperactivity disorder'],
+    ['équipe', 'care team'],
+  ]) {
+    deepEqual(
+      lexique.filter(({ french }) => french === mot),
+      [{ french: mot, english: traduction }],
+    );
+  }
+});
+
+test('les deux fichiers partagés sont identiques dans le portail', (t) => {
+  const portail = process.env.DU_PORTAIL;
+  if (!portail) return t.skip('Indiquez le dossier du portail dans DU_PORTAIL.');
+  for (const [source, copie] of [
+    ['editorial.defaults.json', 'contenu-par-defaut.json'],
+    ['editorial.schema.json', 'schema.json'],
+  ]) {
+    const original = readFileSync(new URL('../src/content/' + source, import.meta.url));
+    const miroir = readFileSync(join(portail, 'du', copie));
+    ok(original.equals(miroir), source + ' diffère de du/' + copie);
+  }
 });
