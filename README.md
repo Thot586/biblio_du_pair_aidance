@@ -34,6 +34,12 @@ un export : `npm run check:contenu -- chemin/vers/contenu.json`. Dans `editorial
 `sections` fixe l'ordre du parcours. Conservez les `id` et `slug` des sections et les `slug` des
 leçons déjà publiées : les liens et la progression les utilisent.
 
+Les valeurs partagées viennent de `src/content/editorial.defaults.json`. Si elles changent, copiez
+le fichier entier dans `du/contenu-par-defaut.json` du portail. Faites de même pour le schéma
+vers `du/schema.json`. Lancez `DU_PORTAIL=/chemin/du/portail npm run check` avec les deux dépôts
+à jour pour vérifier leur identité. Le contrôle porte sur les fichiers versionnés. Il ne lit ni
+la publication ni les brouillons. Sans `DU_PORTAIL`, seuls les contrôles du site tournent.
+
 Une section peut avoir une couleur (`aubergine`, `sarcelle`, `rose`, `cerise`) et n'avoir aucun
 quiz. Une page peut montrer une image ou un document : leurs adresses mènent seulement à
 `fichiers.fenohasina.fr`.
