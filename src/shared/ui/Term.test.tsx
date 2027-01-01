@@ -22,7 +22,7 @@ describe('Term', () => {
     await user.hover(trigger);
 
     expect(await screen.findByText(/numéro unique/)).toBeInTheDocument();
-    expect(screen.getByText('Cliquez pour en savoir plus.')).toBeInTheDocument();
+    expect(screen.getByText('Définition détaillée')).toBeInTheDocument();
     expect(screen.queryByText(/même si son adresse web change/)).not.toBeInTheDocument();
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });

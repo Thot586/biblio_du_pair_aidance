@@ -185,7 +185,7 @@
           ],
           "takeaways": [
             "Tenez un journal de bord dès votre première recherche.",
-            "Notez la référence d’un document dès que vous le lisez.",
+            "Garder la référence de chaque document dès la première lecture.",
             "Demander de l’aide aux documentalistes fait partie du travail."
           ]
         }
@@ -466,8 +466,8 @@
             }
           ],
           "takeaways": [
-            "Évitez les questions auxquelles on peut répondre par oui ou par non.",
-            "Dites de qui et de quoi vous parlez, le plus concrètement possible.",
+            "La question appelle une réponse plus détaillée que « oui » ou « non ».",
+            "Préciser les personnes et la situation concernées.",
             "Gardez votre avis pour la fin du mémoire : la question doit rester neutre."
           ]
         },
@@ -1631,7 +1631,7 @@
             {
               "text": "Vous les parcourez tous, un par un.",
               "correct": false,
-              "feedback": "Ce serait épuisant et peu utile. Mieux vaut d’abord ajuster la recherche."
+              "feedback": "La recherche donne trop de résultats. Quels mots pourraient la préciser ?"
             }
           ]
         },
@@ -2023,11 +2023,11 @@
                 ],
                 [
                   "Un résultat Google Scholar",
-                  "Cliquez sur « Citer », copiez la ligne [[apa|APA]], puis vérifiez-la"
+                  "Dans « Citer », copier la ligne [[apa|APA]] et la vérifier"
                 ],
                 [
                   "Un résultat PubMed",
-                  "Cliquez sur Cite, choisissez APA, puis vérifiez les majuscules"
+                  "Dans « Cite », choisir APA et vérifier les majuscules"
                 ],
                 [
                   "Une référence donnée par une IA",
@@ -3537,7 +3537,7 @@
           "caption": "Où ? C’est là que le texte est paru : ici, une revue, son numéro et ses pages."
         },
         {
-          "caption": "Enfin, le lien permet de le retrouver en un clic."
+          "caption": "Le lien mène au document."
         }
       ],
       "conclusion": "Une référence dit qui, quand, quoi et où, avec un lien pour retrouver le document."
@@ -4006,7 +4006,7 @@
           "caption": "Sam ouvre un article dans son navigateur."
         },
         {
-          "caption": "Un clic sur le bouton de [[zotero|Zotero]] enregistre la référence."
+          "caption": "[[zotero|Zotero]] ajoute la référence à votre bibliothèque."
         },
         {
           "caption": "Sam la retrouve dans sa bibliothèque Zotero, avec les autres."

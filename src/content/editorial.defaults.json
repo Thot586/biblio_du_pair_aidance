@@ -101,7 +101,7 @@
       ]
     },
     "constructeur-equation": {
-      "ideasHeading": "1. Notez les idées de votre question",
+      "ideasHeading": "1. Les idées de votre question",
       "ideasIntro": "Gardez deux ou trois idées. Pour chacune, écrivez plusieurs mots, séparés par des virgules. Par exemple, Sam écrit « pair-aidance, médiateur de santé pair », puis « addictologie, addiction ».",
       "englishHint": "Facultatif, mais nécessaire pour PubMed.",
       "logAdvice": "Gardez-la dans votre journal de bord, avec le nom de l’outil et la date.",
@@ -400,16 +400,16 @@
       "crossrefHint": "Seul ce texte est envoyé à Crossref, une grande base internationale de références.",
       "connectionAdvice": "La vérification n’a pas abouti. Vérifiez votre connexion et réessayez, ou cherchez le titre dans Google Scholar.",
       "noResultHeading": "Rien de trouvé dans Crossref",
-      "checkElsewhere": "Faites encore ces deux vérifications avant de l’écarter.",
+      "checkElsewhere": "Deux points restent à vérifier avant de l’écarter.",
       "resultAdvice": "Si c’est le bon document, ouvrez-le et vérifiez qu’il dit bien ce que l’IA affirme.",
-      "metadataAdvice": "**Regardez bien :** une référence inventée emprunte souvent de vrais noms ou une vraie revue. Vérifiez que le titre, les auteurs et l’année correspondent tous."
+      "metadataAdvice": "Une référence inventée peut citer une revue ou des auteurs réels. Le titre, les auteurs et l’année correspondent-ils au même document ?"
     },
     "mise-en-forme-apa": {
       "yearExample": "2020",
       "spokenAdvice": "Un entretien, une discussion ou ce qu’une personne a dit en cours ne peuvent pas être retrouvés par votre lecteur. Cela ne va donc pas dans la bibliographie : vous le citez seulement dans votre texte, de cette façon.",
       "personExample": "A. Martin",
       "dateExample": "3 mars 2026",
-      "appendixAdvice": "Si l’entretien figure en annexe de votre mémoire, renvoyez plutôt à l’annexe : « Selon la personne interrogée B. (Annexe 1)… ». Pensez à l’anonymat des personnes.",
+      "appendixAdvice": "Si l’entretien figure en annexe de votre mémoire, renvoyez plutôt à l’annexe : « Selon la personne interrogée B. (Annexe 1)… ». Les personnes doivent rester anonymes.",
       "quickHeading": "Le plus rapide",
       "typeHeading": "1. Qu’avez-vous entre les mains ?",
       "typeAdvice": "La façon d’écrire une référence dépend du type de document. Si vous hésitez, regardez les indices sous chaque choix.",
@@ -435,8 +435,8 @@
       "organizationExample": "Haute Autorité de santé",
       "acronymHint": "S’il en a un.",
       "acronymExample": "HAS",
-      "listEmpty": "Votre liste est vide pour l’instant. Quand une référence vous convient, cliquez sur « Ajouter à ma liste » : elle viendra se ranger ici, par ordre alphabétique.",
-      "listAdvice": "Votre liste reste dans ce navigateur. Pensez à la copier dans votre mémoire : si vous changez d’appareil ou videz votre navigateur, elle disparaît.",
+      "listEmpty": "Votre liste est vide. Les références ajoutées seront classées par ordre alphabétique.",
+      "listAdvice": "Ce navigateur garde votre liste. Si vous effacez ses données, vous perdez la liste. Une copie dans votre mémoire reste accessible sur un autre appareil.",
       "documentTypes": {
         "article": {
           "label": "Un article de revue",
@@ -706,7 +706,7 @@
         },
         "other": {
           "label": "Autre chose : MOOC, logiciel, image, jeu",
-          "clue": "Pour tout autre support. Dites entre crochets de quoi il s’agit.",
+          "clue": "Pour les autres supports, indiquer leur nature entre crochets.",
           "creatorsLabel": "Auteur ou organisme",
           "fields": {
             "title": {

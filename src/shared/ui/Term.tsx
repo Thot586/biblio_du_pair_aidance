@@ -181,7 +181,7 @@ export function Term({ id, label }: { id: string; label?: string | undefined }) 
           )}
           <span>{stripInline(entry.definition)}</span>
           {mode === 'preview' ? (
-            <span className={styles.hint}>Cliquez pour en savoir plus.</span>
+            <span className={styles.hint}>Définition détaillée</span>
           ) : (
             <>
               <span>
