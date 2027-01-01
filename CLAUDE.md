@@ -16,6 +16,7 @@ français. Voir `docs/PLAN.md` pour les décisions et les règles de rédaction.
   (`content/loadContent.ts`), choisie avant d'importer l'application : rien de ce qu'importe
   `main.tsx` ne doit lire `content/editorial.ts`.
 - `src/content/editorial.schema.json` : le format contrôlé avant le build, identique dans le portail.
+- `publications/du.json` : la copie de chaque nuit du texte publié. Ne se corrige pas à la main.
 - `src/features/` : une fonctionnalité par dossier. La logique pure et testée est séparée des composants.
 - `src/scenes/` : une animation par fichier, dessinée avec `features/scene-player/kit.tsx`.
 - `src/shared/` : utilitaires et composants d'interface communs.

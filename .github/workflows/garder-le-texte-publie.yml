@@ -1,0 +1,39 @@
+name: Garder le texte publié
+
+# Une fois par jour, copie dans publications/du.json le texte publié depuis l'atelier du DU.
+# Un enregistrement seulement si le texte a changé. Il ne relance pas la publication du site.
+on:
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garder-le-texte-publie
+  cancel-in-progress: false
+
+jobs:
+  garder:
+    name: Lire le portail et enregistrer
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node scripts/garde-publication.mjs
+      - name: Enregistrer s'il y a du nouveau
+        run: |
+          git add publications/du.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Garde le texte du DU publié depuis l'atelier"
+          git push origin HEAD:main
