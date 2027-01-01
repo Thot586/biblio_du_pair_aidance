@@ -29,6 +29,12 @@ Chaque construction en ligne (envoi sur `main`, bouton, puis une fois par semain
 publication comme contenu de secours, après contrôle. Ce remplacement vaut pour la construction
 seulement : le fichier du dépôt ne change pas.
 
+Chaque nuit, `.github/workflows/garder-le-texte-publie.yml` copie la publication dans
+`publications/du.json`, et l'enregistre sur `main` seulement si elle a changé. C'est une copie de
+sécurité : le site ne la lit pas, et la tâche ne touche pas à `editorial.json`. Pour remettre un
+ancien texte, prenez ce fichier dans l'historique du dépôt. Un texte retiré du site reste dans cet
+historique, qui est public. Si une rubrique nouvelle apparaît, ajoutez-la d'abord au schéma.
+
 Le format est dans `src/content/editorial.schema.json`, le même que dans le portail. Pour contrôler
 un export : `npm run check:contenu -- chemin/vers/contenu.json`. Dans `editorial.json`, le tableau
 `sections` fixe l'ordre du parcours. Conservez les `id` et `slug` des sections et les `slug` des
