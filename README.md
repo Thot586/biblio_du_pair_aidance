@@ -96,5 +96,10 @@ testée à part. Voir `CLAUDE.md` pour l'organisation du code.
 
 ## Droits
 
+Depuis le 2 janvier 2027, les textes et les animations sont sous licence
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), avec l'accord des auteurs :
+partage et adaptation permis en citant les auteurs, sans usage commercial et sous la même licence.
+La mention affichée est dans `src/content/licence.ts`. Le code du site garde tous ses droits.
+
 Les règles APA suivent le guide de la BU Lyon 1 (licence CC BY-NC-ND), qui reste la référence et
 n'est pas reproduit ici. Les logos appartiennent à leurs institutions.
