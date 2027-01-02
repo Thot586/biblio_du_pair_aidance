@@ -8,11 +8,25 @@ import styles from './ScreenByScreen.module.css';
 /** L'accueil, les résultats et les ouvrages se consultent en défilement natif. */
 const WITHOUT = new Set(['/', '/recherche', '/sources', '/glossaire']);
 
+/** La place du bouton flottant, en bas à droite de la fenêtre, avec sa marge. En rem. */
+const CORNER = { width: 17, height: 5 };
+
+/** Des touches de la page, marquées `data-keep-clear`, seraient sous le bouton flottant. */
+function coversControls(): boolean {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const left = window.innerWidth - CORNER.width * rem;
+  const top = window.innerHeight - CORNER.height * rem;
+  return Array.from(document.querySelectorAll('#contenu [data-keep-clear]')).some((el) => {
+    const box = el.getBoundingClientRect();
+    return box.right > left && box.bottom > top && box.top < window.innerHeight;
+  });
+}
+
 /**
  * Lecture écran par écran des pages longues, et ligne qui montre la part lue de la page.
  * Le bouton « Écran suivant » descend d'un écran et s'arrête au début d'un bloc ; il disparaît en bas de page,
- * où les boutons de page prennent le relais. Mêmes gestes au clavier : Entrée, Espace, → ou Page suivante ;
- * Maj + Espace, ← ou Page précédente.
+ * où les boutons de page prennent le relais, et là où il couvrirait les touches d'une animation.
+ * Mêmes gestes au clavier : Entrée, Espace, → ou Page suivante ; Maj + Espace, ← ou Page précédente.
  */
 export function ScreenByScreen() {
   const { pathname } = useLocation();
@@ -29,10 +43,12 @@ export function ScreenByScreen() {
       raf = 0;
       const r = readState();
       // Les boutons de page sont à l'écran : ils deviennent l'action principale, le bouton flottant s'efface.
-      const pager = Array.from(document.querySelectorAll('#contenu [data-pager]')).some((el) => {
-        const box = el.getBoundingClientRect();
-        return box.height > 0 && box.top < window.innerHeight && box.bottom > 0;
-      });
+      const pager =
+        coversControls() ||
+        Array.from(document.querySelectorAll('#contenu [data-pager]')).some((el) => {
+          const box = el.getBoundingClientRect();
+          return box.height > 0 && box.top < window.innerHeight && box.bottom > 0;
+        });
       const head = document.querySelector('[data-site-header]')?.getBoundingClientRect();
       // posée sur le bord bas de la barre : elle ne prend rien au contenu
       if (line.current) line.current.style.top = `${Math.max(0, (head?.bottom ?? 0) - 3)}px`;

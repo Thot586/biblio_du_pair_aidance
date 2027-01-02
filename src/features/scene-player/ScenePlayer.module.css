@@ -7,8 +7,9 @@
     'head'
     'screen'
     'subtitle'
-    'controls'
-    'transcript';
+    'transport'
+    'options'
+    'foot';
 }
 
 .head {
@@ -38,6 +39,8 @@
 
 .screen {
   grid-area: screen;
+  /* Au calage, le dessin arrive au ras de la barre : le socle réserve un écart de plus, dont les touches ont besoin. */
+  scroll-margin-top: calc(-1 * var(--barre-ecart, 0px));
   background: var(--scene-bg);
   min-width: 0;
 }
@@ -91,35 +94,14 @@
 .stage {
   --font-display: var(--font-drawing);
   min-width: 0;
+  cursor: pointer;
 }
 
-/* Avant la première lecture : l'image complète sert d'affiche, sans rien qui la cache. */
-/* La touche vient du socle ; ici, sa place au-dessus du dessin. */
-:global(:is(#lx, .luxe)) .posterBar {
-  display: flex;
-  justify-content: flex-start;
-  width: calc(100% - 2 * var(--space-2));
-  min-height: 2.75rem;
-  margin: 0 var(--space-2) var(--space-2);
-  padding-block: 0;
-  padding-left: var(--space-1);
-}
-
-.posterIcon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-}
-
-.posterIcon svg {
-  width: 1rem;
-  height: 1rem;
-  margin-left: 0.15rem;
-  fill: var(--color-primary-contrast);
+/* OpenDyslexic est plus large : à hauteur de lettres égale, les mots restent dans leur cadre. */
+:global(html[data-reading-font='dyslexic']) .stage text {
+  font-size-adjust: 0.47;
+  letter-spacing: -0.04em;
+  word-spacing: -0.2em;
 }
 
 .subtitle {
@@ -131,15 +113,43 @@
   min-width: 0;
 }
 
-.counter {
+.counter,
+.announceSizer {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.caption {
-  min-height: 4.35em;
+/* Une seule case : le texte affiché, et tous les autres, cachés, qui réservent la place du plus long. */
+.slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slot > * {
+  grid-area: 1 / 1;
+}
+
+/* Quand l'annonce de l'affiche prend 2 lignes, « Étape 2 sur 5 » reste contre le sous-titre. */
+.counter {
+  align-self: end;
+}
+
+.caption,
+.sizer {
   font-size: var(--text-lead);
   line-height: 1.45;
+}
+
+.sizer,
+.announceSizer,
+.posterLegend:not([data-shown]) {
+  visibility: hidden;
+}
+
+.posterLegend {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-text-muted);
 }
 
 .subtitle[data-ended] .counter {
@@ -147,38 +157,58 @@
   font-weight: 700;
 }
 
-.subtitle[data-ended] .caption {
+.subtitle[data-ended] .caption,
+.conclusionSizer {
   font-family: var(--font-display);
   font-weight: 700;
+}
+
+.subtitle[data-ended] .caption {
   color: var(--color-heading);
 }
 
-.controls {
-  grid-area: controls;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  align-content: end;
-  gap: var(--space-1) var(--space-3);
-  padding: var(--space-3) var(--space-4) var(--space-2);
+.transport {
+  grid-area: transport;
+  align-self: start;
+  container-type: inline-size;
+  max-width: calc(22rem + 2 * var(--space-4));
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) 0;
 }
 
-.transport {
+.transportRow {
   display: grid;
-  grid-template-columns: auto minmax(max-content, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--space-2);
-  flex: 1 1 16rem;
-  max-width: 22rem;
 }
 
 .options {
+  grid-area: options;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* En grand texte, la liste passe sous son nom, puis se resserre. */
+.pace {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  column-gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
 }
 
-/* Les touches et la liste de vitesse viennent du socle ; ici, leur place dans le lecteur. */
+.pace label {
+  margin-bottom: 6px;
+  font-size: var(--text-sm);
+}
+
+/* Les touches et la liste des rythmes viennent du socle ; ici, leur place dans le lecteur. */
 :global(:is(#lx, .luxe)) .iconButton {
   width: 2.75rem;
   min-height: 2.75rem;
@@ -197,10 +227,13 @@
   min-height: 2.75rem;
   margin: 0 0 7px;
   padding-inline: var(--space-3);
+  white-space: nowrap;
 }
 
-:global(:is(#lx, .luxe)) .speed select {
+:global(:is(#lx, .luxe)) .pace select {
   width: auto;
+  min-width: 0;
+  max-width: 100%;
   min-height: 2.75rem;
   margin: 0 0 6px;
   padding: 0 var(--space-2);
@@ -213,15 +246,59 @@
   padding-inline: var(--space-3);
 }
 
+/* Colonne étroite à côté du dessin : la touche principale perd son signe, puis prend sa propre ligne. */
+@container (max-width: 16.5rem) {
+  :global(:is(#lx, .luxe)) .playButton {
+    padding-inline: var(--space-1);
+    font-size: var(--text-base);
+    letter-spacing: -0.02em;
+  }
+
+  :global(html[data-reading-font='dyslexic'] :is(#lx, .luxe)) .playButton {
+    letter-spacing: -0.08em;
+  }
+
+  .playButton svg {
+    display: none;
+  }
+}
+
+@container (max-width: 12.4rem) {
+  :global(:is(#lx, .luxe)) .playButton {
+    font-size: 0.9rem;
+    letter-spacing: -0.06em;
+  }
+
+  .transportRow {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .playButton {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0 var(--space-4) var(--space-2);
+  border-top: 2px solid var(--color-border);
+}
+
+/* Le pied porte le filet : le bloc replié n'en ajoute pas. */
+.transcript > details {
+  border: 0;
+}
+
 .download {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-}
-
-.transcript {
-  grid-area: transcript;
-  padding: 0 var(--space-4) var(--space-3);
 }
 
 .transcript ol {
@@ -231,78 +308,200 @@
   gap: var(--space-1);
 }
 
-/* Sur téléphone, le dessin prend toute la largeur : son plus petit texte reste à 12 px. */
-@media (max-width: 39.99rem) {
-  :global(:is(#lx, .luxe)) .player {
-    margin-inline: calc(-1 * var(--gutter));
-    border-radius: 0;
+/* Le texte complet, replié, et la vidéo tiennent sur une ligne. */
+@media (min-width: 40rem) {
+  .foot {
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: var(--space-4);
+  }
+
+  .transcript {
+    flex: 1 1 16rem;
+  }
+
+  .transcript:has(details[open]) {
+    flex-basis: 100%;
   }
 }
 
-/* Sur ordinateur, le sous-titre et les boutons à côté du dessin : tout tient dans l'écran. */
+/* Sur téléphone, le dessin prend toute la largeur : son plus petit texte reste à 12 px. */
+@media (max-width: 39.99rem) {
+  :global(:is(#lx, .luxe)) .player:not([data-fullscreen]) {
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+
+  .pace {
+    flex: 1 0 100%;
+  }
+
+  .head {
+    padding-block: var(--space-3) var(--space-2);
+  }
+}
+
+/* La légende est dans la tête sur grand écran, à la place du sous-titre de l'affiche sinon. */
+@media (max-width: 61.99rem) {
+  .legend {
+    display: none;
+  }
+}
+
+/* Sur ordinateur, le sous-titre et les touches à côté du dessin : tout tient dans l'écran. */
 @media (min-width: 62rem) {
   .player {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 3fr) minmax(min(15.5rem, 45%), 2fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
     grid-template-areas:
       'head head'
       'screen subtitle'
-      'screen controls'
-      'transcript transcript';
+      'screen transport'
+      'screen options'
+      'foot foot';
   }
 
   .subtitle {
     padding-top: var(--space-4);
   }
 
-  .caption {
-    min-height: 0;
+  .posterLegend {
+    display: none;
+  }
+}
+
+/* Fenêtre basse et large, comme un téléphone couché : le dessin et les touches côte à côte. */
+@media (min-width: 33rem) and (max-height: 30rem) {
+  .player:not([data-fullscreen]) {
+    /* La hauteur sous la barre du haut, moins la barre des étapes. */
+    --stage-room: calc(100svh - var(--barre-haut, 0px) - 2.75rem);
+
+    grid-template-columns: minmax(0, calc(var(--stage-room) * 640 / 440)) minmax(14rem, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'head head'
+      'screen subtitle'
+      'screen transport'
+      'options options'
+      'foot foot';
   }
 
-  .transport {
-    flex-basis: 100%;
+  .player:not([data-fullscreen]) .subtitle {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .player:not([data-fullscreen]) .transport {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .player:not([data-fullscreen]) :is(.caption, .sizer) {
+    font-size: var(--text-base);
+    line-height: 1.4;
+  }
+
+  .player:not([data-fullscreen]) .posterLegend {
+    line-height: 1.4;
   }
 }
 
 /* Plein écran : le dessin occupe la hauteur disponible, le sous-titre grandit. */
+:global(:is(#lx, .luxe)) .player[data-fullscreen] {
+  border-radius: 0;
+}
+
 .player[data-fullscreen] {
   height: 100vh;
+  height: 100dvh;
   margin: 0;
-  border-radius: 0;
   overflow: auto;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  /* Le dessin garde la largeur de l'écran : faute de hauteur, ce sont les options qui défilent. */
+  grid-template-rows: auto minmax(calc(2.75rem + min(68.75vw, 45dvh)), 1fr) auto auto auto;
   grid-template-areas:
     'head'
     'screen'
     'subtitle'
-    'controls';
+    'transport'
+    'options';
 }
 
-.player[data-fullscreen] .transcript {
+.player[data-fullscreen] .foot {
   display: none;
 }
 
 .player[data-fullscreen] .screen {
   display: flex;
   flex-direction: column;
-  align-items: center;
   min-height: 0;
-}
-
-.player[data-fullscreen] .steps {
-  align-self: stretch;
 }
 
 .player[data-fullscreen] .stage {
-  width: min(100%, calc((100dvh - 17rem) * 640 / 440));
+  flex: 1 1 0;
+  min-height: 0;
 }
 
-.player[data-fullscreen] .caption {
-  min-height: 0;
+/* Le dessin garde ses proportions dans la place donnée. */
+.player[data-fullscreen] .stage > svg {
+  height: 100% !important;
+}
+
+.player[data-fullscreen] :is(.caption, .sizer) {
   font-size: clamp(1.1rem, 2.4vw, 1.9rem);
 }
 
 .player[data-fullscreen] .title {
   font-size: var(--text-h3);
+}
+
+@media (orientation: landscape) {
+  .player[data-fullscreen] {
+    grid-template-columns:
+      minmax(0, calc((100dvh - 2.75rem) * 640 / 440))
+      minmax(min(20rem, 40%), 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'head head'
+      'screen subtitle'
+      'screen transport'
+      'screen options';
+  }
+
+  .player[data-fullscreen] :is(.caption, .sizer) {
+    font-size: clamp(1rem, 1.9vw, 1.7rem);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 30rem) {
+  /* « Écouter » et « Quitter le plein écran » tiennent sur une ligne, sous le rythme. */
+  .player[data-fullscreen] {
+    grid-template-columns:
+      minmax(0, calc((100dvh - 2.75rem) * 640 / 440))
+      minmax(min(19.5rem, 45%), 1fr);
+  }
+
+  :global(:is(#lx, .luxe)) .player[data-fullscreen] .textButton {
+    padding-inline: var(--space-2);
+  }
+
+  .player[data-fullscreen] .head {
+    display: none;
+  }
+
+  .player[data-fullscreen] .subtitle {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .player[data-fullscreen] .transport {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .player[data-fullscreen] .options {
+    column-gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .player[data-fullscreen] :is(.caption, .sizer) {
+    font-size: var(--text-base);
+    line-height: 1.4;
+  }
 }

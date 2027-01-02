@@ -1,25 +1,94 @@
 {
-  "six-etapes": 392825,
-  "reference-piste": 256831,
-  "entonnoir": 381709,
-  "qqoqcp": 530000,
-  "carte-mentale": 322569,
-  "et-ou-sauf": 336063,
-  "guillemets-asterisque": 210740,
-  "traduire-mesh": 230073,
-  "scholar": 369901,
-  "pubmed": 329312,
-  "semantic-scholar": 324776,
-  "cairn-lyon1": 303873,
-  "bruit-silence": 359747,
-  "fiabilite": 303732,
-  "imrad": 348402,
-  "citer-texte-liste": 366935,
-  "anatomie-reference": 354393,
-  "zotero": 302070,
-  "mot-suivant": 265792,
-  "cycle-ia": 336098,
-  "hallucination": 344909,
-  "anonymiser": 412679,
-  "actif": 345021
+  "six-etapes": {
+    "bytes": 431988,
+    "texts": "c60af11d"
+  },
+  "reference-piste": {
+    "bytes": 266824,
+    "texts": "e544c95c"
+  },
+  "entonnoir": {
+    "bytes": 387793,
+    "texts": "46df5db7"
+  },
+  "qqoqcp": {
+    "bytes": 586825,
+    "texts": "42ff9d43"
+  },
+  "carte-mentale": {
+    "bytes": 326523,
+    "texts": "cdabe356"
+  },
+  "et-ou-sauf": {
+    "bytes": 352614,
+    "texts": "c2fff621"
+  },
+  "guillemets-asterisque": {
+    "bytes": 215938,
+    "texts": "70ca1fda"
+  },
+  "traduire-mesh": {
+    "bytes": 229966,
+    "texts": "8b405cb4"
+  },
+  "scholar": {
+    "bytes": 375770,
+    "texts": "3ce625c3"
+  },
+  "pubmed": {
+    "bytes": 343985,
+    "texts": "6dcb7abf"
+  },
+  "semantic-scholar": {
+    "bytes": 359022,
+    "texts": "89c69d24"
+  },
+  "cairn-lyon1": {
+    "bytes": 331937,
+    "texts": "7b51bba1"
+  },
+  "bruit-silence": {
+    "bytes": 374029,
+    "texts": "7c968c36"
+  },
+  "fiabilite": {
+    "bytes": 304182,
+    "texts": "53c77556"
+  },
+  "imrad": {
+    "bytes": 394395,
+    "texts": "303fbafb"
+  },
+  "citer-texte-liste": {
+    "bytes": 381814,
+    "texts": "5236f9c3"
+  },
+  "anatomie-reference": {
+    "bytes": 363265,
+    "texts": "ecd7b69e"
+  },
+  "zotero": {
+    "bytes": 310741,
+    "texts": "4ab6b9e1"
+  },
+  "mot-suivant": {
+    "bytes": 309380,
+    "texts": "d7a364bd"
+  },
+  "cycle-ia": {
+    "bytes": 374282,
+    "texts": "356debe9"
+  },
+  "hallucination": {
+    "bytes": 361073,
+    "texts": "75a7c365"
+  },
+  "anonymiser": {
+    "bytes": 415600,
+    "texts": "3ed5669e"
+  },
+  "actif": {
+    "bytes": 347374,
+    "texts": "4746300a"
+  }
 }

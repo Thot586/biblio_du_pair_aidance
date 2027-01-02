@@ -18,11 +18,14 @@ Elle porte :
 Les mots du public, pas le jargon : un sigle ou un mot étranger s'explique dans le sous-titre. Pas de
 titre en « Du X au Y », ni de formule à l'infinitif.
 
-Le lecteur fait le reste : l'image complète sert d'affiche avant la lecture, avec « Pas à pas, en
-N étapes » ; les étapes s'affichent en haut, cliquables ; la lecture enchaîne les étapes sans
-s'arrêter ; chaque sous-titre reste affiché d'autant plus longtemps qu'il est long (`timing.ts`) ;
-la conclusion s'affiche sur l'image à la fin, avec « Revoir ». `durationMs` ne sert que si le dessin
-demande plus de temps que la lecture du sous-titre.
+Le lecteur fait le reste : l'image complète sert d'affiche avant la lecture, avec le nombre d'étapes
+et la durée ; les étapes s'affichent en haut, cliquables ; la lecture enchaîne les étapes, sauf au
+rythme « Une étape à la fois » ; un pas demandé à l'arrêt joue l'étape puis s'arrête ; la conclusion
+s'affiche à la fin, avec « Revoir ». Chaque sous-titre reste affiché d'autant plus longtemps qu'il est
+long, et au moins 1 seconde plus ses mots à 130 par minute (`timing.ts`). Le rythme choisi (`pace.ts`)
+reste sur l'appareil et vaut pour toutes les animations. La place du plus long sous-titre est réservée :
+les touches ne bougent pas. `durationMs` ne sert que si le dessin demande plus de temps que la lecture
+du sous-titre.
 
 Avant de livrer, regarder les images fixes en taille réelle aux étapes les plus chargées
 (`?scene=pubmed&etape=toutes&largeur=640#/apercu`, en développement), puis se demander : seule et
@@ -51,8 +54,10 @@ hors contexte, l'animation dit-elle de quoi il s'agit, comment la lire et quoi r
 
 `scripts/render_scenes.py` rend chaque animation en vidéo MP4 (1280 × 720) dans `public/videos/` :
 affiche, titre, légende, étapes sous-titrées, puis conclusion. Il met à jour `src/scenes/videos.json`,
-et le lecteur propose alors de télécharger la vidéo. Il faut Python avec Playwright, ffmpeg, et le
-serveur de développement lancé (`npm run dev`). À relancer après chaque modification d'une animation.
+qui garde le poids de chaque vidéo et l'empreinte de ses textes. Le lecteur ne propose une vidéo que si
+cette empreinte est celle des textes affichés : un sous-titre changé dans le portail retire le lien
+jusqu'à la vidéo suivante. Il faut Python avec Playwright, ffmpeg, et le serveur de développement lancé
+(`npm run dev`). À relancer après chaque modification d'une animation, de ses textes ou de son rythme.
 
 ## Concepts
 

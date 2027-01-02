@@ -1,15 +1,21 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { usePrefersReducedMotion } from '@/features/preferences/usePrefersReducedMotion';
+import { useStore } from '@/shared/lib/createStore';
+import { paceStore, toPace } from './pace';
 import { INITIAL_PLAYER_STATE, playerReducer, type PlayerAction } from './playerReducer';
 import { stepDurationMs } from './timing';
 import type { SceneFrame, SceneStep } from './types';
 
+/** Au retour sur un onglet caché, le navigateur annonce tout le temps passé : on n'en compte rien de plus. */
+const MAX_FRAME_MS = 250;
+
 export function useScenePlayer(steps: readonly SceneStep[]) {
   const durations = useMemo(() => steps.map(stepDurationMs), [steps]);
+  const pace = toPace(useStore(paceStore));
   const reducer = useCallback(
     (state: typeof INITIAL_PLAYER_STATE, action: PlayerAction) =>
-      playerReducer(state, action, durations),
-    [durations],
+      playerReducer(state, action, { durations, pace }),
+    [durations, pace],
   );
   const [state, dispatch] = useReducer(reducer, INITIAL_PLAYER_STATE);
   const reducedMotion = usePrefersReducedMotion();
@@ -26,7 +32,7 @@ export function useScenePlayer(steps: readonly SceneStep[]) {
     const onFrame = (timestamp: number) => {
       const previous = lastTimestamp.current ?? timestamp;
       lastTimestamp.current = timestamp;
-      dispatch({ type: 'tick', deltaMs: timestamp - previous });
+      dispatch({ type: 'tick', deltaMs: Math.min(MAX_FRAME_MS, timestamp - previous) });
       frameId = requestAnimationFrame(onFrame);
     };
     frameId = requestAnimationFrame(onFrame);
@@ -40,5 +46,5 @@ export function useScenePlayer(steps: readonly SceneStep[]) {
     ? { step: steps.length - 1, progress: 1 }
     : { step: state.step, progress: reducedMotion ? 1 : stepProgress };
 
-  return { state, frame, dispatch, isRunning, durations, stepProgress };
+  return { state, frame, dispatch, isRunning, durations, stepProgress, pace };
 }

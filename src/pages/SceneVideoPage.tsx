@@ -3,6 +3,7 @@ import type { SceneId } from '@/content/types';
 import { approximateDuration, stepDurationMs } from '@/features/scene-player/timing';
 import type { SceneDefinition } from '@/features/scene-player/types';
 import { sceneLoaders } from '@/scenes/registry';
+import { sceneTexts } from '@/scenes/videos';
 import { frenchSpacing } from '@/shared/lib/text';
 import { InlineText } from '@/shared/ui/InlineText';
 import styles from './SceneVideoPage.module.css';
@@ -23,7 +24,7 @@ function frameAt(timeMs: number, durations: readonly number[]) {
 
 declare global {
   interface Window {
-    sceneVideo?: { durationMs: number; show: (timeMs: number) => void };
+    sceneVideo?: { durationMs: number; texts: string; show: (timeMs: number) => void };
   }
 }
 
@@ -33,11 +34,15 @@ function Video({ scene }: { scene: SceneDefinition }) {
   const [timeMs, setTimeMs] = useState(0);
 
   useEffect(() => {
-    window.sceneVideo = { durationMs: POSTER_MS + stepsMs + END_MS, show: setTimeMs };
+    window.sceneVideo = {
+      durationMs: POSTER_MS + stepsMs + END_MS,
+      texts: sceneTexts(scene.id),
+      show: setTimeMs,
+    };
     return () => {
       delete window.sceneVideo;
     };
-  }, [stepsMs]);
+  }, [scene.id, stepsMs]);
 
   const lastStep = scene.steps.length - 1;
   const isPoster = timeMs < POSTER_MS;
