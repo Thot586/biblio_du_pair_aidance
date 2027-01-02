@@ -7,8 +7,8 @@ et le serveur de développement lancé (npm run dev). Exemples :
     python scripts/render_scenes.py pubmed zotero   seulement celles-ci
     python scripts/render_scenes.py --images 4 pubmed  quatre images fixes, pour vérifier avant de filmer
 
-Les vidéos vont dans public/videos, leur poids dans src/scenes/videos.json : le lecteur propose
-alors de les télécharger.
+Les vidéos vont dans public/videos. Leur poids et l'empreinte de leurs textes vont dans
+src/scenes/videos.json : le lecteur propose de les télécharger tant que ces textes sont affichés.
 """
 
 import argparse
@@ -22,7 +22,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEOS = ROOT / 'public' / 'videos'
-SIZES = ROOT / 'src' / 'scenes' / 'videos.json'
+INDEX = ROOT / 'src' / 'scenes' / 'videos.json'
 FPS = 24
 WIDTH, HEIGHT = 1280, 720
 
@@ -60,9 +60,10 @@ async def stills(browser, base: str, scene: str, count: int, out: Path) -> None:
     await page.close()
 
 
-async def film(browser, base: str, scene: str) -> int:
+async def film(browser, base: str, scene: str) -> dict:
     page = await open_scene(browser, base, scene)
     duration = await page.evaluate('window.sceneVideo.durationMs')
+    texts = await page.evaluate('window.sceneVideo.texts')
     temporary = VIDEOS / f'{scene}.en-cours.mp4'
     final = VIDEOS / f'{scene}.mp4'
     encoder = subprocess.Popen(
@@ -80,7 +81,7 @@ async def film(browser, base: str, scene: str) -> int:
         raise RuntimeError(f'ffmpeg a échoué pour {scene}')
     temporary.replace(final)
     await page.close()
-    return final.stat().st_size
+    return {'bytes': final.stat().st_size, 'texts': texts}
 
 
 async def main() -> None:
@@ -103,17 +104,18 @@ async def main() -> None:
             return
 
         VIDEOS.mkdir(parents=True, exist_ok=True)
-        sizes = json.loads(SIZES.read_text(encoding='utf-8')) if SIZES.exists() else {}
+        index = json.loads(INDEX.read_text(encoding='utf-8')) if INDEX.exists() else {}
         limit = asyncio.Semaphore(args.parallele)
 
         async def one(scene: str) -> None:
             async with limit:
-                sizes[scene] = await film(browser, args.base, scene)
-                print(f'{scene} : {sizes[scene] / 1e6:.1f} Mo')
+                index[scene] = await film(browser, args.base, scene)
+                size = index[scene]['bytes']
+                print(f'{scene} : {size / 1e6:.1f} Mo')
 
         await asyncio.gather(*(one(scene) for scene in scenes))
-        ordered = {scene: sizes[scene] for scene in scene_ids() if scene in sizes}
-        SIZES.write_text(json.dumps(ordered, indent=2) + '\n', encoding='utf-8')
+        ordered = {scene: index[scene] for scene in scene_ids() if scene in index}
+        INDEX.write_text(json.dumps(ordered, indent=2) + '\n', encoding='utf-8')
         await browser.close()
 
 

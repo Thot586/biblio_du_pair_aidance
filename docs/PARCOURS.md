@@ -53,8 +53,9 @@ qui parcourt la liste des liens, ou qui lit au lecteur d'écran, ne lit pas ce q
 - `pages/linkNames.test.tsx` fait échouer la construction du site si un lien a un nom générique,
   ou si deux liens d'une page ont le même nom et des destinations différentes. En ajoutant un
   nouveau type de lien, on complète la liste de noms génériques de ce test.
-- Les boutons « Étape précédente » et « Étape suivante » du lecteur d'animation sont laissés tels
-  quels : ils sont dans le lecteur, qui donne leur contexte.
+- Les boutons « Étape précédente » et « Étape suivante » du lecteur d'animation gardent ces noms : ils
+  sont dans le lecteur, qui donne leur contexte. Sur la dernière étape, « Étape suivante » s'appelle
+  « Voir ce qu’il faut retenir ».
 
 **Ce qui se clique doit se voir sans survol.** Sur un téléphone, il n'y a pas de survol.
 
@@ -130,12 +131,13 @@ Repris des sites « Comprendre ses schémas » et « Négociation et leadership 
 - **Écran suivant.** Sur une page plus longue que l'écran, Entrée, Espace, → ou Page suivante descendent d'un écran ;
   Maj + Espace, ← ou Page précédente remontent. Le saut s'arrête au début d'un bloc, sous la barre collée : aucune
   ligne n'est sautée. Les touches restent aux champs, aux listes, au lecteur d'animation et aux fenêtres ; Entrée et
-  Espace restent aux liens et aux boutons. Logique : `shared/lib/paging.ts`, testée par `paging.test.ts`.
+  Espace restent aux liens et aux boutons. Dans le lecteur, ← et → changent d'étape. Logique :
+  `shared/lib/paging.ts`, testée par `paging.test.ts`.
 - **Le bouton « Écran suivant »** flotte en bas à droite, en bouton secondaire : l'action principale de l'écran reste
-  celle du contenu. Il s'efface dès que les boutons de page (`PagerLink`, marqués `data-pager`) sont à l'écran, et
-  sur l'accueil, dans les résultats de recherche, le glossaire et les sources. Ce n'est pas une barre :
-  44 px de haut, 46 % de la largeur à 390 px. Au doigt, le bouton qui
-  remonte est retiré : on remonte en faisant glisser la page.
+  celle du contenu. Il s'efface là où il couvrirait les touches d'une animation (`data-keep-clear`), dès que les
+  boutons de page (`PagerLink`, marqués `data-pager`) sont à l'écran, et sur l'accueil, dans les résultats de
+  recherche, le glossaire et les sources. Ce n'est pas une barre : 44 px de haut, 46 % de la largeur à 390 px.
+  Au doigt, le bouton qui remonte est retiré : on remonte en faisant glisser la page.
 - **La ligne de lecture** montre la part lue de la page. Elle est posée sur le bord bas de la barre collée : elle ne
   prend rien au contenu.
 - **Couleurs** : l'aubergine et la sarcelle du Vinatier depuis le 27 décembre 2026, à la place du pétrole du

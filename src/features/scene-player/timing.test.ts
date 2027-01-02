@@ -1,4 +1,4 @@
-import { approximateDuration, stepDurationMs } from './timing';
+import { approximateDuration, countWords, stepDurationMs } from './timing';
 
 describe('le temps de chaque étape', () => {
   it('grandit avec la longueur du sous-titre', () => {
@@ -19,6 +19,15 @@ describe('le temps de chaque étape', () => {
   it('laisse toujours le temps de regarder, et respecte le minimum demandé par le dessin', () => {
     expect(stepDurationMs({ caption: 'Court.' })).toBe(3500);
     expect(stepDurationMs({ caption: 'Court.', durationMs: 6000 })).toBe(6000);
+  });
+
+  it('ne compte pas un signe seul comme un mot', () => {
+    expect(countWords('Quand ? L’année vient juste après : ici.')).toBe(6);
+  });
+
+  it('laisse une seconde, puis 130 mots par minute', () => {
+    const caption = Array.from({ length: 13 }, () => 'un').join(' ');
+    expect(stepDurationMs({ caption })).toBe(7000);
   });
 });
 

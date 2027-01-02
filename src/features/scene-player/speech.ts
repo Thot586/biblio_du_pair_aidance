@@ -3,8 +3,13 @@ export function isSpeechAvailable(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
+/** Une voix de France d'abord, sinon une autre voix française. */
 function frenchVoice(): SpeechSynthesisVoice | undefined {
-  return window.speechSynthesis.getVoices().find((voice) => voice.lang.startsWith('fr'));
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find((voice) => /^fr[-_]FR/i.test(voice.lang)) ??
+    voices.find((voice) => voice.lang.toLowerCase().startsWith('fr'))
+  );
 }
 
 export function speak(text: string, rate: number, onEnd: () => void): void {
