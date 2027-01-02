@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { editorial } from '@/content/editorial';
+import { LICENCE } from '@/content/licence';
 import { AUTHORS, SITE_FULL_TITLE } from '@/content/site';
 import { DisplaySettingsLink } from '@/features/preferences/DisplaySettingsLink';
 import styles from './Footer.module.css';
@@ -36,6 +37,13 @@ export function Footer() {
           <p className={styles.title}>{SITE_FULL_TITLE}</p>
           <p>
             {editorial.pages.about.authorsLabel} : {AUTHORS.join(' et ')}.
+          </p>
+          <p>
+            Textes et animations sous licence{' '}
+            <a href={LICENCE.url} target="_blank" rel="license noreferrer">
+              {LICENCE.name}
+            </a>
+            .
           </p>
           <p className={styles.links}>
             <Link to="/sources">{editorial.pages.sources.title}</Link>

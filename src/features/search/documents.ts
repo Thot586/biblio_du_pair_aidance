@@ -198,7 +198,7 @@ const PAGE_DOCUMENTS: readonly (SearchDocument & { page: keyof typeof editorial.
     to: '/a-propos',
     title: about.title,
     excerpt: about.searchDescription,
-    keywords: 'confidentialité données auteurs conception',
+    keywords: 'confidentialité données auteurs conception droits licence réutiliser',
     body: stripInline(Object.values(about).join(' ')),
   },
 ];

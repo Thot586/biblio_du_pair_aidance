@@ -56,6 +56,19 @@ describe('l’accueil', () => {
     expect(within(footer).getAllByRole('img')).toHaveLength(3);
   });
 
+  it('dit la licence en bas de chaque page et dans « À propos »', () => {
+    renderAt('/a-propos');
+    const links = screen.getAllByRole('link', { name: 'CC BY-NC-SA 4.0' });
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute(
+        'href',
+        'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr',
+      );
+    }
+    expect(within(screen.getByRole('contentinfo')).getByText(/Textes et animations/)).toBeVisible();
+  });
+
   it('est accessible', async () => {
     const { container } = renderAt('/');
     await expectNoAccessibilityViolation(container);

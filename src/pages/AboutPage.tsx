@@ -1,6 +1,7 @@
 import { PageBlocks } from '@/features/content-blocks/PageBlocks';
 import { AUTHOR_CONTACT } from '@/content/contacts';
 import { editorial } from '@/content/editorial';
+import { LICENCE } from '@/content/licence';
 import { AUTHORS, LAST_CHECKED, SITE_FULL_TITLE } from '@/content/site';
 import { DisplaySettingsLink } from '@/features/preferences/DisplaySettingsLink';
 import { usePageTitle } from '@/shared/lib/usePageTitle';
@@ -24,6 +25,17 @@ export function AboutPage() {
       <p>
         <InlineText text={page.sources} />{' '}
         <a href={`mailto:${AUTHOR_CONTACT.email}`}>{AUTHOR_CONTACT.email}</a>.
+      </p>
+
+      <h2>Droits</h2>
+      <p>
+        Les textes et les animations de ce site sont sous licence{' '}
+        <a href={LICENCE.url} target="_blank" rel="license noreferrer">
+          {LICENCE.name}
+        </a>
+        . Vous pouvez les partager et les adapter si vous citez les auteurs, sans usage commercial
+        et avec la même licence. Les documents d’autres auteurs et les logos gardent leurs propres
+        droits.
       </p>
 
       <h2>{page.privacyHeading}</h2>
